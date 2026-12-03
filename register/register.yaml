@@ -1026,7 +1026,9 @@ standards:
     category: specification
     steward: NIST
     commitment: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 for the transition dates
-    current: FIPS 203, 204 and 205 final (2024-08-13); hybrid X25519MLKEM768 for TLS, mlkem768x25519-sha256 for OpenSSH, mlkem768x25519 for age
+    current: >-
+      FIPS 203, 204 and 205 final (2024-08-13); hybrid X25519MLKEM768 for TLS,
+      mlkem768x25519-sha256 for OpenSSH, mlkem768x25519 for age
     governs: >-
       Key exchange and signatures across the estate: hybrid key exchange wherever a
       protocol offers it, TLS 1.3 for new services, 256-bit symmetric keys, RSA of 3072

@@ -989,6 +989,29 @@
     }
   },
   {
+    "_id": "standard_post_quantum_cryptography",
+    "_schemaVersion": "v3.1",
+    "displayName": "Post-quantum cryptography (NIST FIPS 203, 204, 205; hybrid TLS key exchange)",
+    "category": "specification",
+    "description": "Key exchange and signatures across the estate: hybrid key exchange wherever a protocol offers it, TLS 1.3 for new services, 256-bit symmetric keys, RSA of 3072 bits or more in new keys, crypto-agile formats, and the migration plan for post-quantum signatures. The estate's own rules, inventory and lint are in standards/post-quantum/.",
+    "versionCommitment": "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 for the transition dates",
+    "specificationUrl": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "documentationUrl": null,
+    "stewardOrganisation": "NIST",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "One published rule set, with a lint and a handshake test per service, means every service upgrades the same way and a regression fails a build."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_mls",
     "_schemaVersion": "v3.1",
     "displayName": "Messaging Layer Security (MLS)",

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Cell architecture transition
+
+- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
+
 All notable changes to the Bundu vocabulary and this repository. Term URIs
 are a permanent contract: a release may add terms, refine a pending term's
 definition or promote it to stable, and never removes a term or changes a

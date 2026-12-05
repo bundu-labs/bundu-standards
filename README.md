@@ -284,7 +284,7 @@ other systems to adopt, that is the point.
 ## Governance
 
 The Bundu Foundation (Zimbabwean Company Limited by Guarantee) is the
-governance body for this namespace; [Nyuchi Africa](https://nyuchi.com) is the
+governance body for this namespace; [Nyuchi Africa](https://www.nyuchi.com) is the
 operator that runs the deployment. The URIs are a permanent contract, and the
 Foundation exists so that the contract outlives whoever happens to be paying
 the hosting bill.

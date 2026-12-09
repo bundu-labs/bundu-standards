@@ -213,7 +213,7 @@ dependencies = [
  "dioxus",
  "dioxus-ssr",
  "lightningcss",
- "mzizi-tokens 0.11.0",
+ "mzizi-tokens",
 ]
 
 [[package]]
@@ -1389,15 +1389,9 @@ version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0359c6d1e1a622a9a7841fa5b56813d3001243339fc9375a1646a4a3fde924b3"
 dependencies = [
- "mzizi-tokens 0.12.0",
+ "mzizi-tokens",
  "url",
 ]
-
-[[package]]
-name = "mzizi-tokens"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc7ea74a779d81d882c8a6c0a355f9894c732a7eb88a997a0908605b432a2d71"
 
 [[package]]
 name = "mzizi-tokens"

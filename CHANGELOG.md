@@ -26,6 +26,16 @@ Versions released before then are not renumbered.
 - Four pending vocabulary terms in a new Agriculture subject area for what
   AGROVOC lacks: LeafWetness, LeanSeason, Nhimbe and Dekad.
 
+### Agriculture standards adopted
+
+- The owner adopted the agriculture domain's six standards on 2026-12-11
+  (#190): AGROVOC, SKOS, IPC, GEOGLAM crop calendars, FAOSTAT code lists and
+  FAO-56 move from `proposed` to `adopted`, and their seed documents are now
+  active. Each entry's current version was read at source that day: AGROVOC
+  releases monthly, IPC Technical Manual 3.1, FAOSTAT on CPC Ver. 2.1 with the
+  older item codes kept for mapping, and FAO-56's 1998 edition until the
+  announced second edition is read.
+
 ### Cell architecture transition
 
 - Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).

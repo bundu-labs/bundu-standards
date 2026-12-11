@@ -2438,29 +2438,31 @@ standards:
     category: vocabulary
     steward: Food and Agriculture Organization of the United Nations (FAO)
     commitment: >-
-      Every agricultural concept (crop, livestock, farm practice, agromet
-      variable, food-security term) carries its AGROVOC concept URI; a Bundu
-      term with no exact concept carries a SKOS closeMatch or broadMatch to
-      the nearest one
+      Current release; track the monthly releases. Every agricultural concept
+      (crop, livestock, farm practice, agromet variable, food-security term)
+      carries its AGROVOC concept URI; a Bundu term with no exact concept
+      carries a SKOS closeMatch or broadMatch to the nearest one
     current: >-
-      Release to be read at source on adoption. The search service at
-      agrovoc.fao.org lists 42 languages (read 2026-12-11)
+      Monthly releases on the first Monday of each month (FAO, 2026-09-09);
+      the vocabulary service lists 42 languages and gives no version number
+      (read 2026-12-11)
     governs: >-
       The meaning of agriculture terms across the agriculture domain and the
       knowledge topics that link to it. Current consumers: Shamwari farmer
       insights, and weather (the Weather Commons and Mukoko Weather farm
       advice)
-    status: proposed
+    status: adopted
     decided: >-
-      Proposed 2026-12-11 on the owner's request to map the agriculture domain
-      to AGROVOC (#190); adoption is the owner's
+      Owner decision 2026-12-11 to adopt (#190), after the mapping the owner
+      asked for that day
     evidence:
       - agriculture.observations.standards.agrovoc
     url: https://agrovoc.fao.org/
     notes: >-
-      Licence: FAO's access page states CC BY IGO 3.0 for content in FAO
-      languages; other languages belong to the institutions that wrote them.
-      Check at source before adoption. Commodity concepts (maize, c_12332) are
+      Licence: FAO's access page (read 2026-12-11) states CC BY IGO 3.0 for
+      content in English, French, Spanish, Russian, Arabic and Chinese;
+      content in other languages rests with the institutions that wrote it, so
+      Swahili and other labels need their own attribution. Commodity concepts (maize, c_12332) are
       used for statistics and prices; taxon concepts (Zea mays, c_8504) for
       advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46
       exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.
@@ -2479,8 +2481,8 @@ standards:
       How a Bundu vocabulary term points at a concept in another vocabulary
       (exactMatch, closeMatch, broadMatch, narrowMatch), as in the AGROVOC
       mapping.
-    status: proposed
-    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    status: adopted
+    decided: Owner decision 2026-12-11 to adopt with agrovoc (#190)
     url: https://www.w3.org/TR/skos-reference/
   - id: ipc
     name: Integrated Food Security Phase Classification (IPC)
@@ -2488,12 +2490,12 @@ standards:
     category: specification
     steward: IPC Global Partnership
     commitment: Acute food insecurity is recorded as an IPC phase (1 to 5) with its analysis period and area
-    current: Technical Manual version to be read at source on adoption
+    current: Technical Manual version 3.1 (2019), the version FEWS NET states it uses (read 2026-12-11)
     governs: >-
       The meaning of food-insecurity phases in the IPC and FEWS NET datasets
       the Weather Commons catalogues, and in insights that cite them.
-    status: proposed
-    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    status: adopted
+    decided: Owner decision 2026-12-11 to adopt with agrovoc (#190)
     evidence:
       - agriculture.datasets (zimbabwe-acute-food-insecurity-country-data, queued)
     url: https://www.ipcinfo.org/
@@ -2507,8 +2509,8 @@ standards:
     governs: >-
       Crop calendars by admin-1 region (for Zimbabwe: maize, sorghum and winter
       wheat) and the stage names Mukoko Weather farm advice uses.
-    status: proposed
-    decided: Proposed 2026-12-11 with agrovoc; already used by mukoko-dev/mukoko-weather; adoption is the owner's
+    status: adopted
+    decided: Owner decision 2026-12-11 to adopt with agrovoc (#190); already used by mukoko-dev/mukoko-weather
     url: https://doi.org/10.5281/zenodo.15850408
   - id: faostat_codes
     name: FAOSTAT item and element code lists
@@ -2518,12 +2520,16 @@ standards:
     commitment: >-
       FAOSTAT series keep their FAO item and element codes (for example item 56
       maize, element yield), exchanged through SDMX
-    current: To be read at source on adoption
+    current: >-
+      FAOSTAT now classifies commodities by the UN Central Product
+      Classification (CPC Ver. 2.1, expanded for agriculture); the older
+      FAOSTAT Commodity List codes such as item 56 are kept for mapping
+      (FAO methods and standards page, read 2026-12-11)
     governs: >-
       Which commodity and which measure a FAOSTAT series holds, such as area
       harvested, which AGROVOC does not name.
-    status: proposed
-    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    status: adopted
+    decided: Owner decision 2026-12-11 to adopt with agrovoc (#190)
     evidence:
       - agriculture.observations.itemCode
       - agriculture.observations.elementCode
@@ -2536,10 +2542,10 @@ standards:
     steward: Food and Agriculture Organization of the United Nations (FAO)
     commitment: Reference evapotranspiration (ET0) is computed or sourced by the FAO-56 method and says so
     current: >-
-      FAO Irrigation and Drainage Paper 56, Crop evapotranspiration (1998). FAO's
-      repository also lists a newer Crop evapotranspiration record (CD6621EN);
-      which edition holds is to be read at source on adoption
+      FAO Irrigation and Drainage Paper 56, Crop evapotranspiration (1998),
+      read at fao.org 2026-12-11. A second edition has been announced; until
+      it is read at source the 1998 edition holds
     governs: The ET0 and water-balance figures in farm advice.
-    status: proposed
-    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    status: adopted
+    decided: Owner decision 2026-12-11 to adopt with agrovoc (#190)
     url: https://www.fao.org/4/x0490e/x0490e00.htm

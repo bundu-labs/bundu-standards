@@ -2558,12 +2558,12 @@
     "displayName": "AGROVOC Multilingual Thesaurus",
     "category": "vocabulary",
     "description": "The meaning of agriculture terms across the agriculture domain and the knowledge topics that link to it. Current consumers: Shamwari farmer insights, and weather (the Weather Commons and Mukoko Weather farm advice)",
-    "versionCommitment": "Every agricultural concept (crop, livestock, farm practice, agromet variable, food-security term) carries its AGROVOC concept URI; a Bundu term with no exact concept carries a SKOS closeMatch or broadMatch to the nearest one",
+    "versionCommitment": "Current release; track the monthly releases. Every agricultural concept (crop, livestock, farm practice, agromet variable, food-security term) carries its AGROVOC concept URI; a Bundu term with no exact concept carries a SKOS closeMatch or broadMatch to the nearest one",
     "specificationUrl": "https://agrovoc.fao.org/",
     "documentationUrl": null,
     "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
-    "usageNotes": "Licence: FAO's access page states CC BY IGO 3.0 for content in FAO languages; other languages belong to the institutions that wrote them. Check at source before adoption. Commodity concepts (maize, c_12332) are used for statistics and prices; taxon concepts (Zea mays, c_8504) for advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46 exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.",
-    "isActive": false,
+    "usageNotes": "Licence: FAO's access page (read 2026-12-11) states CC BY IGO 3.0 for content in English, French, Spanish, Russian, Arabic and Chinese; content in other languages rests with the institutions that wrote it, so Swahili and other labels need their own attribution. Commodity concepts (maize, c_12332) are used for statistics and prices; taxon concepts (Zea mays, c_8504) for advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46 exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.",
+    "isActive": true,
     "bundu": {
       "isFoundational": true,
       "adoptionRationale": "Agriculture is its own data domain built on global standards, and no adopted standard covered it."
@@ -2586,10 +2586,10 @@
     "documentationUrl": null,
     "stewardOrganisation": "W3C",
     "usageNotes": null,
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
-      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2609,10 +2609,10 @@
     "documentationUrl": null,
     "stewardOrganisation": "IPC Global Partnership",
     "usageNotes": "Cited by: agriculture.datasets (zimbabwe-acute-food-insecurity-country-data, queued).",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
-      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2632,10 +2632,10 @@
     "documentationUrl": null,
     "stewardOrganisation": "GEOGLAM Crop Monitor",
     "usageNotes": null,
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
-      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; already used by mukoko-dev/mukoko-weather; adoption is the owner's"
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190); already used by mukoko-dev/mukoko-weather"
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2655,10 +2655,10 @@
     "documentationUrl": null,
     "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
     "usageNotes": "Builds on sdmx. Cited by: agriculture.observations.itemCode, agriculture.observations.elementCode.",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
-      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2678,10 +2678,10 @@
     "documentationUrl": null,
     "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
     "usageNotes": null,
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
-      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"

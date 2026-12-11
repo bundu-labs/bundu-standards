@@ -17,6 +17,19 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Agriculture domain (proposed)
+
+- A new `agriculture` register domain, with AGROVOC proposed as its
+  vocabulary and five companion standards proposed beside it: SKOS (the
+  mapping links), IPC (food-insecurity phases), GEOGLAM crop calendars,
+  FAOSTAT code lists and FAO-56. Current consumers: Shamwari farmer insights
+  and weather. All six are `proposed`; adoption is the owner's.
+- `register/mappings/agrovoc-mapping.csv`: 65 Bundu agriculture terms mapped
+  to AGROVOC concept URIs with SKOS match types (46 exact, 5 close, 8 broad,
+  6 none), each looked up at agrovoc.fao.org on 2026-12-11.
+- Four pending vocabulary terms in a new Agriculture subject area for what
+  AGROVOC lacks: LeafWetness, LeanSeason, Nhimbe and Dekad.
+
 ### Dependencies
 
 - **`mzizi-ui` 0.7 to 0.8 and the status badge.** `Badge` and `BadgeVariant` left `mzizi-ui` for

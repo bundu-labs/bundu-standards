@@ -2453,7 +2453,9 @@ standards:
     status: proposed
     decided: >-
       Proposed 2026-12-11 on the owner's request to map the agriculture domain
-      to AGROVOC; adoption is the owner's
+      to AGROVOC (#190); adoption is the owner's
+    evidence:
+      - agriculture.observations.standards.agrovoc
     url: https://agrovoc.fao.org/
     notes: >-
       Licence: FAO's access page states CC BY IGO 3.0 for content in FAO

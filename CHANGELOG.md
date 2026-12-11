@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased — Cell architecture transition
-
-- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
-
 All notable changes to the Bundu vocabulary and this repository. Term URIs
 are a permanent contract: a release may add terms, refine a pending term's
 definition or promote it to stable, and never removes a term or changes a
@@ -29,6 +25,10 @@ Versions released before then are not renumbered.
   6 none), each looked up at agrovoc.fao.org on 2026-12-11.
 - Four pending vocabulary terms in a new Agriculture subject area for what
   AGROVOC lacks: LeafWetness, LeanSeason, Nhimbe and Dekad.
+
+### Cell architecture transition
+
+- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
 
 ### Dependencies
 

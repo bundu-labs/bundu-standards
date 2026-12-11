@@ -112,6 +112,9 @@ pub enum Domain {
     /// saved answers and memory, written so they can move between
     /// assistants (the Bundu Conversation Interchange).
     ConversationsAndAssistants,
+    /// Farming, food and the agromet conditions behind farm advice. Most of
+    /// its concepts come from AGROVOC; terms here cover what AGROVOC lacks.
+    Agriculture,
 }
 
 impl Domain {
@@ -124,6 +127,7 @@ impl Domain {
             Domain::OpenData => "Open data",
             Domain::AiGuardrails => "AI guardrails",
             Domain::ConversationsAndAssistants => "Conversations and assistants",
+            Domain::Agriculture => "Agriculture",
         }
     }
 
@@ -136,6 +140,7 @@ impl Domain {
         Domain::OpenData,
         Domain::AiGuardrails,
         Domain::ConversationsAndAssistants,
+        Domain::Agriculture,
     ];
 }
 
@@ -1519,6 +1524,96 @@ pub const TERMS: &[Term] = &[
                     basis on which a fact is held. The closed set is the \
                     point: an assistant that cannot spell \"inferred\" cannot \
                     store an unseen inference.",
+    },    Term {
+        id: "LeafWetness",
+        kind: Kind::Individual,
+        domain: Domain::Agriculture,
+        status: Status::Pending,
+        label: "leaf wetness",
+        comment: "How long, or whether, the surface of leaves is wet from rain, dew or \
+                  irrigation. Farm advice uses it to judge disease risk and \
+                  spray timing.",
+        sub_class_of: None,
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: Some(Individual {
+            types: &["schema:DefinedTerm"],
+            term_code: None,
+            in_set: None,
+            facts: &[],
+        }),
+        rationale: "AGROVOC has no concept for it (searched 2026-12-11) and schema.org \
+                    has none. The observation itself follows SOSA/SSN; this \
+                    names what is observed.",
+    },
+    Term {
+        id: "LeanSeason",
+        kind: Kind::Individual,
+        domain: Domain::Agriculture,
+        status: Status::Pending,
+        label: "lean season",
+        comment: "The months before harvest when household food stocks run low and \
+                  prices rise; in Zimbabwe usually January to March.",
+        sub_class_of: None,
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: Some(Individual {
+            types: &["schema:DefinedTerm"],
+            term_code: None,
+            in_set: None,
+            facts: &[],
+        }),
+        rationale: "AGROVOC's nearest concept, food shortages (c_10969), is a condition, \
+                    not a time of year. Food-security insights need the period \
+                    itself.",
+    },
+    Term {
+        id: "Nhimbe",
+        kind: Kind::Individual,
+        domain: Domain::Agriculture,
+        status: Status::Pending,
+        label: "nhimbe",
+        comment: "A Zimbabwean work party: neighbours farm or garden one household's \
+                  plot together, usually hosted with food and drink, and the \
+                  favour is returned.",
+        sub_class_of: None,
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: Some(Individual {
+            types: &["schema:DefinedTerm"],
+            term_code: None,
+            in_set: None,
+            facts: &[],
+        }),
+        rationale: "AGROVOC's nearest concepts, common lands (c_1782) and family labour \
+                    (c_2788), describe land and household work, not shared \
+                    labour between households. Mukoko Weather already names it \
+                    as an activity.",
+    },
+    Term {
+        id: "Dekad",
+        kind: Kind::Individual,
+        domain: Domain::Agriculture,
+        status: Status::Pending,
+        label: "dekad",
+        comment: "A ten-day period: days 1 to 10, 11 to 20, and 21 to the end of the \
+                  month, the unit of dekadal rainfall and NDVI series.",
+        sub_class_of: None,
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: Some(Individual {
+            types: &["schema:DefinedTerm"],
+            term_code: None,
+            in_set: None,
+            facts: &[],
+        }),
+        rationale: "Neither AGROVOC, ISO 8601 nor UCUM names the ten-day period that \
+                    WFP and WMO agromet series use, so a series cannot say \
+                    which period a value covers without it.",
     },
 ];
 

@@ -37,6 +37,7 @@ domains:
   transport: Transport
   events: Events
   weather: Weather and environment
+  agriculture: Agriculture and food
   health: Health
   jobs: Jobs and skills
   learning: Education and learning
@@ -2427,3 +2428,116 @@ standards:
     decided: "Owner decision 2026-10-30, adopt global standards and convert at the edge"
     url: https://data.humdata.org/dataset/cod-ab-global
     docs: https://knowledge.base.unocha.org/wiki/spaces/imtoolbox/pages/2557378679
+
+  # --- proposed 2026-12-11: the agriculture domain. Current consumers are
+  # --- Shamwari farmer insights and weather (the Weather Commons and Mukoko
+  # --- Weather farm advice). Mapping: register/mappings/agrovoc-mapping.csv.
+  - id: agrovoc
+    name: AGROVOC Multilingual Thesaurus
+    domain: agriculture
+    category: vocabulary
+    steward: Food and Agriculture Organization of the United Nations (FAO)
+    commitment: >-
+      Every agricultural concept (crop, livestock, farm practice, agromet
+      variable, food-security term) carries its AGROVOC concept URI; a Bundu
+      term with no exact concept carries a SKOS closeMatch or broadMatch to
+      the nearest one
+    current: >-
+      Release to be read at source on adoption. The search service at
+      agrovoc.fao.org lists 42 languages (read 2026-12-11)
+    governs: >-
+      The meaning of agriculture terms across the agriculture domain and the
+      knowledge topics that link to it. Current consumers: Shamwari farmer
+      insights, and weather (the Weather Commons and Mukoko Weather farm
+      advice)
+    status: proposed
+    decided: >-
+      Proposed 2026-12-11 on the owner's request to map the agriculture domain
+      to AGROVOC; adoption is the owner's
+    url: https://agrovoc.fao.org/
+    notes: >-
+      Licence: FAO's access page states CC BY IGO 3.0 for content in FAO
+      languages; other languages belong to the institutions that wrote them.
+      Check at source before adoption. Commodity concepts (maize, c_12332) are
+      used for statistics and prices; taxon concepts (Zea mays, c_8504) for
+      advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46
+      exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.
+    foundational: true
+    rationale: >-
+      Agriculture is its own data domain built on global standards, and no
+      adopted standard covered it.
+  - id: skos
+    name: Simple Knowledge Organization System (SKOS)
+    domain: core
+    category: vocabulary
+    steward: W3C
+    commitment: Links between a Bundu term and an external concept use the SKOS mapping properties
+    current: SKOS Reference, W3C Recommendation, 18 August 2009
+    governs: >-
+      How a Bundu vocabulary term points at a concept in another vocabulary
+      (exactMatch, closeMatch, broadMatch, narrowMatch), as in the AGROVOC
+      mapping.
+    status: proposed
+    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    url: https://www.w3.org/TR/skos-reference/
+  - id: ipc
+    name: Integrated Food Security Phase Classification (IPC)
+    domain: agriculture
+    category: specification
+    steward: IPC Global Partnership
+    commitment: Acute food insecurity is recorded as an IPC phase (1 to 5) with its analysis period and area
+    current: Technical Manual version to be read at source on adoption
+    governs: >-
+      The meaning of food-insecurity phases in the IPC and FEWS NET datasets
+      the Weather Commons catalogues, and in insights that cite them.
+    status: proposed
+    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    evidence:
+      - agriculture.datasets (zimbabwe-acute-food-insecurity-country-data, queued)
+    url: https://www.ipcinfo.org/
+  - id: geoglam_crop_calendars
+    name: GEOGLAM Crop Monitor Sub-National Crop Calendars (CM4EW)
+    domain: agriculture
+    category: data_format
+    steward: GEOGLAM Crop Monitor
+    commitment: Crop stages and planting to harvest windows follow the GEOGLAM calendars and their five stage keys
+    current: Version 1.3 (2025), doi:10.5281/zenodo.15850408, CC BY 4.0
+    governs: >-
+      Crop calendars by admin-1 region (for Zimbabwe: maize, sorghum and winter
+      wheat) and the stage names Mukoko Weather farm advice uses.
+    status: proposed
+    decided: Proposed 2026-12-11 with agrovoc; already used by mukoko-dev/mukoko-weather; adoption is the owner's
+    url: https://doi.org/10.5281/zenodo.15850408
+  - id: faostat_codes
+    name: FAOSTAT item and element code lists
+    domain: agriculture
+    category: identifier_scheme
+    steward: Food and Agriculture Organization of the United Nations (FAO)
+    commitment: >-
+      FAOSTAT series keep their FAO item and element codes (for example item 56
+      maize, element yield), exchanged through SDMX
+    current: To be read at source on adoption
+    governs: >-
+      Which commodity and which measure a FAOSTAT series holds, such as area
+      harvested, which AGROVOC does not name.
+    status: proposed
+    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    evidence:
+      - agriculture.observations.itemCode
+      - agriculture.observations.elementCode
+    url: https://www.fao.org/faostat/en/#definitions
+    notes: Builds on sdmx.
+  - id: fao_56
+    name: FAO-56 Penman-Monteith reference evapotranspiration
+    domain: agriculture
+    category: specification
+    steward: Food and Agriculture Organization of the United Nations (FAO)
+    commitment: Reference evapotranspiration (ET0) is computed or sourced by the FAO-56 method and says so
+    current: >-
+      FAO Irrigation and Drainage Paper 56, Crop evapotranspiration (1998). FAO's
+      repository also lists a newer Crop evapotranspiration record (CD6621EN);
+      which edition holds is to be read at source on adoption
+    governs: The ET0 and water-balance figures in farm advice.
+    status: proposed
+    decided: Proposed 2026-12-11 with agrovoc; adoption is the owner's
+    url: https://www.fao.org/4/x0490e/x0490e00.htm

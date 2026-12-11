@@ -2551,5 +2551,143 @@
     "updatedAt": {
       "$date": "2026-10-02T00:00:00Z"
     }
+  },
+  {
+    "_id": "standard_agrovoc",
+    "_schemaVersion": "v3.1",
+    "displayName": "AGROVOC Multilingual Thesaurus",
+    "category": "vocabulary",
+    "description": "The meaning of agriculture terms across the agriculture domain and the knowledge topics that link to it. Current consumers: Shamwari farmer insights, and weather (the Weather Commons and Mukoko Weather farm advice)",
+    "versionCommitment": "Every agricultural concept (crop, livestock, farm practice, agromet variable, food-security term) carries its AGROVOC concept URI; a Bundu term with no exact concept carries a SKOS closeMatch or broadMatch to the nearest one",
+    "specificationUrl": "https://agrovoc.fao.org/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": "Licence: FAO's access page states CC BY IGO 3.0 for content in FAO languages; other languages belong to the institutions that wrote them. Check at source before adoption. Commodity concepts (maize, c_12332) are used for statistics and prices; taxon concepts (Zea mays, c_8504) for advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46 exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": true,
+      "adoptionRationale": "Agriculture is its own data domain built on global standards, and no adopted standard covered it."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_skos",
+    "_schemaVersion": "v3.1",
+    "displayName": "Simple Knowledge Organization System (SKOS)",
+    "category": "vocabulary",
+    "description": "How a Bundu vocabulary term points at a concept in another vocabulary (exactMatch, closeMatch, broadMatch, narrowMatch), as in the AGROVOC mapping.",
+    "versionCommitment": "Links between a Bundu term and an external concept use the SKOS mapping properties",
+    "specificationUrl": "https://www.w3.org/TR/skos-reference/",
+    "documentationUrl": null,
+    "stewardOrganisation": "W3C",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_ipc",
+    "_schemaVersion": "v3.1",
+    "displayName": "Integrated Food Security Phase Classification (IPC)",
+    "category": "specification",
+    "description": "The meaning of food-insecurity phases in the IPC and FEWS NET datasets the Weather Commons catalogues, and in insights that cite them.",
+    "versionCommitment": "Acute food insecurity is recorded as an IPC phase (1 to 5) with its analysis period and area",
+    "specificationUrl": "https://www.ipcinfo.org/",
+    "documentationUrl": null,
+    "stewardOrganisation": "IPC Global Partnership",
+    "usageNotes": "Cited by: agriculture.datasets (zimbabwe-acute-food-insecurity-country-data, queued).",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_geoglam_crop_calendars",
+    "_schemaVersion": "v3.1",
+    "displayName": "GEOGLAM Crop Monitor Sub-National Crop Calendars (CM4EW)",
+    "category": "data_format",
+    "description": "Crop calendars by admin-1 region (for Zimbabwe: maize, sorghum and winter wheat) and the stage names Mukoko Weather farm advice uses.",
+    "versionCommitment": "Crop stages and planting to harvest windows follow the GEOGLAM calendars and their five stage keys",
+    "specificationUrl": "https://doi.org/10.5281/zenodo.15850408",
+    "documentationUrl": null,
+    "stewardOrganisation": "GEOGLAM Crop Monitor",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; already used by mukoko-dev/mukoko-weather; adoption is the owner's"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_faostat_codes",
+    "_schemaVersion": "v3.1",
+    "displayName": "FAOSTAT item and element code lists",
+    "category": "identifier_scheme",
+    "description": "Which commodity and which measure a FAOSTAT series holds, such as area harvested, which AGROVOC does not name.",
+    "versionCommitment": "FAOSTAT series keep their FAO item and element codes (for example item 56 maize, element yield), exchanged through SDMX",
+    "specificationUrl": "https://www.fao.org/faostat/en/#definitions",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": "Builds on sdmx. Cited by: agriculture.observations.itemCode, agriculture.observations.elementCode.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_fao_56",
+    "_schemaVersion": "v3.1",
+    "displayName": "FAO-56 Penman-Monteith reference evapotranspiration",
+    "category": "specification",
+    "description": "The ET0 and water-balance figures in farm advice.",
+    "versionCommitment": "Reference evapotranspiration (ET0) is computed or sourced by the FAO-56 method and says so",
+    "specificationUrl": "https://www.fao.org/4/x0490e/x0490e00.htm",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: Proposed 2026-12-11 with agrovoc; adoption is the owner's"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
   }
 ]

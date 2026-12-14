@@ -19,7 +19,7 @@ dioxus-ssr = "0.7"
 lightningcss = { version = "=1.0.0-alpha.72", default-features = false, optional = true }
 # The Bundu floor's numbers (45px hit region, 9px control gap, ...), for the audit to hold the
 # stylesheet to: read from the crate, not retyped.
-mzizi-tokens = { version = "0.11", optional = true }
+mzizi-tokens = { version = "0.12", optional = true }
 
 # build.rs inlines tokens.css into the page CSS and minifies it with Lightning CSS: the same
 # crate, version, features and browser targets as mzizi-registry's `mzizi-css` (the Rust build there).

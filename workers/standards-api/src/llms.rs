@@ -257,7 +257,7 @@ fn normalise(path: &str) -> String {
     format!("/{}", out.join("/"))
 }
 
-/// A small HTML reader for the pages this server renders (Dioxus SSR and pulldown-cmark, both
+/// A small HTML reader for the pages this server renders (Mzizi Roots and pulldown-cmark, both
 /// well formed): elements, attributes, text and character references. Not a general parser.
 mod html {
     pub enum Node {

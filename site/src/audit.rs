@@ -134,6 +134,9 @@ pub fn audit(html: &str) -> Vec<String> {
     let mut headings: Vec<(u8, String)> = Vec::new();
     let mut brand_open = false;
     let mut brand = String::new();
+    // Heading order is checked inside `main` only: the docs shell's sidebar and footer are
+    // labelled navigation landmarks with their own group headings, before and after the page.
+    let mut in_main = false;
 
     for (text, tag) in &toks {
         if in_title {
@@ -152,6 +155,7 @@ pub fn audit(html: &str) -> Vec<String> {
         if t.closing {
             match t.name.as_str() {
                 "title" => in_title = false,
+                "main" => in_main = false,
                 "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
                     if let Some(h) = cur_head.take() {
                         headings.push(h);
@@ -226,13 +230,20 @@ pub fn audit(html: &str) -> Vec<String> {
             },
             "main" => {
                 mains += 1;
+                in_main = true;
                 if a.get("id").map(String::as_str) != Some("main")
                     || a.get("tabindex").map(String::as_str) != Some("-1")
                 {
                     bad("main must be id=main tabindex=-1, the skip link's target".into());
                 }
             }
-            "header" if a.get("class").map(String::as_str) == Some("site") => banners += 1,
+            // The site header: Mzizi's docs shell (`data-slot="docs-header"`), or a plain one.
+            "header"
+                if a.get("class").map(String::as_str) == Some("site")
+                    || a.get("data-slot").map(String::as_str) == Some("docs-header") =>
+            {
+                banners += 1
+            }
             "footer" => footers += 1,
             "nav" => {
                 if !a.contains_key("aria-label") && !a.contains_key("aria-labelledby") {
@@ -252,6 +263,9 @@ pub fn audit(html: &str) -> Vec<String> {
                 if level == 1 {
                     h1s += 1;
                 }
+                if !in_main {
+                    continue;
+                }
                 if last_heading == 0 && level != 1 {
                     bad(format!("the first heading is h{level}, not h1"));
                 }
@@ -264,16 +278,21 @@ pub fn audit(html: &str) -> Vec<String> {
                 cur_head = Some((level, String::new()));
             }
             "a" => {
-                if a.get("class")
-                    .is_some_and(|c| c.split(' ').any(|c| c == "brand"))
+                // The brand: the first one only (the docs shell repeats it in the sidebar and
+                // the footer).
+                if brand.is_empty()
+                    && (a
+                        .get("class")
+                        .is_some_and(|c| c.split(' ').any(|c| c == "brand"))
+                        || a.get("data-slot").map(String::as_str) == Some("brand"))
                 {
                     brand_open = true;
                 }
                 if in_body && !first_link_seen {
                     first_link_seen = true;
-                    if a.get("class").map(String::as_str) != Some("skip")
-                        || a.get("href").map(String::as_str) != Some("#main")
-                    {
+                    let skip = a.get("class").map(String::as_str) == Some("skip")
+                        || a.get("data-slot").map(String::as_str) == Some("skip-link");
+                    if !skip || a.get("href").map(String::as_str) != Some("#main") {
                         bad("the first link in the body is not the skip link to #main".into());
                     }
                 }

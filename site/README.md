@@ -1,15 +1,24 @@
 # bundu-site
 
-The page shell, stylesheet and accessibility audit that standards.bundu.org and
-vocab.bundu.org share, so the two sites look and behave the same. No Tailwind, no
-JavaScript runtime: Dioxus components rendered on the server (Mzizi Roots), one
-`styles/site.css` served by both at `/styles/site.css`.
+The page frame, stylesheet and accessibility audit that standards.bundu.org and
+vocab.bundu.org share, so the two sites look and behave the same, and the same as the other
+Bundu technical sites (Bundu docs, the living lab). No Tailwind, no JavaScript runtime and no UI
+framework: Mzizi Roots element trees rendered on the server, framed in Mzizi's docs shell
+(`mzizi_roots::components::docs_shell`: skip link, the vertical mineral strip, header, sidebar,
+footer), one `styles/site.css` served by both at `/styles/site.css`.
 
-- `Document` / `render` / `render_html`: head, skip link, header, `main` with the copy
-  control, footer.
+- `render` / `render_html`: the head, then the docs shell around `main` (the copy control first),
+  with the Bundu mark, the copper accent, the family links in the header, the site's sidebar and
+  footer columns, the shared Ecosystem column, and the footer's keyboard help.
+- `html`: `el` and `text` to build Roots trees, and `trusted` for HTML this repository wrote or
+  built (a standard's README, the vocabulary's pages), carried through the tree unescaped.
+
+`mzizi-roots` is pinned to the commit of mzizi-dev/mzizi-registry PR 803 (the docs shell) until it
+is released; the vendored `tokens/docs-shell.css` and `tokens/tokens.css` come from the same
+commit (`tokens/PIN`).
 - `audit::audit(html)`: the rules both sites keep on every rendered page (`lang`, skip link
   first, one `main`, one banner, one footer, labelled navigation, one `h1` and no skipped
-  heading level, names for links, buttons and fields, `alt` on images, unique ids and
+  heading level inside `main` (the shell's sidebar and footer are navigation landmarks with their own group headings), names for links, buttons and fields, `alt` on images, unique ids and
   resolvable references, header cells with `scope`, keyboard help in the footer of every page
   (Tab, Shift+Tab, Enter, a link to the accessibility statement, no `accesskey`), no zoom lock, no inline style, handler or
   script, because the CSP allows none).
@@ -24,7 +33,8 @@ JavaScript runtime: Dioxus components rendered on the server (Mzizi Roots), one
 ## Styles: tokens only
 
 Every value in `styles/page.css` is `var(--token)`. The token layer is `tokens/tokens.css`, the
-Mzizi tokens (`styles/pattern/tokens.css` of mzizi-dev/mzizi-registry), vendored by
+Mzizi tokens (`styles/pattern/tokens.css` of mzizi-dev/mzizi-registry), and the frame's look is
+`tokens/docs-shell.css` (`styles/pattern/docs-shell.css` there), both vendored by
 `tools/vendor-tokens.sh` at the commit pinned in `tokens/PIN`; CI runs `--check` and fails on
 drift, and `--update` re-pins to the head of main. A value Mzizi has no token for is proposed upstream (the nine chrome tokens
 were, and are in the pinned file), never typed into page CSS.
@@ -39,15 +49,10 @@ Each site runs both audits over every page it renders in `cargo test`.
 
 ## To go upstream (mzizi-registry)
 
-Each is a Rust Dioxus component with its contract in the module docs. None is published or
-pushed from here.
+| Module                       | What it is                                                               |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `components/copy_control.rs` | `copy_control`: "Copy this page as" Markdown or JSON, hidden until script |
+| `css_audit.rs` `apca`        | APCA-W3 0.1.9, for `mzizi-tokens`                                        |
 
-| Module                       | What it is                                                                 |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| `components/skip_link.rs`    | `SkipLink`: first focusable element, targets `#main`                       |
-| `components/site_header.rs`  | `SiteHeader` and `NavLink`: brand, labelled main nav, `aria-current`       |
-| `components/copy_control.rs` | `CopyControl`: "Copy this page as" Markdown or JSON, hidden until script   |
-| `lib.rs` `Document`          | the page frame; the registry has `discover-shell` for Astro, no Rust shell |
-| `css_audit.rs` `apca`        | APCA-W3 0.1.9, for `mzizi-tokens`                                          |
-
+The skip link, the header and the page frame that used to be here are now Mzizi's docs shell.
 The status badge is `mzizi-roots`' `Badge`; no other primitive is used.

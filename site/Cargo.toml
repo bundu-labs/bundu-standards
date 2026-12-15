@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
 license = "Apache-2.0"
-description = "The shared page shell, stylesheet and accessibility audit of standards.bundu.org and vocab.bundu.org"
+description = "The shared page shell (Mzizi docs shell), stylesheet and accessibility audit of standards.bundu.org and vocab.bundu.org"
 publish = false
 
 [features]
@@ -13,9 +13,13 @@ publish = false
 audit = ["dep:lightningcss", "dep:mzizi-tokens"]
 
 [dependencies]
-# Mzizi Roots: the shell is Dioxus components rendered on the server, like the pages.
-dioxus = { version = "0.7", default-features = false, features = ["macro", "html", "signals", "hooks"] }
-dioxus-ssr = "0.7"
+# Mzizi Roots: the page frame is Mzizi's docs shell (`components::docs_shell`), built on the Roots
+# element tree, with no UI framework. `default-features = false` keeps out the older Dioxus
+# crates the default features re-export.
+# PINNED TO A BRANCH: the docs shell is in mzizi-dev/mzizi-registry PR 803 (branch
+# feat/roots-docs-shell), not yet on main or crates.io. Once it is merged and published, this
+# becomes `mzizi-roots = { version = "<release>", default-features = false }`.
+mzizi-roots = { git = "https://github.com/mzizi-dev/mzizi-registry", rev = "f19ae76f5df6dce76b8ecc8b6e01d6226e7adddb", default-features = false }
 lightningcss = { version = "=1.0.0-alpha.72", default-features = false, optional = true }
 # The Bundu floor's numbers (45px hit region, 9px control gap, ...), for the audit to hold the
 # stylesheet to: read from the crate, not retyped.

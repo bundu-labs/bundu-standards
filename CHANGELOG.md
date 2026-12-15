@@ -13,6 +13,25 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Standards and vocabulary on Mzizi's Rust docs shell
+
+- standards.bundu.org and vocab.bundu.org are framed in Mzizi's docs shell
+  (`mzizi-roots` `docs_shell`, mzizi-dev/mzizi-registry PR 803), the Rust
+  sibling of the Starlight shell Bundu docs uses: the vertical mineral
+  strip, a header with the Bundu mark and the family links (Docs,
+  Standards, Vocabulary, Living lab), a sidebar of the site's own pages
+  (a menu button on phones), and a footer with link columns, the shared
+  Ecosystem column and the keyboard help. Copper accent. Issue #193.
+- Dioxus is gone from the repository: `bundu-site` and the standards pages
+  are Mzizi Roots element trees, rendered with no UI framework.
+- `mzizi-roots` is pinned to the PR's commit until it is released;
+  `site/tools/vendor-tokens.sh` now vendors `docs-shell.css` with the
+  tokens from the same commit.
+- The Copy button is a pill.
+- The page audit knows the shell (`data-slot` skip link, header and brand)
+  and checks heading order inside `main`; the stylesheet audit checks the
+  shell's links and controls are full hit regions.
+
 ### Agriculture domain (proposed)
 
 - A new `agriculture` register domain, with AGROVOC proposed as its

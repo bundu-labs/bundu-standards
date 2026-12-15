@@ -558,7 +558,7 @@ pub fn audit(page: &str, bundle: &str) -> Vec<String> {
     for sel in [
         ".copy select",
         ".copy button",
-        "header.site a",
+        "main form button",
         "nav.tabs a",
         "ul.toc a",
         "ul.files a",
@@ -591,7 +591,43 @@ pub fn audit(page: &str, bundle: &str) -> Vec<String> {
             p.push(format!("outline removed on `{sel}` {q}"));
         }
     }
-    if !has(".skip:focus", "", "top:") {
+    // The frame is Mzizi's docs shell, styled by the vendored `docs-shell.css` in the bundle: its
+    // links and controls are full hit regions, and its skip link shows on focus.
+    let shell = parse(bundle);
+    let mut shell_rules = Vec::new();
+    style_rules(&shell.rules.0, "", &mut shell_rules);
+    let shell_has = |slot: &str, needle: &str| {
+        let sel = format!("[data-slot=\"{slot}\"]");
+        shell_rules.iter().any(|(_, r)| {
+            selector_text(r).is_some_and(|s| s.contains(&sel))
+                && declarations(r)
+                    .into_iter()
+                    .map(decl_text)
+                    .any(|d| d.contains(needle))
+        })
+    };
+    for slot in [
+        "skip-link",
+        "menu-trigger",
+        "header-link",
+        "sidebar-item",
+        "footer-link",
+    ] {
+        // `height` or `min-height`: the menu button is a square of the hit region.
+        if !shell_has(slot, "height: var(--target-floor)") {
+            p.push(format!(
+                "the shell's `{slot}` must be at least var(--target-floor) high"
+            ));
+        }
+    }
+    let skip_shows = shell_rules.iter().any(|(_, r)| {
+        selector_text(r).is_some_and(|s| s.contains("[data-slot=\"skip-link\"]:focus"))
+            && declarations(r)
+                .into_iter()
+                .map(decl_text)
+                .any(|d| d.contains("transform: none") || d.contains("top:"))
+    });
+    if !skip_shows {
         p.push("the skip link must become visible on focus".into());
     }
     if !PAGE_HAS_WRAP.iter().any(|n| page.contains(n)) {

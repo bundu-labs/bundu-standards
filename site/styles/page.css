@@ -316,3 +316,16 @@ main > header .eyebrow a {
   align-items: center;
   min-height: var(--target-floor);
 }
+
+/* A form's button in a page (the living lab's "Run experiment"): a pill (Mzizi), a full hit
+ * region, in the copper container. */
+main form button {
+  min-height: var(--target-floor);
+  font: inherit;
+  color: var(--mineral-copper-on-container);
+  background: var(--mineral-copper-container);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--r-full);
+  padding: 0 var(--space-md);
+  cursor: pointer;
+}

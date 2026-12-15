@@ -558,6 +558,7 @@ pub fn audit(page: &str, bundle: &str) -> Vec<String> {
     for sel in [
         ".copy select",
         ".copy button",
+        "main form button",
         "nav.tabs a",
         "ul.toc a",
         "ul.files a",

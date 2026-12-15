@@ -13,9 +13,6 @@ footer), one `styles/site.css` served by both at `/styles/site.css`.
 - `html`: `el` and `text` to build Roots trees, and `trusted` for HTML this repository wrote or
   built (a standard's README, the vocabulary's pages), carried through the tree unescaped.
 
-`mzizi-roots` is pinned to the commit of mzizi-dev/mzizi-registry PR 803 (the docs shell) until it
-is released; the vendored `tokens/docs-shell.css` and `tokens/tokens.css` come from the same
-commit (`tokens/PIN`).
 - `audit::audit(html)`: the rules both sites keep on every rendered page (`lang`, skip link
   first, one `main`, one banner, one footer, labelled navigation, one `h1` and no skipped
   heading level inside `main` (the shell's sidebar and footer are navigation landmarks with their own group headings), names for links, buttons and fields, `alt` on images, unique ids and
@@ -29,6 +26,10 @@ commit (`tokens/PIN`).
   WCAG 7:1 / 3:1, the hit region (45px touch from `mzizi-tokens`, 24px fine pointer), 9px between
   controls, 17px page edge, 17/15px body, 14px captions, 1.5 leading, a visible `:focus-visible`
   ring, forced colours, reduced motion, wrapping, `.sr-only`.
+
+`mzizi-roots` is pinned to the commit of mzizi-dev/mzizi-registry PR 803 (the docs shell) until it
+is released; the vendored `tokens/docs-shell.css` and `tokens/tokens.css` come from the same
+commit (`tokens/PIN`).
 
 ## Styles: tokens only
 
@@ -49,10 +50,10 @@ Each site runs both audits over every page it renders in `cargo test`.
 
 ## To go upstream (mzizi-registry)
 
-| Module                       | What it is                                                               |
-| ---------------------------- | ------------------------------------------------------------------------ |
+| Module                       | What it is                                                                |
+| ---------------------------- | ------------------------------------------------------------------------- |
 | `components/copy_control.rs` | `copy_control`: "Copy this page as" Markdown or JSON, hidden until script |
-| `css_audit.rs` `apca`        | APCA-W3 0.1.9, for `mzizi-tokens`                                        |
+| `css_audit.rs` `apca`        | APCA-W3 0.1.9, for `mzizi-tokens`                                         |
 
 The skip link, the header and the page frame that used to be here are now Mzizi's docs shell.
 The status badge is `mzizi-roots`' `Badge`; no other primitive is used.

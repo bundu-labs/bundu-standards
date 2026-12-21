@@ -13,6 +13,14 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Fixed
+
+- Updated serde_json from 1.0.154 to 1.0.157. `cargo audit` flagged 1.0.154
+  for RUSTSEC-2026-0659 (invalid UTF-8 in a `bool` map-key error),
+  RUSTSEC-2026-0649 (`RawValue` from a map skipped JSON validation) and
+  RUSTSEC-2026-0650 (stack overflow parsing nested `Value`). The audit is
+  clean of those three advisories after the bump.
+
 ### Agriculture domain (proposed)
 
 - A new `agriculture` register domain, with AGROVOC proposed as its

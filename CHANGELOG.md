@@ -353,6 +353,11 @@ Versions released before then are not renumbered.
 
 ### Fixed
 
+- Updated serde_json from 1.0.154 to 1.0.157. `cargo audit` flagged 1.0.154
+  for RUSTSEC-2026-0659 (invalid UTF-8 in a `bool` map-key error),
+  RUSTSEC-2026-0649 (`RawValue` from a map skipped JSON validation) and
+  RUSTSEC-2026-0650 (stack overflow parsing nested `Value`). The audit is
+  clean of those three advisories after the bump.
 - **The Worker's tests draw a fresh CSP nonce** instead of the fixed
   `0123…cdef` value, which CodeQL reported as a hard-coded cryptographic value
   (`rust/hard-coded-cryptographic-value`, critical) on the OpenAPI drift tests

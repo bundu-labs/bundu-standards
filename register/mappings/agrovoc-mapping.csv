@@ -1,0 +1,66 @@
+group,bunduTerm,agrovocUri,agrovocLabel,skosMatch,note
+crops,Maize,http://aims.fao.org/aos/agrovoc/c_12332,maize,skos:exactMatch,Plant: Zea mays c_8504; FAOSTAT item 56
+crops,Sorghum,http://aims.fao.org/aos/agrovoc/c_435824c5,sorghum,skos:exactMatch,FAOSTAT item 83
+crops,Millet,http://aims.fao.org/aos/agrovoc/c_4838,millets,skos:exactMatch,FAOSTAT item 79 covers all millets
+crops,Winter wheat,http://aims.fao.org/aos/agrovoc/c_8373,wheat,skos:broadMatch,Season kept as a field; FAOSTAT item 15
+crops,Tobacco,http://aims.fao.org/aos/agrovoc/c_7796,tobacco,skos:exactMatch,
+crops,Cotton (donje),http://aims.fao.org/aos/agrovoc/c_1926,cotton,skos:exactMatch,Shona name is a label
+crops,Tea,http://aims.fao.org/aos/agrovoc/c_7634,tea,skos:exactMatch,
+crops,Soybean,http://aims.fao.org/aos/agrovoc/c_14477,soybeans,skos:exactMatch,
+crops,Potatoes,http://aims.fao.org/aos/agrovoc/c_13551,potatoes,skos:exactMatch,
+crops,Beans,http://aims.fao.org/aos/agrovoc/c_331566,beans,skos:exactMatch,
+crops,Leafy greens,http://aims.fao.org/aos/agrovoc/c_3376,leaf vegetables,skos:closeMatch,
+crops,Horticulture,http://aims.fao.org/aos/agrovoc/c_3671,horticulture,skos:exactMatch,
+crops,Market gardening,http://aims.fao.org/aos/agrovoc/c_4616,market gardens,skos:exactMatch,
+livestock,Livestock,http://aims.fao.org/aos/agrovoc/c_4397,livestock,skos:exactMatch,
+livestock,Cattle herding,http://aims.fao.org/aos/agrovoc/c_1391,cattle,skos:exactMatch,For the animal
+livestock,Beekeeping (Mukoko),http://aims.fao.org/aos/agrovoc/c_529,apiculture,skos:exactMatch,AGROVOC altLabel beekeeping
+livestock,Fish farming,http://aims.fao.org/aos/agrovoc/c_550,aquaculture,skos:broadMatch,
+livestock,Forestry,http://aims.fao.org/aos/agrovoc/c_3055,forestry,skos:exactMatch,
+practices,Planting,http://aims.fao.org/aos/agrovoc/c_7268,sowing,skos:closeMatch,
+practices,Harvest (kukohwa),http://aims.fao.org/aos/agrovoc/c_3500,harvesting,skos:exactMatch,
+practices,Spray window,http://aims.fao.org/aos/agrovoc/c_7334,spraying,skos:exactMatch,Pesticides c_5739
+practices,Irrigation,http://aims.fao.org/aos/agrovoc/c_3954,irrigation,skos:exactMatch,
+practices,Crop calendar,http://aims.fao.org/aos/agrovoc/c_1375432196418,crop calendars,skos:exactMatch,
+practices,Crop stages,http://aims.fao.org/aos/agrovoc/c_2230,developmental stages,skos:broadMatch,Stage list from GEOGLAM
+practices,Communal gardening (nhimbe),,,,Proposed bundu: term
+agromet,Soil moisture,http://aims.fao.org/aos/agrovoc/c_7208,soil water content,skos:closeMatch,Depth and unit via SOSA and UCUM
+agromet,Soil temperature,http://aims.fao.org/aos/agrovoc/c_7197,soil temperature,skos:exactMatch,
+agromet,Reference evapotranspiration (ET0),http://aims.fao.org/aos/agrovoc/c_2741,evapotranspiration,skos:broadMatch,Method FAO-56
+agromet,Water balance,http://aims.fao.org/aos/agrovoc/c_8311,water balance,skos:exactMatch,
+agromet,Growing degree days,http://aims.fao.org/aos/agrovoc/c_28c4c002,growing degree-days,skos:exactMatch,
+agromet,Vapour pressure deficit,http://aims.fao.org/aos/agrovoc/c_3eb4cfb4,vapour pressure deficit,skos:exactMatch,
+agromet,Leaf wetness,,,,Proposed bundu: term
+agromet,Frost,http://aims.fao.org/aos/agrovoc/c_3113,frost,skos:exactMatch,
+agromet,Heat stress,http://aims.fao.org/aos/agrovoc/c_11488,heat stress,skos:exactMatch,
+agromet,Drought,http://aims.fao.org/aos/agrovoc/c_2391,drought,skos:exactMatch,
+agromet,Rainfall (dekadal),http://aims.fao.org/aos/agrovoc/c_a060993c,rainfall,skos:exactMatch,Dekad is a proposed bundu: term
+agromet,Vegetation greenness (NDVI),http://aims.fao.org/aos/agrovoc/c_ce585e0d,normalized difference vegetation index,skos:exactMatch,
+agromet,El Nino,http://aims.fao.org/aos/agrovoc/c_eaa50010,El Niño,skos:exactMatch,
+agromet,"Main rains, rainy season",http://aims.fao.org/aos/agrovoc/c_8368,wet season,skos:exactMatch,
+agromet,Dry season,http://aims.fao.org/aos/agrovoc/c_2400,dry season,skos:exactMatch,
+agromet,Weather and agromet stations,http://aims.fao.org/aos/agrovoc/c_4781,meteorological stations,skos:exactMatch,Identity stays the WIGOS ID
+people,Farmers,http://aims.fao.org/aos/agrovoc/c_2805,farmers,skos:exactMatch,
+people,Smallholders,http://aims.fao.org/aos/agrovoc/c_14343,smallholders,skos:exactMatch,
+people,Commercial farms,http://aims.fao.org/aos/agrovoc/c_28720,large farms,skos:closeMatch,inferred
+people,Cooperatives,http://aims.fao.org/aos/agrovoc/c_8669,agricultural cooperatives,skos:exactMatch,
+people,Extension services,http://aims.fao.org/aos/agrovoc/c_37834,agricultural extension,skos:exactMatch,
+people,Research farms,http://aims.fao.org/aos/agrovoc/c_5879,experimental farms,skos:closeMatch,
+statistics,Crop production,http://aims.fao.org/aos/agrovoc/c_5976,crop production,skos:exactMatch,Overall: c_2ac7c9e1
+statistics,Yield,http://aims.fao.org/aos/agrovoc/c_8488,yields,skos:exactMatch,
+statistics,Area harvested,,,,FAOSTAT element
+statistics,Fertiliser nutrient use,http://aims.fao.org/aos/agrovoc/c_2867,fertilizers,skos:broadMatch,
+statistics,Land use,http://aims.fao.org/aos/agrovoc/c_4182,land use,skos:exactMatch,
+statistics,Agricultural area,http://aims.fao.org/aos/agrovoc/c_2808,farmland,skos:broadMatch,FAOSTAT land-use class tells apart
+statistics,Cropland,http://aims.fao.org/aos/agrovoc/c_2808,farmland,skos:broadMatch,FAOSTAT land-use class tells apart
+statistics,Greenhouse-gas emissions,http://aims.fao.org/aos/agrovoc/c_36198c2c,greenhouse gas emissions,skos:exactMatch,
+food-security,Food security,http://aims.fao.org/aos/agrovoc/c_10967,food security,skos:exactMatch,
+food-security,Acute food insecurity,http://aims.fao.org/aos/agrovoc/c_c8ca1426,food insecurity,skos:broadMatch,Acute defined by IPC
+food-security,IPC phase classification,,,,IPC Technical Manual
+food-security,"Food prices, market prices",http://aims.fao.org/aos/agrovoc/c_1358166351183,food prices,skos:exactMatch,
+food-security,Staple foods,http://aims.fao.org/aos/agrovoc/c_30cb8ca3,staple foods,skos:exactMatch,
+food-security,Markets,http://aims.fao.org/aos/agrovoc/c_4626,markets,skos:exactMatch,
+food-security,Lean season,,,,Proposed bundu: term
+place,Agriculture (knowledge topic),http://aims.fao.org/aos/agrovoc/c_203,agriculture,skos:exactMatch,
+place,Zimbabwe,http://aims.fao.org/aos/agrovoc/c_8516,Zimbabwe,skos:exactMatch,Identity stays ISO 3166 ZW
+place,"Province, district, ward",,,,OCHA COD P-codes

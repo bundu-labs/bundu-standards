@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased — Cell architecture transition
-
-- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
-
 All notable changes to the Bundu vocabulary and this repository. Term URIs
 are a permanent contract: a release may add terms, refine a pending term's
 definition or promote it to stable, and never removes a term or changes a
@@ -16,6 +12,33 @@ and a major is only released by hand. Work is trunk-based on `main`.
 Versions released before then are not renumbered.
 
 ## Unreleased
+
+### Agriculture domain (proposed)
+
+- A new `agriculture` register domain, with AGROVOC proposed as its
+  vocabulary and five companion standards proposed beside it: SKOS (the
+  mapping links), IPC (food-insecurity phases), GEOGLAM crop calendars,
+  FAOSTAT code lists and FAO-56. Current consumers: Shamwari farmer insights
+  and weather. All six are `proposed`; adoption is the owner's.
+- `register/mappings/agrovoc-mapping.csv`: 65 Bundu agriculture terms mapped
+  to AGROVOC concept URIs with SKOS match types (46 exact, 5 close, 8 broad,
+  6 none), each looked up at agrovoc.fao.org on 2026-12-11.
+- Four pending vocabulary terms in a new Agriculture subject area for what
+  AGROVOC lacks: LeafWetness, LeanSeason, Nhimbe and Dekad.
+
+### Agriculture standards adopted
+
+- The owner adopted the agriculture domain's six standards on 2026-12-11
+  (#190): AGROVOC, SKOS, IPC, GEOGLAM crop calendars, FAOSTAT code lists and
+  FAO-56 move from `proposed` to `adopted`, and their seed documents are now
+  active. Each entry's current version was read at source that day: AGROVOC
+  releases monthly, IPC Technical Manual 3.1, FAOSTAT on CPC Ver. 2.1 with the
+  older item codes kept for mapping, and FAO-56's 1998 edition until the
+  announced second edition is read.
+
+### Cell architecture transition
+
+- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
 
 ### Dependencies
 

@@ -1749,6 +1749,37 @@ standards:
     status: adopted
     decided: OD (register P-17)
     url: https://www.w3.org/TR/wai-aria/
+  - id: bundu_order
+    name: The Bundu Order
+    domain: accessibility
+    category: specification
+    steward: Bundu Foundation
+    commitment: >-
+      5.1.0 (semver); a change to a sealed count or to the allowed sizes is a
+      major, and only the founder starts one.
+    current: >-
+      5.1.0, standards/bundu-order/. Earlier versions: the Bundu Order
+      5.0.2 (bundu.org, July 2026) and the Mukoko Order 4.0 and 4.0.1 (March
+      2026).
+    governs: >-
+      The numbers the ecosystem builds with. The rule of number: the seven
+      counts (3, 4, 5, 7, 12, 17, 40), what each is for, the sets that are sealed,
+      and the sets that grow (mini-apps and products).
+
+      The rule of measure: every length on a screen (spacing, controls, type,
+      corners, page margins and widths, shadows, borders) is a multiple of 3, a
+      multiple of 7, or a prime, rounded up from the recommended value; layout
+      steps on the seven; a 1px hairline is the exception. Mzizi and the Bundu
+      floor follow it.
+    status: adopted
+    decided: >-
+      Owner, 2026-12-22: "We need to add the Bundu order to the Bundu standards
+      repo", scope "Cover everything", and "Launch both" when asked to publish it
+    url: https://standards.bundu.org/bundu-order/
+    rationale: >-
+      Accessibility guidelines set minimum sizes, not which sizes to use, and
+      the Order's rules were spread over an organisation profile, a design
+      system's code and the floor. One published text is what the rest follows.
   - id: bundu_floor
     name: The Bundu floor
     domain: accessibility
@@ -1756,8 +1787,9 @@ standards:
     steward: Bundu Foundation
     commitment: 1.0.0 (semver); lowering any value is a major.
     current: >-
-      1.1.0, standards/bundu-floor/. The owner's canonical values of
-      2026-11-19, with the label-to-field and list-item gaps confirmed.
+      1.1.1, standards/bundu-floor/. The owner's canonical values of
+      2026-11-19, with the label-to-field and list-item gaps confirmed. 1.1.1
+      takes its number rule from the Bundu Order (bundu_order).
     governs: >-
       The minimums no screen in the ecosystem can go under: hit areas (45px on
       touch, 24px with a fine pointer), control heights (33 and 41), text (17px
@@ -1766,9 +1798,9 @@ standards:
       floor for each layer (pills, chips, controls, cards, lists, containers, page), at
       default and dense density.
 
-      Every length is a multiple of 3, a multiple of 7, or a prime: the nearest
-      one at or above the WCAG, Apple or Material value, never below it. It is
-      the engineering constraint `bundu-floor`, and Mzizi implements it.
+      Every length follows the Bundu Order's rule of measure (`bundu_order`),
+      at or above the WCAG, Apple or Material value. It is the engineering
+      constraint `bundu-floor`, and Mzizi implements it.
     status: adopted
     decided: >-
       Owner's canonical values 2026-11-19: the number rule, hit areas 45 and 24

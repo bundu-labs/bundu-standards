@@ -49,6 +49,7 @@
     "allowed": "Every length is a multiple of 3, a multiple of 7, or a prime.",
     "multiplesOf": [3, 7],
     "primes": true,
+    "countsAreNotSizes": "The seven numbers are for counts. 4 and 40 are never sizes.",
     "direction": "Take the nearest allowed value at or above the recommended value, never below it.",
     "layout": {
       "multipleOf": 7,

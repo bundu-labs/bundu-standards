@@ -921,6 +921,10 @@ mod tests {
             );
         }
         assert!(!rule.allowed(1), "the hairline is an exception");
+        assert!(
+            !rule.allowed(4) && !rule.allowed(40),
+            "counts, never sizes (owner, 2026-12-22)"
+        );
 
         // The rounding table: computed, and the same on the page as in the data.
         let rows: Vec<Vec<String>> = m["roundUp"]

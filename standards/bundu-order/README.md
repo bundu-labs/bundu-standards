@@ -114,9 +114,9 @@ the Order says which sizes exist.
 
 ## Counts and sizes are separate
 
-4 and 40 are counts in the rule of number, and are not allowed as sizes. Four architectural pillars
-are right, and a 4px corner is not. A size is never justified by what a count means, or the other
-way round.
+The seven numbers are for counts and what they mean. Styles and CSS follow the rule of measure
+alone. So **4 and 40 are never sizes**: four architectural pillars are right, and a 4px corner or a
+40px button is not. And 6 is an allowed size, though it is not one of the seven numbers.
 
 ## Check a size
 
@@ -157,6 +157,7 @@ every length in the Bundu floor.
 | "Biblical mathematical patterns and prime numbers" | Owner, 2026-11-02, in Mzizi's brand guidelines                                |
 | Multiples of 3 or 7, or a prime; round up          | Owner, 2026-11-19, with the Bundu floor                                       |
 | Every kind of size                                 | Owner, 2026-12-22: "Cover everything"                                         |
+| 4 and 40 are counts, never sizes                   | Owner, 2026-12-22: "4 and 40 are for other things not styles and css"         |
 | The smallest corner, 5                             | Owner, 2026-12-22: "Make it 5"                                                |
 | Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft |
 | The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                            |

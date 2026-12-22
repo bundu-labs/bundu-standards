@@ -1840,11 +1840,34 @@
     }
   },
   {
+    "_id": "standard_bundu_order",
+    "_schemaVersion": "v3.1",
+    "displayName": "The Bundu Order",
+    "category": "specification",
+    "description": "The numbers the ecosystem builds with. The rule of number: the seven counts (3, 4, 5, 7, 12, 17, 40), what each is for, and the sets that stay uncounted. The rule of measure: every length on a screen (spacing, controls, type, corners, page margins and widths, shadows, borders) is a multiple of 3, a multiple of 7, or a prime, rounded up from the recommended value; layout steps on the seven; a 1px hairline is the exception. Mzizi and the Bundu floor follow it.",
+    "versionCommitment": "5.1.0 (semver); a change to a sealed count or to the allowed sizes is a major, and only the founder starts one.",
+    "specificationUrl": "https://standards.bundu.org/bundu-order/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Bundu Foundation",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Accessibility guidelines set minimum sizes, not which sizes to use, and the Order's rules were spread over an organisation profile, a design system's code and the floor. One published text is what the rest follows."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_bundu_floor",
     "_schemaVersion": "v3.1",
     "displayName": "The Bundu floor",
     "category": "specification",
-    "description": "The minimums no screen in the ecosystem can go under: hit areas (45px on touch, 24px with a fine pointer), control heights (33 and 41), text (17px body on touch, 15px on a fine pointer, 14px captions, 1.5 leading), contrast (7:1 body, 4.5:1 other text, 3:1 interface parts), and a spacing floor for each layer (pills, chips, controls, cards, lists, containers, page), at default and dense density. Every length is a multiple of 3, a multiple of 7, or a prime: the nearest one at or above the WCAG, Apple or Material value, never below it. It is the engineering constraint `bundu-floor`, and Mzizi implements it.",
+    "description": "The minimums no screen in the ecosystem can go under: hit areas (45px on touch, 24px with a fine pointer), control heights (33 and 41), text (17px body on touch, 15px on a fine pointer, 14px captions, 1.5 leading), contrast (7:1 body, 4.5:1 other text, 3:1 interface parts), and a spacing floor for each layer (pills, chips, controls, cards, lists, containers, page), at default and dense density. Every length follows the Bundu Order's rule of measure (`bundu_order`), at or above the WCAG, Apple or Material value. It is the engineering constraint `bundu-floor`, and Mzizi implements it.",
     "versionCommitment": "1.0.0 (semver); lowering any value is a major.",
     "specificationUrl": "https://standards.bundu.org/bundu-floor/",
     "documentationUrl": null,

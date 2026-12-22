@@ -1850,7 +1850,7 @@
     "documentationUrl": null,
     "stewardOrganisation": "Bundu Foundation",
     "usageNotes": null,
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Accessibility guidelines set minimum sizes, not which sizes to use, and the Order's rules were spread over an organisation profile, a design system's code and the floor. One published text is what the rest follows."

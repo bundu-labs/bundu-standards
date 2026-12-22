@@ -13,12 +13,12 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
-### The Bundu Order (proposed, #199)
+### The Bundu Order (adopted, #199)
 
-- **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, proposed; adoption is
-  the owner's). The rule of number holds the seven numbers and their domains, the sealed sets, and
-  the sets that grow: mini-apps (17 is the founding set) and products. The rule of measure, until now only inside the Bundu floor, covers every length on a screen:
-  spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
+- **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, adopted by
+  the owner on 2026-12-22). The rule of number holds the seven numbers and their domains, the sealed
+  sets, and the sets that grow: mini-apps (17 is the founding set) and products. The rule of measure,
+  until now only inside the Bundu floor, covers every length on a screen: spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
   the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42), the
   control heights as drawn (42, 45, 49 and 56 on touch; 28, 33, 36 and 42 with a mouse) and the
   1px hairline exception.

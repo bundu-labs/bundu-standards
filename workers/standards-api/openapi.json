@@ -3186,7 +3186,7 @@
             "type": "string",
             "enum": ["adopted", "proposed"]
           },
-          "drafted": {
+          "decided": {
             "type": "string"
           },
           "licence": {

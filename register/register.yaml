@@ -1758,7 +1758,7 @@ standards:
       5.1.0 (semver); a change to a sealed count or to the allowed sizes is a
       major, and only the founder starts one.
     current: >-
-      5.1.0 draft, standards/bundu-order/. Earlier versions: the Bundu Order
+      5.1.0, standards/bundu-order/. Earlier versions: the Bundu Order
       5.0.2 (bundu.org, July 2026) and the Mukoko Order 4.0 and 4.0.1 (March
       2026).
     governs: >-
@@ -1771,11 +1771,10 @@ standards:
       multiple of 7, or a prime, rounded up from the recommended value; layout
       steps on the seven; a 1px hairline is the exception. Mzizi and the Bundu
       floor follow it.
-    status: proposed
+    status: adopted
     decided: >-
-      Written on the owner's instruction 2026-12-22 ("We need to add the Bundu
-      order to the Bundu standards repo"), with the owner's scope "Cover
-      everything" the same day. Adoption is the owner's
+      Owner, 2026-12-22: "We need to add the Bundu order to the Bundu standards
+      repo", scope "Cover everything", and "Launch both" when asked to publish it
     url: https://standards.bundu.org/bundu-order/
     rationale: >-
       Accessibility guidelines set minimum sizes, not which sizes to use, and

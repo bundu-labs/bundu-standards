@@ -1,7 +1,7 @@
 # The Bundu Order
 
-**Version 5.1.0, proposed.** It becomes a standard when the owner adopts it. Licence: CC BY 4.0 for
-the text, CC0 for [`order.json`](order.json), which holds every rule and value below as data.
+**Version 5.1.0, adopted.** The owner adopted it on 2026-12-22. Licence: CC BY 4.0 for the text, CC0
+for [`order.json`](order.json), which holds every rule and value below as data.
 
 The Bundu Order is how the ecosystem chooses its numbers. It has two rules:
 
@@ -202,7 +202,7 @@ every length in the Bundu floor.
 | The smallest corner, 5                             | Owner, 2026-12-22: "Make it 5"                                                                                                                          |
 | Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft                                                                           |
 | Control sizes                                      | Owner, 2026-12-22: "42, 45, 49 and 56 these are the variables", "49 is only for hero buttons or CTA", and "42 for both" for the large size with a mouse |
-| The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                                                                                                      |
+| The hairline, and what the rule does not measure   | Drafted for this version, and adopted with it                                                                                                           |
 
 A second text, kept in the Foundation's GitHub profile since October 2026, sealed the mini-apps at 17
 and counted three pillars in place of the three tiers. The owner settled the counts on the July text
@@ -210,7 +210,7 @@ on 2026-12-22. Mzizi's code also cites a Mukoko Order 4.0.2, and no text of that
 
 ## Changes
 
-- **5.1.0 (proposed, 2026-12-22).** First published on standards.bundu.org. Adds the rule of measure
+- **5.1.0 (adopted, 2026-12-22).** First published on standards.bundu.org. Adds the rule of measure
   and its data file, and lists the sealed sets in one place.
 - **5.0.0 to 5.0.2 (July to November 2026).** The Mukoko Order becomes the Bundu Order.
 - **4.0 and 4.0.1 (March 2026).** The Mukoko Order.

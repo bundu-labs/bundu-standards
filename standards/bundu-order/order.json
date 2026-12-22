@@ -2,8 +2,8 @@
   "$comment": "The Bundu Order as data: https://standards.bundu.org/bundu-order/. Lengths are in CSS pixels, or the platform's own unit (pt, dp). CC0.",
   "name": "The Bundu Order",
   "version": "5.1.0",
-  "status": "proposed",
-  "drafted": "2026-12-22",
+  "status": "adopted",
+  "decided": "2026-12-22",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "replaces": "The Bundu Order 5.0.2",
   "number": {

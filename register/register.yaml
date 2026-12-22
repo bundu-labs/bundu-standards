@@ -1759,7 +1759,8 @@ standards:
       major, and only the founder starts one.
     current: >-
       5.1.0 draft, standards/bundu-order/. Earlier versions: the Bundu Order
-      5.0.2 (2026-11-20) and the Mukoko Order 4.0 and 4.0.1 (March 2026).
+      5.0.2, in two texts that differ (bundu.org, July 2026; bundu-labs/.github,
+      November 2026), and the Mukoko Order 4.0 and 4.0.1 (March 2026).
     governs: >-
       The numbers the ecosystem builds with. The rule of number: the seven
       counts (3, 4, 5, 7, 12, 17, 40), what each is for, and the sets that stay

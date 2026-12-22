@@ -9,14 +9,14 @@ The Bundu Order is how the ecosystem chooses its numbers. It has two rules:
   means, and when a set is left uncounted.
 - **The rule of measure** is about how large: which sizes a screen may use.
 
-It was first written as the Mukoko Order in March 2026 and became the Bundu Order in October 2026.
-The rule of number is carried over from
-[version 5.0.2](https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md)
-unchanged. The rule of measure was set for [the Bundu floor](https://standards.bundu.org/bundu-floor/)
-in November 2026, and 5.1.0 makes it part of the Order, for every size on a screen.
+It was first written as the Mukoko Order in March 2026, and became the Bundu Order later that year.
+Two texts of the Bundu Order carry the number 5.0.2, and they differ, as set out below.
+The seven numbers are the same in both, and so is what each is for, apart from the name for 17. The
+rule of measure is in neither: it was set for [the Bundu floor](https://standards.bundu.org/bundu-floor/) in November 2026, and 5.1.0
+makes it part of the Order, for every size on a screen.
 
-> "Thou hast ordered all things in measure, and number, and weight." Wisdom 11:21, the line the
-> Order has opened with since its first version.
+> "Thou hast ordered all things in measure, and number, and weight." Wisdom 11:21, the line that
+> every version of the Order quotes.
 
 ## Who the Order serves
 
@@ -31,22 +31,52 @@ in November 2026, and 5.1.0 makes it part of the Order, for every size on a scre
 
 Seven numbers form the vocabulary. Each has a domain: the kind of decision where it is used.
 
-| Number | Domain         | Used when the ecosystem                 | For example                                  |
-| ------ | -------------- | --------------------------------------- | -------------------------------------------- |
-| 3      | Stability      | needs a structure that cannot tip over  | Three modes in every app: Musha, Basa, Nhaka |
-| 4      | Foundation     | meets the physical world and its limits | Four architectural pillars                   |
-| 5      | Ethics         | makes a value judgement                 | Five Ubuntu questions                        |
-| 7      | Covenant       | makes a binding commitment              | Seven covenants, seven data layers           |
-| 12     | Federation     | organises a collective (3 × 4)          | Twelve sections of the Manifesto             |
-| 17     | Completeness   | covers the full scope of digital life   | Seventeen Mukoko mini-apps                   |
-| 40     | Transformation | personalises, and walks with someone    | Forty interest categories                    |
+| Number | Domain         | Used when the ecosystem                 | For example                                        |
+| ------ | -------------- | --------------------------------------- | -------------------------------------------------- |
+| 3      | Stability      | needs a structure that cannot tip over  | Three modes in every app: Musha, Basa, Nhaka       |
+| 4      | Foundation     | meets the physical world and its limits | Four governance tiers                              |
+| 5      | Ethics         | makes a value judgement                 | Five Ubuntu questions                              |
+| 7      | Covenant       | makes a binding commitment              | Seven covenants, seven data layers                 |
+| 12     | Federation     | organises a collective (3 × 4)          | Twelve sections of the Manifesto                   |
+| 17     | Completeness   | covers the full scope of digital life   | The seventeen mini-apps of Mukoko's first full set |
+| 40     | Transformation | personalises, and walks with someone    | Forty interest categories                          |
 
-1. **A count is a seal.** Once a set is counted in the Order, the count changes only when the
-   founder starts a revision. The sealed counts are in the Order's
-   [Locked Count Register](https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md#the-locked-count-register)
-   and are not repeated here, so there is one list to keep right.
-2. **A set that is still growing is not counted.** It is named as open. The open sets are Nyuchi
-   products, Mzizi nodes and rungs, Bundu Foundation projects, and the countries that are live.
+1. **A count is a seal.** Once a set is sealed in the Order, its count changes only when the founder
+   starts a revision.
+2. **A set that is still growing is not counted.** It is named as open, and Nyuchi's products are
+   open in both texts.
+
+Which sets are sealed is not settled here, because the two texts do not agree. This page holds no
+list of its own.
+
+### Two texts of 5.0.2
+
+Both are the founder's, and both are published:
+
+- **The article:** [bundu.org](https://bundu.org/newsroom/the-bundu-order-v5-0-1), dated 5 July 2026 and last edited on 17 November 2026.
+- **The canonical file:** [bundu-labs/.github](https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md), first added on 2 October 2026 as 5.0.0, and
+  5.0.2 since 20 November 2026. The Foundation's governance page names this one as canonical.
+
+| Point                    | The article                                                 | The canonical file                                                          |
+| ------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Becoming the Bundu Order | "From today", July 2026                                     | 5.0.0, October 2026                                                         |
+| What 5.0.2 changed       | Added the colour architecture and the prime surface ladder  | Recorded the tokens as a proposal, not on the roadmap                       |
+| Mini-apps                | Not counted. 17 was the founding set, and the number grows  | Sealed at 17                                                                |
+| 17 stands for            | Founding completeness                                       | Completeness                                                                |
+| 40 categories            | A commitment: 32 exist and 8 are under evaluation           | Sealed, and all 40 are live                                                 |
+| The ecosystem's 3        | Three tiers: the Foundation, Nyuchi Africa, the products    | Three pillars: Bundu, Nyuchi, Mukoko                                        |
+| Open sets                | All products and mini-apps                                  | Nyuchi products, Mzizi nodes and rungs, Foundation projects, live countries |
+| Sealed only here         | Four sets of seven colours, the 1 + 6 mark, three typefaces | Modes, token pools, data layers, revenue streams, vision stages, and others |
+| Colour                   | Four sets of seven, 28 in all                               | Seven minerals and seven heritage tones, 14 in all                          |
+| Primes                   | "Prime numbers seal; composite numbers assemble"            | Not stated                                                                  |
+
+They agree on the seven numbers, the seven covenants, the five questions, five pillars and five
+principles of Ubuntu, the three sources of truth, the four proposed tokens, and the twelve sections
+of the Manifesto.
+
+**Neither text sets a size.** The article's prime surface ladder (2, 3, 5, 7, 11, 13, 17) is the
+lightness of a background, and its P13, P7 and P3 are contrast floors. None is a length, so the
+ladder does not bear on the rule of measure.
 
 ## The rule of measure
 
@@ -115,7 +145,7 @@ the Order says which sizes exist.
 ## Counts and sizes are separate
 
 The seven numbers are for counts and what they mean. Styles and CSS follow the rule of measure
-alone. So **4 and 40 are never sizes**: four architectural pillars are right, and a 4px corner or a
+alone. So **4 and 40 are never sizes**: four governance tiers are right, and a 4px corner or a
 40px button is not. And 6 is an allowed size, though it is not one of the seven numbers.
 
 ## Check a size
@@ -152,8 +182,8 @@ every length in the Bundu floor.
 
 | Part                                               | Source                                                                        |
 | -------------------------------------------------- | ----------------------------------------------------------------------------- |
-| The seven numbers and their domains                | The Mukoko Order 4.0, March 2026; the Bundu Order 5.0.2                       |
-| The rule of the open set                           | The Bundu Order 5.0.0, October 2026                                           |
+| The seven numbers and their domains                | The Mukoko Order 4.0, March 2026; both texts of the Bundu Order 5.0.2         |
+| The rule of the open set                           | Both texts of the Bundu Order; they differ on which sets are open             |
 | "Biblical mathematical patterns and prime numbers" | Owner, 2026-11-02, in Mzizi's brand guidelines                                |
 | Multiples of 3 or 7, or a prime; round up          | Owner, 2026-11-19, with the Bundu floor                                       |
 | Every kind of size                                 | Owner, 2026-12-22: "Cover everything"                                         |
@@ -162,13 +192,13 @@ every length in the Bundu floor.
 | Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft |
 | The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                            |
 
-Mzizi's code also cites a Mukoko Order 4.0.2. No text of that version was found, and the Bundu Order
-5.0.0 names 4.0.1 as the version it replaced.
+Mzizi's code also cites a Mukoko Order 4.0.2. No text of that version was found, and the canonical
+file names 4.0.1 as the version it replaced.
 
 ## Changes
 
 - **5.1.0 (proposed, 2026-12-22).** First published on standards.bundu.org. Adds the rule of measure
   and its data file. No count changes.
-- **5.0.0 to 5.0.2 (October and November 2026).** The Mukoko Order becomes the Bundu Order; the rule
-  of the open set is added.
+- **5.0.0 to 5.0.2 (July to November 2026).** The Mukoko Order becomes the Bundu Order, in the two
+  texts compared above.
 - **4.0 and 4.0.1 (March 2026).** The Mukoko Order.

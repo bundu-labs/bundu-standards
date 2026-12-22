@@ -5,7 +5,7 @@
   "status": "proposed",
   "drafted": "2026-12-22",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "replaces": "The Bundu Order 5.0.2",
+  "replaces": "The Bundu Order 5.0.2, in both of its texts",
   "number": {
     "domains": [
       {
@@ -37,13 +37,20 @@
         "domain": "Transformation"
       }
     ],
-    "openSets": [
-      "Nyuchi products",
-      "Mzizi nodes and rungs",
-      "Bundu Foundation projects",
-      "Countries live"
-    ],
-    "sealedCounts": "https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md#the-locked-count-register"
+    "openSets": ["Nyuchi products"],
+    "sealedSets": "Not settled: the two texts of 5.0.2 differ. See texts.",
+    "texts": [
+      {
+        "name": "The article",
+        "url": "https://bundu.org/newsroom/the-bundu-order-v5-0-1",
+        "dated": "2026-07-05"
+      },
+      {
+        "name": "The canonical file",
+        "url": "https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md",
+        "dated": "2026-11-20"
+      }
+    ]
   },
   "measure": {
     "allowed": "Every length is a multiple of 3, a multiple of 7, or a prime.",

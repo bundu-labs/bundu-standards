@@ -16,8 +16,9 @@ Versions released before then are not renumbered.
 ### The Bundu Order (proposed, #199)
 
 - **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, proposed; adoption is
-  the owner's). The rule of number comes unchanged from the Bundu Order 5.0.2, earlier the Mukoko
-  Order. The rule of measure, until now only inside the Bundu floor, covers every length on a screen:
+  the owner's). The rule of number holds the seven numbers and their domains, earlier the Mukoko
+  Order's. Two texts carry the number 5.0.2 and differ on which counts are sealed; the page sets out
+  both and picks neither. The rule of measure, until now only inside the Bundu floor, covers every length on a screen:
   spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
   the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42) and the
   1px hairline exception.

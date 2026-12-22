@@ -926,11 +926,18 @@ mod tests {
             "counts, never sizes (owner, 2026-12-22)"
         );
 
-        // Touch controls as drawn (owner, 2026-12-22). The tap area is the floor's, not the Order's.
-        let drawn = &m["touchControlDrawnPx"];
-        assert_eq!(drawn["control"], 42);
-        assert_eq!(drawn["heroOrCallToAction"], 49);
-        assert!(rule.allowed(42) && rule.allowed(49));
+        // Control heights as drawn (owner, 2026-12-22). The tap area is the floor's.
+        let heights = |on: &str| -> Vec<u64> {
+            let set = m["controlPx"][on].as_object().unwrap();
+            let mut px: Vec<u64> = set.values().map(|v| v.as_u64().unwrap()).collect();
+            px.sort_unstable();
+            px
+        };
+        assert_eq!(heights("touch"), [42, 45, 49, 56]);
+        assert_eq!(heights("mouse"), [28, 33, 36, 42]);
+        for on in ["touch", "mouse", "drafted"] {
+            assert!(heights(on).iter().all(|px| rule.allowed(*px)), "{on}");
+        }
 
         // The rounding table: computed, and the same on the page as in the data.
         let rows: Vec<Vec<String>> = m["roundUp"]

@@ -5,7 +5,7 @@
   "status": "proposed",
   "drafted": "2026-12-22",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "replaces": "The Bundu Order 5.0.2, in both of its texts",
+  "replaces": "The Bundu Order 5.0.2",
   "number": {
     "domains": [
       {
@@ -30,27 +30,65 @@
       },
       {
         "number": 17,
-        "domain": "Completeness"
+        "domain": "Founding completeness"
       },
       {
         "number": 40,
         "domain": "Transformation"
       }
     ],
-    "openSets": ["Nyuchi products"],
-    "sealedSets": "Not settled: the two texts of 5.0.2 differ. See texts.",
-    "texts": [
+    "sealed": [
       {
-        "name": "The article",
-        "url": "https://bundu.org/newsroom/the-bundu-order-v5-0-1",
-        "dated": "2026-07-05"
+        "count": 3,
+        "set": "Tiers"
       },
       {
-        "name": "The canonical file",
-        "url": "https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md",
-        "dated": "2026-11-20"
+        "count": 3,
+        "set": "Sources of truth"
+      },
+      {
+        "count": 3,
+        "set": "Typefaces"
+      },
+      {
+        "count": 4,
+        "set": "Tokens (proposed; none issued)"
+      },
+      {
+        "count": 4,
+        "set": "Colour sets"
+      },
+      {
+        "count": 7,
+        "set": "Colours in each set"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu questions"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu pillars"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu principles"
+      },
+      {
+        "count": 7,
+        "set": "Covenants"
+      },
+      {
+        "count": 7,
+        "set": "Cells in the mark: 1 + 6"
+      },
+      {
+        "count": 12,
+        "set": "Manifesto sections"
       }
-    ]
+    ],
+    "grows": ["Mini-apps (17 is the founding set)", "Products"],
+    "source": "https://bundu.org/newsroom/the-bundu-order-v5-0-1"
   },
   "measure": {
     "allowed": "Every length is a multiple of 3, a multiple of 7, or a prime.",
@@ -171,10 +209,23 @@
         "layout": 1281
       }
     ],
-    "touchControlDrawnPx": {
-      "control": 42,
-      "heroOrCallToAction": 49
+    "controlPx": {
+      "touch": {
+        "standard": 42,
+        "field": 45,
+        "heroOrCallToAction": 49,
+        "extraLarge": 56
+      },
+      "mouse": {
+        "dense": 28,
+        "small": 33,
+        "standard": 36,
+        "large": 42
+      },
+      "drafted": {
+        "mouseExtraLarge": 49
+      }
     },
-    "touchControlNote": "Drawn heights. The tap area is the Bundu floor's 45, whatever is drawn."
+    "controlNote": "Drawn heights. The tap area is the Bundu floor's 45 on touch, whatever is drawn."
   }
 }

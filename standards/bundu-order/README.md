@@ -9,11 +9,11 @@ The Bundu Order is how the ecosystem chooses its numbers. It has two rules:
   means, and when a set is left uncounted.
 - **The rule of measure** is about how large: which sizes a screen may use.
 
-It was first written as the Mukoko Order in March 2026, and became the Bundu Order later that year.
-Two texts of the Bundu Order carry the number 5.0.2, and they differ, as set out below.
-The seven numbers are the same in both, and so is what each is for, apart from the name for 17. The
-rule of measure is in neither: it was set for [the Bundu floor](https://standards.bundu.org/bundu-floor/) in November 2026, and 5.1.0
-makes it part of the Order, for every size on a screen.
+It was first written as the Mukoko Order in March 2026, and became
+[the Bundu Order](https://bundu.org/newsroom/the-bundu-order-v5-0-1) in July 2026. The rule of
+number follows that text. The rule of measure was set for
+[the Bundu floor](https://standards.bundu.org/bundu-floor/) in November 2026, and 5.1.0 makes it part
+of the Order, for every size on a screen.
 
 > "Thou hast ordered all things in measure, and number, and weight." Wisdom 11:21, the line that
 > every version of the Order quotes.
@@ -31,52 +31,48 @@ makes it part of the Order, for every size on a screen.
 
 Seven numbers form the vocabulary. Each has a domain: the kind of decision where it is used.
 
-| Number | Domain         | Used when the ecosystem                 | For example                                        |
-| ------ | -------------- | --------------------------------------- | -------------------------------------------------- |
-| 3      | Stability      | needs a structure that cannot tip over  | Three modes in every app: Musha, Basa, Nhaka       |
-| 4      | Foundation     | meets the physical world and its limits | Four governance tiers                              |
-| 5      | Ethics         | makes a value judgement                 | Five Ubuntu questions                              |
-| 7      | Covenant       | makes a binding commitment              | Seven covenants, seven data layers                 |
-| 12     | Federation     | organises a collective (3 × 4)          | Twelve sections of the Manifesto                   |
-| 17     | Completeness   | covers the full scope of digital life   | The seventeen mini-apps of Mukoko's first full set |
-| 40     | Transformation | personalises, and walks with someone    | Forty interest categories                          |
+| Number | Domain                | Used when the ecosystem                 | For example                                 |
+| ------ | --------------------- | --------------------------------------- | ------------------------------------------- |
+| 3      | Stability             | needs a structure that cannot tip over  | Three tiers, three modes in every app       |
+| 4      | Foundation            | meets the physical world and its limits | Four sets of colours                        |
+| 5      | Ethics                | makes a value judgement                 | Five Ubuntu questions                       |
+| 7      | Covenant              | makes a binding commitment              | Seven covenants, seven colours in every set |
+| 12     | Federation            | organises a collective (3 × 4)          | Twelve sections of the Manifesto            |
+| 17     | Founding completeness | covers the full scope of digital life   | The seventeen mini-apps Mukoko began with   |
+| 40     | Transformation        | personalises, and walks with someone    | Forty interest categories, as a commitment  |
 
-1. **A count is a seal.** Once a set is sealed in the Order, its count changes only when the founder
-   starts a revision.
-2. **A set that is still growing is not counted.** It is named as open, and Nyuchi's products are
-   open in both texts.
+3, 5, 7 and 17 are prime, and 4, 12 and 40 are built from primes. The Order's rule is that prime
+numbers seal and composite numbers assemble.
 
-Which sets are sealed is not settled here, because the two texts do not agree. This page holds no
-list of its own.
+**The Order governs how things are built, not how many things exist.** So its sets are of two kinds.
 
-### Two texts of 5.0.2
+### Sealed sets
 
-Both are the founder's, and both are published:
+These are the Order itself. A count here changes only when the founder starts a revision.
 
-- **The article:** [bundu.org](https://bundu.org/newsroom/the-bundu-order-v5-0-1), dated 5 July 2026 and last edited on 17 November 2026.
-- **The canonical file:** [bundu-labs/.github](https://github.com/bundu-labs/.github/blob/main/profile/canonical/BUNDU_ORDER.md), first added on 2 October 2026 as 5.0.0, and
-  5.0.2 since 20 November 2026. The Foundation's governance page names this one as canonical.
+| Count | Set                                                                                               |
+| ----- | ------------------------------------------------------------------------------------------------- |
+| 3     | The tiers: the Bundu Foundation governs, Nyuchi Africa operates, the products serve               |
+| 3     | The sources of truth: two of the platform's, one personal                                         |
+| 3     | The typefaces                                                                                     |
+| 4     | The tokens, which are proposed: none has been issued                                              |
+| 4 × 7 | The colours: minerals, heritage tones, system colours and experimental colours, seven in each set |
+| 5     | The Ubuntu questions                                                                              |
+| 5     | The Ubuntu pillars                                                                                |
+| 5     | The Ubuntu principles                                                                             |
+| 7     | The covenants                                                                                     |
+| 1 + 6 | The mark: one cell ringed by six                                                                  |
+| 12    | The sections of the Manifesto                                                                     |
 
-| Point                    | The article                                                 | The canonical file                                                          |
-| ------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Becoming the Bundu Order | "From today", July 2026                                     | 5.0.0, October 2026                                                         |
-| What 5.0.2 changed       | Added the colour architecture and the prime surface ladder  | Recorded the tokens as a proposal, not on the roadmap                       |
-| Mini-apps                | Not counted. 17 was the founding set, and the number grows  | Sealed at 17                                                                |
-| 17 stands for            | Founding completeness                                       | Completeness                                                                |
-| 40 categories            | A commitment: 32 exist and 8 are under evaluation           | Sealed, and all 40 are live                                                 |
-| The ecosystem's 3        | Three tiers: the Foundation, Nyuchi Africa, the products    | Three pillars: Bundu, Nyuchi, Mukoko                                        |
-| Open sets                | All products and mini-apps                                  | Nyuchi products, Mzizi nodes and rungs, Foundation projects, live countries |
-| Sealed only here         | Four sets of seven colours, the 1 + 6 mark, three typefaces | Modes, token pools, data layers, revenue streams, vision stages, and others |
-| Colour                   | Four sets of seven, 28 in all                               | Seven minerals and seven heritage tones, 14 in all                          |
-| Primes                   | "Prime numbers seal; composite numbers assemble"            | Not stated                                                                  |
+### Sets that grow
 
-They agree on the seven numbers, the seven covenants, the five questions, five pillars and five
-principles of Ubuntu, the three sources of truth, the four proposed tokens, and the twelve sections
-of the Manifesto.
+- **Mini-apps can grow.** Seventeen is the founding set, the first that covered every part of daily
+  digital life. It is a beginning and not a limit.
+- **Products can grow,** Nyuchi's and everyone else's in the ecosystem.
 
-**Neither text sets a size.** The article's prime surface ladder (2, 3, 5, 7, 11, 13, 17) is the
-lightness of a background, and its P13, P7 and P3 are contrast floors. None is a length, so the
-ladder does not bear on the rule of measure.
+What the Order asks of a new mini-app or product is how it is built. It answers the five questions,
+keeps the seven covenants, takes its colour and its sizes from the shared tokens, describes its data
+with Schema.org, and reads from the three sources of truth.
 
 ## The rule of measure
 
@@ -123,17 +119,23 @@ stays at 1px, for borders and dividers only.
 
 ### Sizes the owner has set
 
-| Set                                       | Values                            | Decided                                              |
-| ----------------------------------------- | --------------------------------- | ---------------------------------------------------- |
-| Unit                                      | 7                                 | Mzizi's radius unit                                  |
-| Corners                                   | 5, 7, 12, 14, 17, and a pill      | 2026-12-22, when the smallest moved from 4 to 5      |
-| Page margins                              | 17, 28, 35, 42, each a variable   | 2026-12-22: phone, tablet, desktop, and wide desktop |
-| Controls on touch                         | 42, as drawn                      | 2026-12-22, lowered from 49                          |
-| Hero buttons and calls to action on touch | 49, as drawn, and nothing else is | 2026-12-22                                           |
+| Set                   | Values                             | Decided                                              |
+| --------------------- | ---------------------------------- | ---------------------------------------------------- |
+| Unit                  | 7                                  | Mzizi's radius unit                                  |
+| Corners               | 5, 7, 12, 14, 17, and a pill       | 2026-12-22, when the smallest moved from 4 to 5      |
+| Page margins          | 17, 28, 35, 42, each a variable    | 2026-12-22: phone, tablet, desktop, and wide desktop |
+| Controls on touch     | 42 standard, 45 for fields, 49, 56 | 2026-12-22                                           |
+| Controls with a mouse | 28, 33, 36, 42                     | 2026-12-22                                           |
 
-The control sizes are the height a person sees. The area that responds to a tap is a separate size,
-and stays at least 45px on touch, as the Bundu floor sets it. So a control drawn at 42 responds a
-little beyond its edge.
+The control sizes are the height a person sees:
+
+- **On touch,** 42 is the standard and 45 is for fields. 49 is only for hero buttons and calls to
+  action. 56 is there for an extra large control, and nothing uses it by default.
+- **With a mouse,** 28 is for dense screens, 33 is small, 36 is the standard and 42 is large. An
+  extra large of 49 is drafted here, and the owner has not set it.
+
+The area that responds to a tap is a separate size, and stays at least 45px on touch, as the Bundu
+floor sets it. So a control drawn at 42 responds a little beyond its edge.
 
 The minimum sizes for text, controls and spacing are
 [the Bundu floor](https://standards.bundu.org/bundu-floor/). The floor says how small a size may be;
@@ -151,8 +153,11 @@ the Order says which sizes exist.
 ## Counts and sizes are separate
 
 The seven numbers are for counts and what they mean. Styles and CSS follow the rule of measure
-alone. So **4 and 40 are never sizes**: four governance tiers are right, and a 4px corner or a
-40px button is not. And 6 is an allowed size, though it is not one of the seven numbers.
+alone. So **4 and 40 are never sizes**: four sets of colours are right, and a 4px corner or a 40px
+button is not. And 6 is an allowed size, though it is not one of the seven numbers.
+
+The Order also places the background colours on primes: their lightness steps are 2, 3, 5, 7, 11, 13
+and 17. Those are shades, not lengths, so the rule of measure does not apply to them.
 
 ## Check a size
 
@@ -186,26 +191,26 @@ every length in the Bundu floor.
 
 ## Where each part comes from
 
-| Part                                               | Source                                                                        |
-| -------------------------------------------------- | ----------------------------------------------------------------------------- |
-| The seven numbers and their domains                | The Mukoko Order 4.0, March 2026; both texts of the Bundu Order 5.0.2         |
-| The rule of the open set                           | Both texts of the Bundu Order; they differ on which sets are open             |
-| "Biblical mathematical patterns and prime numbers" | Owner, 2026-11-02, in Mzizi's brand guidelines                                |
-| Multiples of 3 or 7, or a prime; round up          | Owner, 2026-11-19, with the Bundu floor                                       |
-| Every kind of size                                 | Owner, 2026-12-22: "Cover everything"                                         |
-| 4 and 40 are counts, never sizes                   | Owner, 2026-12-22: "4 and 40 are for other things not styles and css"         |
-| The smallest corner, 5                             | Owner, 2026-12-22: "Make it 5"                                                |
-| Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft |
-| Touch controls at 42, and 49 for hero buttons      | Owner, 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"   |
-| The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                            |
+| Part                                               | Source                                                                                                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The seven numbers and their domains                | The Mukoko Order 4.0, March 2026; [the Bundu Order](https://bundu.org/newsroom/the-bundu-order-v5-0-1), July 2026                                       |
+| Sealed sets, and sets that grow                    | [The Bundu Order](https://bundu.org/newsroom/the-bundu-order-v5-0-1), July 2026; owner, 2026-12-22: "Mini-apps can grow"                                |
+| "Biblical mathematical patterns and prime numbers" | Owner, 2026-11-02, in Mzizi's brand guidelines                                                                                                          |
+| Multiples of 3 or 7, or a prime; round up          | Owner, 2026-11-19, with the Bundu floor                                                                                                                 |
+| Every kind of size                                 | Owner, 2026-12-22: "Cover everything"                                                                                                                   |
+| 4 and 40 are counts, never sizes                   | Owner, 2026-12-22: "4 and 40 are for other things not styles and css"                                                                                   |
+| The smallest corner, 5                             | Owner, 2026-12-22: "Make it 5"                                                                                                                          |
+| Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft                                                                           |
+| Control sizes                                      | Owner, 2026-12-22: "42, 45, 49 and 56 these are the variables", "49 is only for hero buttons or CTA", and "42 for both" for the large size with a mouse |
+| The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                                                                                                      |
 
-Mzizi's code also cites a Mukoko Order 4.0.2. No text of that version was found, and the canonical
-file names 4.0.1 as the version it replaced.
+A second text, kept in the Foundation's GitHub profile since October 2026, sealed the mini-apps at 17
+and counted three pillars in place of the three tiers. The owner settled the counts on the July text
+on 2026-12-22. Mzizi's code also cites a Mukoko Order 4.0.2, and no text of that version was found.
 
 ## Changes
 
 - **5.1.0 (proposed, 2026-12-22).** First published on standards.bundu.org. Adds the rule of measure
-  and its data file. No count changes.
-- **5.0.0 to 5.0.2 (July to November 2026).** The Mukoko Order becomes the Bundu Order, in the two
-  texts compared above.
+  and its data file, and lists the sealed sets in one place.
+- **5.0.0 to 5.0.2 (July to November 2026).** The Mukoko Order becomes the Bundu Order.
 - **4.0 and 4.0.1 (March 2026).** The Mukoko Order.

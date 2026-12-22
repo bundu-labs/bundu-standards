@@ -20,7 +20,8 @@ Versions released before then are not renumbered.
   Order's. Two texts carry the number 5.0.2 and differ on which counts are sealed; the page sets out
   both and picks neither. The rule of measure, until now only inside the Bundu floor, covers every length on a screen:
   spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
-  the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42) and the
+  the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42), the
+  touch control heights as drawn (42, and 49 for hero buttons and calls to action) and the
   1px hairline exception.
 - **Bundu floor 1.1.1** refers to the Order for its number rule instead of holding a copy. No value
   changed. In `floor.json`, `numberRule.allowed`, `direction` and `exceptions` give way to a link to

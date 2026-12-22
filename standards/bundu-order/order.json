@@ -170,6 +170,11 @@
         "allowed": 1281,
         "layout": 1281
       }
-    ]
+    ],
+    "touchControlDrawnPx": {
+      "control": 42,
+      "heroOrCallToAction": 49
+    },
+    "touchControlNote": "Drawn heights. The tap area is the Bundu floor's 45, whatever is drawn."
   }
 }

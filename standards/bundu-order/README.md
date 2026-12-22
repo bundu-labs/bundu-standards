@@ -123,11 +123,17 @@ stays at 1px, for borders and dividers only.
 
 ### Sizes the owner has set
 
-| Set          | Values                          | Decided                                              |
-| ------------ | ------------------------------- | ---------------------------------------------------- |
-| Unit         | 7                               | Mzizi's radius unit                                  |
-| Corners      | 5, 7, 12, 14, 17, and a pill    | 2026-12-22, when the smallest moved from 4 to 5      |
-| Page margins | 17, 28, 35, 42, each a variable | 2026-12-22: phone, tablet, desktop, and wide desktop |
+| Set                                       | Values                            | Decided                                              |
+| ----------------------------------------- | --------------------------------- | ---------------------------------------------------- |
+| Unit                                      | 7                                 | Mzizi's radius unit                                  |
+| Corners                                   | 5, 7, 12, 14, 17, and a pill      | 2026-12-22, when the smallest moved from 4 to 5      |
+| Page margins                              | 17, 28, 35, 42, each a variable   | 2026-12-22: phone, tablet, desktop, and wide desktop |
+| Controls on touch                         | 42, as drawn                      | 2026-12-22, lowered from 49                          |
+| Hero buttons and calls to action on touch | 49, as drawn, and nothing else is | 2026-12-22                                           |
+
+The control sizes are the height a person sees. The area that responds to a tap is a separate size,
+and stays at least 45px on touch, as the Bundu floor sets it. So a control drawn at 42 responds a
+little beyond its edge.
 
 The minimum sizes for text, controls and spacing are
 [the Bundu floor](https://standards.bundu.org/bundu-floor/). The floor says how small a size may be;
@@ -190,6 +196,7 @@ every length in the Bundu floor.
 | 4 and 40 are counts, never sizes                   | Owner, 2026-12-22: "4 and 40 are for other things not styles and css"         |
 | The smallest corner, 5                             | Owner, 2026-12-22: "Make it 5"                                                |
 | Page margins from 17 to 42, as variables           | Owner, 2026-12-22; which step goes with which screen was matched in the draft |
+| Touch controls at 42, and 49 for hero buttons      | Owner, 2026-12-22: "49 is lowered to 42 49 is only for hero buttons or CTA"   |
 | The hairline, and what the rule does not measure   | Drafted for this version, for the owner to confirm                            |
 
 Mzizi's code also cites a Mukoko Order 4.0.2. No text of that version was found, and the canonical

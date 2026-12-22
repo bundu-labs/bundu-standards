@@ -926,6 +926,12 @@ mod tests {
             "counts, never sizes (owner, 2026-12-22)"
         );
 
+        // Touch controls as drawn (owner, 2026-12-22). The tap area is the floor's, not the Order's.
+        let drawn = &m["touchControlDrawnPx"];
+        assert_eq!(drawn["control"], 42);
+        assert_eq!(drawn["heroOrCallToAction"], 49);
+        assert!(rule.allowed(42) && rule.allowed(49));
+
         // The rounding table: computed, and the same on the page as in the data.
         let rows: Vec<Vec<String>> = m["roundUp"]
             .as_array()

@@ -606,6 +606,16 @@ pub fn audit(page: &str, bundle: &str) -> Vec<String> {
                     .any(|d| d.contains(needle))
         })
     };
+    // The phone menu button is drawn at the control size (42px on touch, the Bundu Order), under
+    // the 45px tap floor, so its tap area reaches past its edge: an `::after` inset by the gap.
+    let tap_extended = shell_rules.iter().any(|(_, r)| {
+        selector_text(r).is_some_and(|s| {
+            s.contains("[data-slot=\"menu-trigger\"]") && s.trim_end().ends_with(":after")
+        }) && declarations(r)
+            .into_iter()
+            .map(decl_text)
+            .any(|d| d.starts_with("inset:") && d.contains("var(--target-floor)"))
+    });
     for slot in [
         "skip-link",
         "menu-trigger",
@@ -613,8 +623,11 @@ pub fn audit(page: &str, bundle: &str) -> Vec<String> {
         "sidebar-item",
         "footer-link",
     ] {
-        // `height` or `min-height`: the menu button is a square of the hit region.
-        if !shell_has(slot, "height: var(--target-floor)") {
+        // `height` or `min-height`, at the floor or at `max()` of the floor and the control size.
+        let full = shell_has(slot, "height: var(--target-floor)")
+            || shell_has(slot, "height: max(var(--target-floor)")
+            || (slot == "menu-trigger" && tap_extended);
+        if !full {
             p.push(format!(
                 "the shell's `{slot}` must be at least var(--target-floor) high"
             ));
@@ -785,6 +798,11 @@ mod tests {
                 "touch floor",
                 PAGE_SOURCE.to_owned(),
                 BUNDLE.replacen("--target-floor: 2.8125rem", "--target-floor: 2rem", 1),
+            ),
+            (
+                "menu tap area",
+                PAGE_SOURCE.replace("[data-slot=\"menu-trigger\"]::after", ".unused::after"),
+                BUNDLE.replace("[data-slot=\"menu-trigger\"]:after", ".unused:after"),
             ),
             (
                 "leading",

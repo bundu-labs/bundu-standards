@@ -1009,7 +1009,12 @@ mod tests {
         }
         assert!(DOCUMENTS.contains_key("weather-colour-scales"));
         assert!(DOCUMENTS.contains_key("conversation-interchange"));
-        for slug in ["ai-guardrails", "harness-checklist", "bundu-floor"] {
+        for slug in [
+            "ai-guardrails",
+            "harness-checklist",
+            "bundu-floor",
+            "bundu-order",
+        ] {
             assert!(DOCUMENTS.contains_key(slug), "{slug}");
         }
     }
@@ -1069,33 +1074,191 @@ mod tests {
         );
     }
 
-    /// The number rule of the Bundu floor: a multiple of 3, a multiple of 7, or a prime.
-    fn allowed(n: u64) -> bool {
-        n % 3 == 0 || n % 7 == 0 || (n > 1 && (2..n).take_while(|i| i * i <= n).all(|i| n % i != 0))
+    /// The Bundu Order's rule of measure, as `order.json` states it.
+    struct Measure {
+        multiples: Vec<u64>,
+        primes: bool,
+        seven: u64,
+    }
+
+    impl Measure {
+        fn of(order: &serde_json::Value) -> Self {
+            let m = &order["measure"];
+            Measure {
+                multiples: numbers(&m["multiplesOf"]),
+                primes: m["primes"].as_bool().unwrap(),
+                seven: m["layout"]["multipleOf"].as_u64().unwrap(),
+            }
+        }
+
+        fn allowed(&self, n: u64) -> bool {
+            self.multiples.iter().any(|m| n.is_multiple_of(*m))
+                || (self.primes
+                    && n > 1
+                    && (2..n)
+                        .take_while(|i| i * i <= n)
+                        .all(|i| !n.is_multiple_of(i)))
+        }
+
+        fn round_up(&self, n: u64) -> u64 {
+            (n..).find(|n| self.allowed(*n)).unwrap()
+        }
+    }
+
+    fn order() -> serde_json::Value {
+        serde_json::from_str(&file("bundu-order", "order.json")).unwrap()
+    }
+
+    fn numbers(v: &serde_json::Value) -> Vec<u64> {
+        let all = v.as_array().unwrap().iter();
+        all.map(|n| n.as_u64().unwrap()).collect()
+    }
+
+    /// The cells of the Markdown table under `heading`, without its header rows.
+    fn table(readme: &str, heading: &str) -> Vec<Vec<String>> {
+        let at = readme.find(&format!("{heading}\n")).expect(heading);
+        readme[at..]
+            .lines()
+            .skip_while(|l| !l.starts_with('|'))
+            .take_while(|l| l.starts_with('|'))
+            .skip(2)
+            .map(|l| {
+                let cells = l.trim_matches('|').split('|');
+                cells.map(|c| c.trim().to_owned()).collect()
+            })
+            .collect()
     }
 
     #[test]
-    fn every_length_in_the_bundu_floor_keeps_the_number_rule() {
+    fn the_bundu_order_keeps_its_own_rule() {
+        let v = order();
+        let rule = Measure::of(&v);
+        let m = &v["measure"];
+        let readme = file("bundu-order", "README.md");
+
+        let radii = numbers(&m["radiusPx"]);
+        assert_eq!(radii, [5, 7, 12, 14, 17], "the owner's set, 2026-12-22");
+        assert!(radii.iter().all(|r| rule.allowed(*r)));
+
+        // Page margins step on the seven, apart from the exception the standard names.
+        let exceptions = numbers(
+            &m["exceptions"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|e| e["px"].clone())
+                .collect(),
+        );
+        assert_eq!(exceptions, [1, 17]);
+        for (screen, px) in m["pageMarginPx"].as_object().unwrap() {
+            let px = px.as_u64().unwrap();
+            assert!(rule.allowed(px), "{screen}: {px}");
+            assert!(
+                px.is_multiple_of(rule.seven) || exceptions.contains(&px),
+                "{screen}: {px}"
+            );
+        }
+        assert!(!rule.allowed(1), "the hairline is an exception");
+        assert!(
+            !rule.allowed(4) && !rule.allowed(40),
+            "counts, never sizes (owner, 2026-12-22)"
+        );
+
+        // Control heights as drawn (owner, 2026-12-22). The tap area is the floor's.
+        let heights = |on: &str| -> Vec<u64> {
+            let set = m["controlPx"][on].as_object().unwrap();
+            let mut px: Vec<u64> = set.values().map(|v| v.as_u64().unwrap()).collect();
+            px.sort_unstable();
+            px
+        };
+        assert_eq!(heights("touch"), [42, 45, 49, 56]);
+        assert_eq!(heights("mouse"), [28, 33, 36, 42]);
+        for on in ["touch", "mouse", "drafted"] {
+            assert!(heights(on).iter().all(|px| rule.allowed(*px)), "{on}");
+        }
+
+        // The rounding table: computed, and the same on the page as in the data.
+        let rows: Vec<Vec<String>> = m["roundUp"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|r| {
+                let usual = r["usual"].as_u64().unwrap();
+                assert_eq!(r["allowed"], rule.round_up(usual), "{usual}");
+                assert_eq!(
+                    r["layout"],
+                    usual.next_multiple_of(rule.seven),
+                    "{usual} on the seven"
+                );
+                ["usual", "allowed", "layout"]
+                    .map(|k| r[k].to_string())
+                    .to_vec()
+            })
+            .collect();
+        assert_eq!(
+            table(&readme, "### Common sizes and what they become"),
+            rows
+        );
+
+        // The seven numbers and their domains are the page's.
+        let domains: Vec<Vec<String>> = v["number"]["domains"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|d| {
+                vec![
+                    d["number"].to_string(),
+                    d["domain"].as_str().unwrap().into(),
+                ]
+            })
+            .collect();
+        let on_page: Vec<Vec<String>> = table(&readme, "## The rule of number")
+            .into_iter()
+            .map(|r| r[..2].to_vec())
+            .collect();
+        assert_eq!(on_page, domains);
+        assert!(readme.contains(&format!(
+            "{} of the whole numbers from 1 to 100",
+            (1..=100).filter(|n| rule.allowed(*n)).count()
+        )));
+        assert!(readme.contains(&format!(
+            "**Version {}, {}.**",
+            v["version"].as_str().unwrap(),
+            v["status"].as_str().unwrap()
+        )));
+    }
+
+    #[test]
+    fn every_length_in_the_bundu_floor_keeps_the_bundu_order() {
         let v: serde_json::Value =
             serde_json::from_str(&file("bundu-floor", "floor.json")).unwrap();
+        // The floor holds no copy of the rule: it names the standard that does.
+        assert_eq!(v["numberRule"]["standard"], "bundu_order");
+        let rule = Measure::of(&order());
         let sevens: Vec<String> = v["numberRule"]["multipleOf7"]
             .as_array()
             .unwrap()
             .iter()
             .map(|s| s.as_str().unwrap().to_owned())
             .collect();
-        fn walk(v: &serde_json::Value, at: &str, sevens: &[String], seen: &mut Vec<u64>) {
+        fn walk(
+            v: &serde_json::Value,
+            at: &str,
+            rule: &Measure,
+            sevens: &[String],
+            seen: &mut Vec<u64>,
+        ) {
             let Some(m) = v.as_object() else { return };
             if let Some(px) = m.get("px").and_then(|p| p.as_u64()) {
                 assert!(
-                    allowed(px),
-                    "{at}: {px} is not a multiple of 3 or 7, or a prime"
+                    rule.allowed(px),
+                    "{at}: {px} is not a size the Bundu Order allows"
                 );
                 if let Some(r) = m.get("recommended").and_then(|r| r.as_u64()) {
                     assert!(px >= r, "{at}: {px} is below the recommended {r}");
                 }
                 if sevens.iter().any(|s| at.starts_with(s.as_str())) {
-                    assert_eq!(px % 7, 0, "{at}: this layer steps on the seven");
+                    assert_eq!(px % rule.seven, 0, "{at}: this layer steps on the seven");
                 }
                 seen.push(px);
             }
@@ -1105,11 +1268,11 @@ mod tests {
                 } else {
                     format!("{at}.{k}")
                 };
-                walk(x, &path, sevens, seen);
+                walk(x, &path, rule, sevens, seen);
             }
         }
         let mut seen = Vec::new();
-        walk(&v, "", &sevens, &mut seen);
+        walk(&v, "", &rule, &sevens, &mut seen);
         assert!(seen.len() > 30, "the walk found the values");
         // The owner's values of 2026-11-19.
         assert_eq!(v["hitArea"]["touch"]["px"], 45);
@@ -1118,7 +1281,7 @@ mod tests {
         assert_eq!(v["controlHeight"]["large"]["px"], 41);
         assert_eq!(v["spacing"]["page"]["edge"]["default"]["px"], 17);
         assert_eq!(v["spacing"]["control"]["between"]["dense"]["px"], 9);
-        assert!(!allowed(44) && !allowed(16) && allowed(45) && allowed(17));
+        assert!(!rule.allowed(44) && !rule.allowed(16) && rule.allowed(45) && rule.allowed(17));
     }
 
     #[test]

@@ -19,9 +19,9 @@ path = "src/main.rs"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 # Mzizi Roots: the pages are Roots element trees rendered on the server, with the Mzizi badge,
-# inside Mzizi's docs shell (through `bundu-site`). Same source as `site/Cargo.toml` (a branch
-# pin until mzizi-registry PR 803 is released), so there is one copy of the crate.
-mzizi-roots = { git = "https://github.com/mzizi-dev/mzizi-registry", rev = "f19ae76f5df6dce76b8ecc8b6e01d6226e7adddb", default-features = false }
+# inside Mzizi's docs shell (through `bundu-site`). Same version as `site/Cargo.toml`, so there is
+# one copy of the crate.
+mzizi-roots = { version = "0.14.0", default-features = false }
 bundu-site = { path = "../../site" }
 # The server: axum on tokio, and a small HTTPS client (rustls, no OpenSSL) for the file
 # endpoint's reads of GitHub.

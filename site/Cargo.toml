@@ -16,14 +16,13 @@ audit = ["dep:lightningcss", "dep:mzizi-tokens"]
 # Mzizi Roots: the page frame is Mzizi's docs shell (`components::docs_shell`), built on the Roots
 # element tree, with no UI framework. `default-features = false` keeps out the older Dioxus
 # crates the default features re-export.
-# PINNED TO A BRANCH: the docs shell is in mzizi-dev/mzizi-registry PR 803 (branch
-# feat/roots-docs-shell), not yet on main or crates.io. Once it is merged and published, this
-# becomes `mzizi-roots = { version = "<release>", default-features = false }`.
-mzizi-roots = { git = "https://github.com/mzizi-dev/mzizi-registry", rev = "f19ae76f5df6dce76b8ecc8b6e01d6226e7adddb", default-features = false }
+# Mzizi Roots 0.14.0 from crates.io: the docs shell (`docs_shell`) and the element tree. No
+# default features, so no Dioxus. site/tokens/PIN names the registry commit of the same release.
+mzizi-roots = { version = "0.14.0", default-features = false }
 lightningcss = { version = "=1.0.0-alpha.72", default-features = false, optional = true }
 # The Bundu floor's numbers (45px hit region, 9px control gap, ...), for the audit to hold the
 # stylesheet to: read from the crate, not retyped.
-mzizi-tokens = { version = "0.11", optional = true }
+mzizi-tokens = { version = "0.12", optional = true }
 
 # build.rs inlines tokens.css into the page CSS and minifies it with Lightning CSS: the same
 # crate, version, features and browser targets as mzizi-registry's `mzizi-css` (the Rust build there).

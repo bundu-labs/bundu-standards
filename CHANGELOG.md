@@ -13,6 +13,21 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### The Bundu Order (adopted, #199)
+
+- **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, adopted by
+  the owner on 2026-12-22). The rule of number holds the seven numbers and their domains, the sealed
+  sets, and the sets that grow: mini-apps (17 is the founding set) and products. The rule of measure,
+  until now only inside the Bundu floor, covers every length on a screen: spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
+  the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42), the
+  control heights as drawn (42, 45, 49 and 56 on touch; 28, 33, 36 and 42 with a mouse) and the
+  1px hairline exception.
+- **Bundu floor 1.1.1** refers to the Order for its number rule instead of holding a copy. No value
+  changed. In `floor.json`, `numberRule.allowed`, `direction` and `exceptions` give way to a link to
+  `order.json`.
+- `openapi.json` describes the three new routes. A test holds the Order's own sets, its rounding
+  table and every length in the floor to the rule as `order.json` states it.
+
 ### Standards and vocabulary on Mzizi's Rust docs shell
 
 - standards.bundu.org and vocab.bundu.org are framed in Mzizi's docs shell
@@ -24,9 +39,9 @@ Versions released before then are not renumbered.
   Ecosystem column and the keyboard help. Copper accent. Issue #193.
 - Dioxus is gone from the repository: `bundu-site` and the standards pages
   are Mzizi Roots element trees, rendered with no UI framework.
-- `mzizi-roots` is pinned to the PR's commit until it is released;
-  `site/tools/vendor-tokens.sh` now vendors `docs-shell.css` with the
-  tokens from the same commit.
+- `mzizi-roots` 0.14.0 from crates.io, which carries the spacing fix
+  (mzizi-registry #806) and the Bundu Order sizes; `site/tools/vendor-tokens.sh`
+  now vendors `docs-shell.css` with the tokens from that release's commit.
 - The Copy button is a pill.
 - The page audit knows the shell (`data-slot` skip link, header and brand)
   and checks heading order inside `main`; the stylesheet audit checks the
@@ -372,6 +387,11 @@ Versions released before then are not renumbered.
 
 ### Fixed
 
+- Updated serde_json from 1.0.154 to 1.0.157. `cargo audit` flagged 1.0.154
+  for RUSTSEC-2026-0659 (invalid UTF-8 in a `bool` map-key error),
+  RUSTSEC-2026-0649 (`RawValue` from a map skipped JSON validation) and
+  RUSTSEC-2026-0650 (stack overflow parsing nested `Value`). The audit is
+  clean of those three advisories after the bump.
 - **The Worker's tests draw a fresh CSP nonce** instead of the fixed
   `0123…cdef` value, which CodeQL reported as a hard-coded cryptographic value
   (`rust/hard-coded-cryptographic-value`, critical) on the OpenAPI drift tests

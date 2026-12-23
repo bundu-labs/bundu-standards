@@ -27,9 +27,8 @@ footer), one `styles/site.css` served by both at `/styles/site.css`.
   controls, 17px page edge, 17/15px body, 14px captions, 1.5 leading, a visible `:focus-visible`
   ring, forced colours, reduced motion, wrapping, `.sr-only`.
 
-`mzizi-roots` is pinned to the commit of mzizi-dev/mzizi-registry PR 803 (the docs shell) until it
-is released; the vendored `tokens/docs-shell.css` and `tokens/tokens.css` come from the same
-commit (`tokens/PIN`).
+`mzizi-roots` is the 0.14.0 release from crates.io; the vendored `tokens/docs-shell.css` and
+`tokens/tokens.css` come from that release's registry commit (`tokens/PIN`).
 
 ## Styles: tokens only
 

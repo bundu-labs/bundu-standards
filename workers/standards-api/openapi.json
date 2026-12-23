@@ -931,6 +931,144 @@
         }
       }
     },
+    "/bundu-order/": {
+      "get": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: the standard",
+        "description": "The page of the standard The Bundu Order, published here, rendered from standards/bundu-order/README.md.",
+        "operationId": "getBunduOrder",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PrivateCache"
+              },
+              "Content-Security-Policy": {
+                "$ref": "#/components/headers/ContentSecurityPolicy"
+              }
+            },
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: the standard (headers only)",
+        "operationId": "headBunduOrder",
+        "responses": {
+          "200": {
+            "description": "OK: the GET response's headers, without a body.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PrivateCache"
+              },
+              "Content-Security-Policy": {
+                "$ref": "#/components/headers/ContentSecurityPolicy"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bundu-order/README.md": {
+      "get": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: README.md",
+        "description": "The standard's text, as Markdown.",
+        "operationId": "getBunduOrderREADMEMd",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PublicCache"
+              },
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/AnyOrigin"
+              }
+            },
+            "content": {
+              "text/markdown; charset=utf-8": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: README.md (headers only)",
+        "operationId": "headBunduOrderREADMEMd",
+        "responses": {
+          "200": {
+            "description": "OK: the GET response's headers, without a body.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PublicCache"
+              },
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/AnyOrigin"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bundu-order/order.json": {
+      "get": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: order.json",
+        "description": "The Order's rules and values as data, CC0.",
+        "operationId": "getBunduOrderOrderJson",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PublicCache"
+              },
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/AnyOrigin"
+              }
+            },
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/BunduOrder"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "tags": ["documents"],
+        "summary": "The Bundu Order: order.json (headers only)",
+        "operationId": "headBunduOrderOrderJson",
+        "responses": {
+          "200": {
+            "description": "OK: the GET response's headers, without a body.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/PublicCache"
+              },
+              "Access-Control-Allow-Origin": {
+                "$ref": "#/components/headers/AnyOrigin"
+              }
+            }
+          }
+        }
+      }
+    },
     "/bundu-floor/": {
       "get": {
         "tags": ["documents"],
@@ -3027,6 +3165,41 @@
             "items": {
               "type": "object"
             }
+          }
+        }
+      },
+      "BunduOrder": {
+        "type": "object",
+        "required": ["name", "version", "status", "number", "measure"],
+        "properties": {
+          "$comment": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["adopted", "proposed"]
+          },
+          "decided": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "replaces": {
+            "type": "string"
+          },
+          "number": {
+            "type": "object"
+          },
+          "measure": {
+            "type": "object"
           }
         }
       },

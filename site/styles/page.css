@@ -28,6 +28,27 @@ body {
 main {
   overflow-wrap: anywhere;
 }
+/* The phone menu button is drawn at the control size (42px on touch, the Bundu Order), under the
+ * Bundu floor's 45px tap area, so the area that answers a tap reaches past its edge. Where the
+ * button is drawn larger than the floor (a desktop window), the inset is positive and changes
+ * nothing. Upstream: mzizi-dev/mzizi-registry#860. */
+[data-slot="menu-trigger"] {
+  position: relative;
+}
+[data-slot="menu-trigger"]::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--size-control-icon) - var(--target-floor)) / 2);
+}
+/* From 50rem the header carries the brand and Mzizi's shell hides the sidebar's copy, but a shell
+ * rule of higher specificity draws it again, so the brand showed twice on a desktop. This restores
+ * the shell's intent at the shell's own breakpoint until the fix lands upstream
+ * (mzizi-dev/mzizi-registry#860). */
+@media (min-width: 50rem) {
+  [data-slot="docs-shell"] [data-slot="sidebar-brand"] {
+    display: none;
+  }
+}
 /* The Bundu mark in the shell's brand: the light or the dark image, by colour scheme. */
 [data-slot="brand-mark"] img {
   display: block;

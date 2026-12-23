@@ -13,6 +13,13 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Standards and vocabulary on Vercel containers
+
+- `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of
+  one project, picked by host: a host with `vocab` in it goes to the vocabulary, any other to
+  standards. Coolify was not stable enough for production (owner, 2026-12-23). The root
+  `Dockerfile` stays for Coolify until the Vercel sites have proven themselves.
+
 ### The Bundu Order (adopted, #199)
 
 - **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, adopted by

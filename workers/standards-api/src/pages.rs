@@ -1,12 +1,13 @@
-//! The pages of standards.bundu.org, rendered on the server with Dioxus (Mzizi Roots).
+//! The pages of standards.bundu.org, built as Mzizi Roots element trees and rendered on the
+//! server, inside Mzizi's docs shell (through `bundu-site`). No UI framework.
 //!
-//! The pages: the layout and its page kinds, styled by `styles/site.css`. A standard's status is the Mzizi
-//! badge (`mzizi-roots`), which carries the registry's `data-slot` and `data-portal`; the
-//! site ships no Tailwind, so its `.chip` rules give the badge its look.
+//! The page kinds, styled by `styles/site.css`. A standard's status is the Mzizi badge
+//! (`mzizi-roots`), which carries the registry's `data-slot`; the site ships no Tailwind, so its
+//! `.chip` rules give the badge its look.
 
 use crate::register::{self, Register, Standard, SITE};
-use bundu_site::NavLink;
-use dioxus::prelude::*;
+use bundu_site::html::{el, text, trusted, Node};
+use bundu_site::{item, link, FooterColumn, SidebarGroup};
 use mzizi_roots::components::badge::{self, BadgeVariant};
 use std::sync::LazyLock;
 
@@ -76,21 +77,21 @@ pub fn render(path: &str) -> Option<Page> {
     match trimmed {
         "" => html(document(
             path,
-            rsx! { Index {} },
+            index(),
             home_meta(),
             None,
             serde_json::from_str(&register::index_json(r, SITE)).ok(),
         )),
         "/register" => html(document(
             path,
-            rsx! { RegisterTab { status: "adopted" } },
+            register_tab("adopted"),
             ("Register — Bundu standards".into(), TAB_DESCRIPTION.into()),
             Some(register::defined_term_set(r, SITE)),
             Some(register::tab_json(r, "adopted", SITE)),
         )),
         "/register/proposed" => html(document(
             path,
-            rsx! { RegisterTab { status: "proposed" } },
+            register_tab("proposed"),
             (
                 "Proposed register — Bundu standards".into(),
                 TAB_DESCRIPTION.into(),
@@ -118,7 +119,7 @@ pub fn render(path: &str) -> Option<Page> {
         }),
         "/accessibility" => html(document(
             path,
-            rsx! { Accessibility {} },
+            accessibility(),
             accessibility_meta(),
             None,
             None,
@@ -137,7 +138,7 @@ pub fn render(path: &str) -> Option<Page> {
             let s = r.get(doc["id"].as_str()?)?;
             html(document(
                 path,
-                rsx! { StandardDocument { slug: slug.to_owned() } },
+                standard_document(slug)?,
                 (
                     format!("{} — Bundu standards", s.name),
                     register::one_line(&s.governs).replace('`', ""),
@@ -151,7 +152,7 @@ pub fn render(path: &str) -> Option<Page> {
             let s = r.get(id)?;
             html(document(
                 path,
-                rsx! { StandardPage { id: s.id.clone() } },
+                standard_page(s),
                 (
                     format!("{} — Bundu standards", s.name),
                     register::one_line(&s.governs).replace('`', ""),
@@ -180,10 +181,59 @@ fn accessibility_meta() -> (String, String) {
     )
 }
 
-/// The whole document: the shared shell (`bundu-site`) around `main`.
+/// The sidebar: the register's two tabs, our own standards, and the site's other pages.
+fn sidebar(path: &str) -> Vec<SidebarGroup> {
+    let r = &*REGISTER;
+    let mut ours: Vec<(String, String)> = DOCUMENTS
+        .iter()
+        .filter_map(|(slug, doc)| {
+            let s = r.get(doc["id"].as_str()?)?;
+            Some((s.name.clone(), format!("/{slug}/")))
+        })
+        .collect();
+    ours.sort();
+    vec![
+        SidebarGroup {
+            label: "Register".into(),
+            items: register::TABS
+                .iter()
+                .map(|(s, label, href)| item(path, &format!("{label} ({})", r.count(s)), href))
+                .collect(),
+        },
+        SidebarGroup {
+            label: "Our standards".into(),
+            items: ours
+                .iter()
+                .map(|(name, href)| item(path, name, href))
+                .collect(),
+        },
+        SidebarGroup {
+            label: "This site".into(),
+            items: vec![item(path, "Accessibility", "/accessibility/")],
+        },
+    ]
+}
+
+/// The site's own footer column: its data, for machines and other repositories.
+fn footer_columns() -> Vec<FooterColumn> {
+    vec![FooterColumn {
+        title: "Data".into(),
+        links: vec![
+            link("Register as JSON", "/register/index.json"),
+            link("OpenAPI description", OPENAPI_PATH),
+            link("The site as text (llms.txt)", LLMS_PATH),
+            link(
+                "Source on GitHub",
+                "https://github.com/bundu-labs/bundu-standards",
+            ),
+        ],
+    }]
+}
+
+/// The whole document: the shared frame (`bundu-site`, Mzizi's docs shell) around `main`.
 fn document(
     path: &str,
-    main: Element,
+    main: Vec<Node>,
     (title, description): (String, String),
     json_ld: Option<serde_json::Value>,
     page_json: Option<serde_json::Value>,
@@ -197,49 +247,21 @@ fn document(
         title,
         description,
         brand: "Bundu standards".into(),
-        links: vec![
-            NavLink::new("Register", "/register/"),
-            NavLink::new("JSON", "/register/index.json").hint("the register as JSON data"),
-            NavLink::new("Source", "https://github.com/bundu-labs/bundu-standards")
-                .hint("code on GitHub"),
-            NavLink::new("Accessibility", "/accessibility/"),
-        ],
+        sidebar: sidebar(path),
+        footer_columns: footer_columns(),
         json_label: "JSON".into(),
         json_ld: json_ld.map(script),
         page_json: page_json.map(|v| ("application/json".to_owned(), script(v))),
     };
-    let head = rsx! {
-        // The OpenAPI description of every route here (RFC 8631 service-desc).
-        link { rel: "service-desc", r#type: "application/openapi+json", href: OPENAPI_PATH }
-    };
-    let footer = rsx! {
-        p {
-            "Published by the "
-            a { href: "https://www.bundu.org", "Bundu Foundation" }
-            ". The register is CC0."
-        }
-        p {
-            "Every page works with a keyboard alone: "
-            kbd { "Tab" }
-            " moves forward, "
-            kbd { "Shift" }
-            "+"
-            kbd { "Tab" }
-            " moves back, "
-            kbd { "Enter" }
-            " follows a link. Read the "
-            a { href: "/accessibility/", "accessibility statement" }
-            " or "
-            a { href: "https://github.com/bundu-labs/bundu-standards/issues/new?title=Accessibility%3A%20", "report a barrier" }
-            "."
-        }
-    };
-    bundu_site::render(page, head, footer, main)
+    // The OpenAPI description of every route here (RFC 8631 service-desc).
+    let head = format!(
+        r#"<link rel="service-desc" type="application/openapi+json" href="{OPENAPI_PATH}">"#
+    );
+    bundu_site::render(&page, &head, "The register is CC0.", main)
 }
 
 /// A standard's status: the Mzizi badge, read as "Status: adopted" by a screen reader.
-#[component]
-fn Status(status: String) -> Element {
+fn status(status: &str) -> Node {
     let variant = if status == "adopted" {
         BadgeVariant::Default
     } else {
@@ -247,132 +269,213 @@ fn Status(status: String) -> Element {
     };
     // The badge is unstyled and takes text only, so the screen-reader prefix sits beside it in a
     // wrapper; the wrapper carries `data-md`, which is what the Markdown view reads.
-    let chip = badge::render(&badge::RenderProps {
+    let chip = badge::node(&badge::RenderProps {
         variant,
         class: format!("chip {status}"),
-        text: status.clone(),
+        text: status.to_owned(),
     });
-    let inner = format!(r#"<span class="sr-only">Status: </span>{chip}"#);
-    rsx! {
-        span { "data-md": " ({status})", dangerous_inner_html: "{inner}" }
-    }
+    let md = format!(" ({status})");
+    el(
+        "span",
+        &[("data-md", md.as_str())],
+        vec![
+            el("span", &[("class", "sr-only")], vec![text("Status: ")]),
+            chip,
+        ],
+    )
 }
 
-#[component]
-fn Index() -> Element {
+fn a(href: &str, children: Vec<Node>) -> Node {
+    el("a", &[("href", href)], children)
+}
+
+fn p(children: Vec<Node>) -> Node {
+    el("p", &[], children)
+}
+
+fn index() -> Vec<Node> {
     let c = REGISTER.counts;
-    rsx! {
-        h1 { "Bundu standards" }
-        p { "If a standard exists, we adopt it. If none exists, we build one and publish it." }
-        p {
-            "Data from a source that does not match a standard is converted at the edge, and only the standard form is stored or served."
-        }
-        p {
-            "The "
-            a { href: "/register/", "register" }
-            " lists {c.total} standards: "
-            a { href: "/register/", "{c.adopted} adopted" }
-            " and "
-            a { href: "/register/proposed/", "{c.proposed} proposed" }
-            "."
-        }
-        h2 { "For other repositories" }
-        p { "Read the register at a commit, with no credential. Pin the sha256 of each file." }
-        pre { tabindex: "0", role: "region", "aria-label": "Example requests",
-            "GET /register/latest\nGET /<commit>/register/register.yaml"
-        }
-    }
+    vec![
+        el("h1", &[], vec![text("Bundu standards")]),
+        p(vec![text(
+            "If a standard exists, we adopt it. If none exists, we build one and publish it.",
+        )]),
+        p(vec![text(
+            "Data from a source that does not match a standard is converted at the edge, and only the standard form is stored or served.",
+        )]),
+        p(vec![
+            text("The "),
+            a("/register/", vec![text("register")]),
+            text(format!(" lists {} standards: ", c.total)),
+            a("/register/", vec![text(format!("{} adopted", c.adopted))]),
+            text(" and "),
+            a(
+                "/register/proposed/",
+                vec![text(format!("{} proposed", c.proposed))],
+            ),
+            text("."),
+        ]),
+        el("h2", &[], vec![text("For other repositories")]),
+        p(vec![text(
+            "Read the register at a commit, with no credential. Pin the sha256 of each file.",
+        )]),
+        el(
+            "pre",
+            &[
+                ("tabindex", "0"),
+                ("role", "region"),
+                ("aria-label", "Example requests"),
+            ],
+            vec![text(
+                "GET /register/latest\nGET /<commit>/register/register.yaml",
+            )],
+        ),
+    ]
 }
 
-/// A register field as paragraphs, with `code` in backticks shown as code. Inline, the
-/// paragraphs run on in one line, for the register's lists.
-#[component]
-fn Text(text: String, inline: bool) -> Element {
-    let paras = register::paragraphs(&text);
+/// A paragraph's runs, with `code` in backticks shown as code.
+fn runs(para: &str) -> Vec<Node> {
+    register::code_spans(para)
+        .into_iter()
+        .map(|(is_code, run)| {
+            if is_code {
+                el("code", &[], vec![text(run)])
+            } else {
+                text(run)
+            }
+        })
+        .collect()
+}
+
+/// A register field as paragraphs. Inline, the paragraphs run on in one line, for the
+/// register's lists.
+fn field(value: &str, inline: bool) -> Vec<Node> {
+    let paras = register::paragraphs(value);
     if inline {
-        rsx! {
-            for (i, para) in paras.iter().enumerate() {
-                if i > 0 { " " }
-                for (is_code, run) in register::code_spans(para) {
-                    if is_code { code { "{run}" } } else { "{run}" }
-                }
+        let mut out = Vec::new();
+        for (i, para) in paras.iter().enumerate() {
+            if i > 0 {
+                out.push(text(" "));
             }
+            out.extend(runs(para));
         }
+        out
     } else {
-        rsx! {
-            for para in paras.iter() {
-                p {
-                    for (is_code, run) in register::code_spans(para) {
-                        if is_code { code { "{run}" } } else { "{run}" }
-                    }
-                }
-            }
-        }
+        paras.iter().map(|para| p(runs(para))).collect()
     }
 }
 
 /// One tab of the register: the tabs, then the standards of one status, grouped by domain.
-#[component]
-fn RegisterTab(status: String) -> Element {
+fn register_tab(status_name: &str) -> Vec<Node> {
     let r = &*REGISTER;
-    let domains = r.domains_with(&status);
-    let n = r.count(&status);
-    let lead = if status == "adopted" {
+    let domains = r.domains_with(status_name);
+    let n = r.count(status_name);
+    let lead = if status_name == "adopted" {
         format!("{n} adopted standards. The platform builds on these.")
     } else {
         let noun = if n == 1 { "standard" } else { "standards" };
         format!("{n} proposed {noun}, waiting for the owner's decision to adopt.")
     };
-    rsx! {
-        h1 { "Register" }
-        nav { class: "tabs", "aria-label": "Standards by status", "data-md-skip": "",
-            ul {
-                for (s, label, href) in register::TABS {
-                    li {
-                        a { href, "aria-current": (s == status).then_some("page"),
-                            "{label} ({r.count(s)})"
-                        }
-                    }
-                }
+    let tabs = register::TABS
+        .iter()
+        .map(|(s, label, href)| {
+            let mut attrs = vec![("href", *href)];
+            if *s == status_name {
+                attrs.push(("aria-current", "page"));
             }
-        }
-        p { "{lead}" }
-        if domains.len() > 1 {
-            nav { "aria-labelledby": "on-this-page", "data-md-skip": "",
-                h2 { id: "on-this-page", "On this page" }
-                ul { class: "toc",
-                    for d in domains.iter() {
-                        li { a { href: "#{d.key}", "{d.title}" } }
-                    }
-                }
-            }
-        }
-        for d in domains.iter() {
-            section { "aria-labelledby": "{d.key}",
-                h2 { id: "{d.key}", tabindex: "-1", "{d.title}" }
-                ul { class: "list",
-                    for s in d.standards.iter() {
-                        li {
-                            a { href: "/register/{s.id}/", "{s.name}" }
-                            " "
-                            Status { status: s.status.clone() }
-                            div { class: "muted", Text { text: s.current.clone(), inline: true } }
-                        }
-                    }
-                }
-            }
-        }
+            el(
+                "li",
+                &[],
+                vec![el(
+                    "a",
+                    &attrs,
+                    vec![text(format!("{label} ({})", r.count(s)))],
+                )],
+            )
+        })
+        .collect();
+    let mut out = vec![
+        el("h1", &[], vec![text("Register")]),
+        el(
+            "nav",
+            &[
+                ("class", "tabs"),
+                ("aria-label", "Standards by status"),
+                ("data-md-skip", ""),
+            ],
+            vec![el("ul", &[], tabs)],
+        ),
+        p(vec![text(lead)]),
+    ];
+    if domains.len() > 1 {
+        out.push(el(
+            "nav",
+            &[("aria-labelledby", "on-this-page"), ("data-md-skip", "")],
+            vec![
+                el("h2", &[("id", "on-this-page")], vec![text("On this page")]),
+                el(
+                    "ul",
+                    &[("class", "toc")],
+                    domains
+                        .iter()
+                        .map(|d| {
+                            let href = format!("#{}", d.key);
+                            el("li", &[], vec![a(&href, vec![text(&d.title)])])
+                        })
+                        .collect(),
+                ),
+            ],
+        ));
     }
+    for d in &domains {
+        let items = d
+            .standards
+            .iter()
+            .map(|s| {
+                let href = format!("/register/{}/", s.id);
+                el(
+                    "li",
+                    &[],
+                    vec![
+                        a(&href, vec![text(&s.name)]),
+                        text(" "),
+                        status(&s.status),
+                        el("div", &[("class", "muted")], field(&s.current, true)),
+                    ],
+                )
+            })
+            .collect();
+        out.push(el(
+            "section",
+            &[("aria-labelledby", d.key.as_str())],
+            vec![
+                el(
+                    "h2",
+                    &[("id", d.key.as_str()), ("tabindex", "-1")],
+                    vec![text(&d.title)],
+                ),
+                el("ul", &[("class", "list")], items),
+            ],
+        ));
+    }
+    out
 }
 
-#[component]
-fn StandardPage(id: String) -> Element {
-    let Some(s): Option<&Standard> = REGISTER.get(&id) else {
-        return rsx! {};
-    };
+/// The way back from a page, written "← <label>", the arrow hidden from screen readers.
+fn back(href: &str, label: String) -> Node {
+    a(
+        href,
+        vec![
+            el("span", &[("aria-hidden", "true")], vec![text("← ")]),
+            text(label),
+        ],
+    )
+}
+
+fn standard_page(s: &Standard) -> Vec<Node> {
     let (_, tab_label, tab_href) = register::tab_for(&s.status);
     let tab = tab_label.to_lowercase();
-    let text: Vec<(&str, String)> = [
+    let fields: Vec<(&str, String)> = [
         ("Governs", Some(s.governs.clone())),
         ("Current", Some(s.current.clone())),
         ("Commitment", Some(s.commitment.clone())),
@@ -382,35 +485,40 @@ fn StandardPage(id: String) -> Element {
     .into_iter()
     .filter_map(|(k, v)| Some((k, v?)))
     .collect();
-    rsx! {
-        nav { "aria-label": "Breadcrumb", "data-md-skip": "",
-            p { a { href: tab_href, span { "aria-hidden": "true", "← " } "Register: {tab}" } }
-        }
-        h1 { "{s.name} " Status { status: s.status.clone() } }
-        dl {
-            for (k, v) in text {
-                dt { "{k}" } dd { Text { text: v, inline: false } }
-            }
-            dt { "Specification" } dd { p { a { href: "{s.url}", "{s.url}" } } }
-            if let Some(docs) = &s.docs {
-                dt { "Documentation" } dd { p { a { href: "{docs}", "{docs}" } } }
-            }
-            if let Some(notes) = &s.notes {
-                dt { "Notes" } dd { Text { text: notes.clone(), inline: false } }
-            }
-        }
+    let mut dl = Vec::new();
+    for (k, v) in fields {
+        dl.push(el("dt", &[], vec![text(k)]));
+        dl.push(el("dd", &[], field(&v, false)));
     }
+    dl.push(el("dt", &[], vec![text("Specification")]));
+    dl.push(el("dd", &[], vec![p(vec![a(&s.url, vec![text(&s.url)])])]));
+    if let Some(docs) = &s.docs {
+        dl.push(el("dt", &[], vec![text("Documentation")]));
+        dl.push(el("dd", &[], vec![p(vec![a(docs, vec![text(docs)])])]));
+    }
+    if let Some(notes) = &s.notes {
+        dl.push(el("dt", &[], vec![text("Notes")]));
+        dl.push(el("dd", &[], field(notes, false)));
+    }
+    vec![
+        el(
+            "nav",
+            &[("aria-label", "Breadcrumb"), ("data-md-skip", "")],
+            vec![p(vec![back(tab_href, format!("Register: {tab}"))])],
+        ),
+        el(
+            "h1",
+            &[],
+            vec![text(format!("{} ", s.name)), status(&s.status)],
+        ),
+        el("dl", &[], dl),
+    ]
 }
 
 /// One of our own standards, published here: its README as the page, then its files.
-#[component]
-fn StandardDocument(slug: String) -> Element {
-    let Some(doc) = DOCUMENTS.get(&slug) else {
-        return rsx! {};
-    };
-    let Some(s) = doc["id"].as_str().and_then(|id| REGISTER.get(id)) else {
-        return rsx! {};
-    };
+fn standard_document(slug: &str) -> Option<Vec<Node>> {
+    let doc = DOCUMENTS.get(slug)?;
+    let s = doc["id"].as_str().and_then(|id| REGISTER.get(id))?;
     let files: Vec<String> = doc["files"]
         .as_object()
         .map(|f| {
@@ -420,109 +528,220 @@ fn StandardDocument(slug: String) -> Element {
                 .collect()
         })
         .unwrap_or_default();
-    let html = doc["html"].as_str().unwrap_or_default().to_owned();
-    rsx! {
-        nav { "aria-label": "Breadcrumb", "data-md-skip": "",
-            p {
-                a { href: "/register/{s.id}/", span { "aria-hidden": "true", "← " } "Register entry: {s.name}" }
-                " "
-                Status { status: s.status.clone() }
-            }
-        }
-        div { class: "document", dangerous_inner_html: "{html}" }
-        if !files.is_empty() {
-            section { "aria-labelledby": "files",
-                h2 { id: "files", "Files" }
-                ul { class: "files",
-                    for f in files.iter() {
-                        li { a { href: "/{slug}/{f}", code { "{f}" } } }
-                    }
-                }
-                p { class: "muted",
-                    "The source of these files, with their tests, is "
-                    a { href: "https://github.com/bundu-labs/bundu-standards/tree/main/standards/{slug}", "standards/{slug}/ on GitHub" }
-                    "."
-                }
-            }
-        }
+    // The README, rendered to HTML by `pulldown-cmark` in build.rs from this repository's own
+    // `standards/<slug>/README.md`: trusted markup, written as it is.
+    let html = doc["html"].as_str().unwrap_or_default();
+    let mut out = vec![
+        el(
+            "nav",
+            &[("aria-label", "Breadcrumb"), ("data-md-skip", "")],
+            vec![p(vec![
+                back(
+                    &format!("/register/{}/", s.id),
+                    format!("Register entry: {}", s.name),
+                ),
+                text(" "),
+                status(&s.status),
+            ])],
+        ),
+        el("div", &[("class", "document")], vec![trusted(html)]),
+    ];
+    if !files.is_empty() {
+        let source =
+            format!("https://github.com/bundu-labs/bundu-standards/tree/main/standards/{slug}");
+        out.push(el(
+            "section",
+            &[("aria-labelledby", "files")],
+            vec![
+                el("h2", &[("id", "files")], vec![text("Files")]),
+                el(
+                    "ul",
+                    &[("class", "files")],
+                    files
+                        .iter()
+                        .map(|f| {
+                            let href = format!("/{slug}/{f}");
+                            el(
+                                "li",
+                                &[],
+                                vec![a(&href, vec![el("code", &[], vec![text(f)])])],
+                            )
+                        })
+                        .collect(),
+                ),
+                el(
+                    "p",
+                    &[("class", "muted")],
+                    vec![
+                        text("The source of these files, with their tests, is "),
+                        a(&source, vec![text(format!("standards/{slug}/ on GitHub"))]),
+                        text("."),
+                    ],
+                ),
+            ],
+        ));
     }
+    Some(out)
 }
 
-#[component]
-fn Accessibility() -> Element {
-    rsx! {
-        h1 { "Accessibility" }
-        p {
-            "The standards register and the Bundu vocabulary are public infrastructure, so everyone has to be able to use them. Both sites are built to the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and to the Bundu floor, which goes further: body text at 7:1 contrast, text no smaller than 14px, and controls large enough to hit."
-        }
-        h2 { id: "keyboard", "Using a keyboard" }
-        p { "Every page works with a keyboard alone. Nothing needs a mouse, and nothing traps the focus." }
-        table {
-            caption { "Keys" }
-            thead {
-                tr { th { scope: "col", "Key" } th { scope: "col", "What it does" } }
-            }
-            tbody {
-                tr { td { kbd { "Tab" } } td { "Moves to the next link or control. The first stop on every page is " em { "Skip to main content" } "." } }
-                tr { td { kbd { "Shift" } " + " kbd { "Tab" } } td { "Moves back to the previous link or control." } }
-                tr { td { kbd { "Enter" } } td { "Follows the focused link or presses the focused button." } }
-                tr { td { kbd { "Space" } " or " kbd { "Page Down" } } td { "Scrolls the page down; " kbd { "Shift" } " + " kbd { "Space" } " or " kbd { "Page Up" } " scrolls up." } }
-                tr { td { "Arrow keys" } td { "Choose a format in " em { "Copy this page as" } ", or scroll an example block sideways once it has the focus." } }
-            }
-        }
-        p { "The focused item always shows a visible outline in copper." }
-        p {
-            "The register has two tabs, "
-            em { "Adopted" }
-            " and "
-            em { "Proposed" }
-            ". Each tab is a link, and the one you are on is announced as the current page. Within a tab, "
-            em { "On this page" }
-            " jumps straight to each group of standards."
-        }
-        p {
-            "At the top of every page, "
-            em { "Copy this page as" }
-            " copies the page as Markdown or, where the page has data, as JSON. Choose the format, then press "
-            em { "Copy" }
-            "; a screen reader announces the result."
-        }
-        h2 { id: "screen-readers", "Using a screen reader" }
-        ul {
-            li { "Each page has one main region, a labelled main navigation and a footer, so landmark navigation works." }
-            li { "Headings are in order: one level-one heading per page, then a level-two heading for each section." }
-            li { "The page you are on is announced as the current page in the navigation." }
-            li { "A standard's status is read as “Status: adopted” or “Status: proposed”, not as a colour." }
-            li { "Links say where they go, including the ones whose visible text is short, such as “JSON” and “Source”." }
-            li { "Images that only decorate, such as the Bundu mark beside the site name, are hidden from screen readers." }
-        }
-        h2 { id: "vision", "Zoom, contrast and colour" }
-        ul {
-            li { "Text can be zoomed to 400% and the page reflows to one column with no sideways scrolling." }
-            li { "Light and dark themes follow your device setting. Both meet the contrast floor." }
-            li { "Colour never carries meaning on its own: every status and every colour-scale band also has a text label." }
-            li { "The weather colour scales publish, for each band, where its label goes and which surfaces it needs an outline on, and the scales we designed stay distinguishable for people with red, green or blue colour blindness." }
-        }
-        h2 { id: "data", "Data without the pages" }
-        p {
-            "Everything on these pages is also available as data: the register as "
-            a { href: "/register/index.json", "JSON" }
-            " and each vocabulary term as JSON-LD. Assistive tools and scripts can read it directly."
-        }
-        p {
-            "Any page can also be copied as Markdown, which keeps its headings, lists, tables and links as plain text. Markdown is offered rather than HTML because it reads cleanly anywhere you paste it."
-        }
-        h2 { id: "checked", "How this is checked" }
-        p {
-            "Every change runs the site's tests, which fail if the skip link, the labelled navigation, the main region or a text label goes missing. The pages are also audited with axe-core against WCAG 2.2 AA in the light and dark themes; the last audit, on 15 November 2026, found no violations."
-        }
-        h2 { id: "report", "Report a barrier" }
-        p {
-            "If something on these sites does not work for you, tell us. Open an issue at "
-            a { href: "https://github.com/bundu-labs/bundu-standards/issues/new?title=Accessibility%3A%20", "github.com/bundu-labs/bundu-standards" }
-            ", saying which page, what you were trying to do and what you use (for example a screen reader or zoom). A barrier is treated as a bug, not a feature request."
-        }
-    }
+fn kbd(key: &str) -> Node {
+    el("kbd", &[], vec![text(key)])
+}
+
+fn em(value: &str) -> Node {
+    el("em", &[], vec![text(value)])
+}
+
+fn li(children: Vec<Node>) -> Node {
+    el("li", &[], children)
+}
+
+fn row(key: Vec<Node>, what: Vec<Node>) -> Node {
+    el("tr", &[], vec![el("td", &[], key), el("td", &[], what)])
+}
+
+fn accessibility() -> Vec<Node> {
+    let h2 = |id: &str, title: &str| el("h2", &[("id", id)], vec![text(title)]);
+    let bullets = |items: &[&str]| {
+        el(
+            "ul",
+            &[],
+            items.iter().map(|i| li(vec![text(*i)])).collect(),
+        )
+    };
+    vec![
+        el("h1", &[], vec![text("Accessibility")]),
+        p(vec![text(
+            "The standards register and the Bundu vocabulary are public infrastructure, so everyone has to be able to use them. Both sites are built to the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and to the Bundu floor, which goes further: body text at 7:1 contrast, text no smaller than 14px, and controls large enough to hit.",
+        )]),
+        h2("keyboard", "Using a keyboard"),
+        p(vec![text(
+            "Every page works with a keyboard alone. Nothing needs a mouse, and nothing traps the focus.",
+        )]),
+        el(
+            "table",
+            &[],
+            vec![
+                el("caption", &[], vec![text("Keys")]),
+                el(
+                    "thead",
+                    &[],
+                    vec![el(
+                        "tr",
+                        &[],
+                        vec![
+                            el("th", &[("scope", "col")], vec![text("Key")]),
+                            el("th", &[("scope", "col")], vec![text("What it does")]),
+                        ],
+                    )],
+                ),
+                el(
+                    "tbody",
+                    &[],
+                    vec![
+                        row(
+                            vec![kbd("Tab")],
+                            vec![
+                                text("Moves to the next link or control. The first stop on every page is "),
+                                em("Skip to main content"),
+                                text("."),
+                            ],
+                        ),
+                        row(
+                            vec![kbd("Shift"), text(" + "), kbd("Tab")],
+                            vec![text("Moves back to the previous link or control.")],
+                        ),
+                        row(
+                            vec![kbd("Enter")],
+                            vec![text("Follows the focused link or presses the focused button.")],
+                        ),
+                        row(
+                            vec![kbd("Space"), text(" or "), kbd("Page Down")],
+                            vec![
+                                text("Scrolls the page down; "),
+                                kbd("Shift"),
+                                text(" + "),
+                                kbd("Space"),
+                                text(" or "),
+                                kbd("Page Up"),
+                                text(" scrolls up."),
+                            ],
+                        ),
+                        row(
+                            vec![text("Arrow keys")],
+                            vec![
+                                text("Choose a format in "),
+                                em("Copy this page as"),
+                                text(", or scroll an example block sideways once it has the focus."),
+                            ],
+                        ),
+                    ],
+                ),
+            ],
+        ),
+        p(vec![text("The focused item always shows a visible outline in copper.")]),
+        p(vec![
+            text("On a phone or a narrow window, the "),
+            em("Menu"),
+            text(" button at the top opens the list of pages; on a wide screen it sits down the left side. "),
+            em("Escape"),
+            text(" closes it."),
+        ]),
+        p(vec![
+            text("The register has two tabs, "),
+            em("Adopted"),
+            text(" and "),
+            em("Proposed"),
+            text(". Each tab is a link, and the one you are on is announced as the current page. Within a tab, "),
+            em("On this page"),
+            text(" jumps straight to each group of standards."),
+        ]),
+        p(vec![
+            text("At the top of every page, "),
+            em("Copy this page as"),
+            text(" copies the page as Markdown or, where the page has data, as JSON. Choose the format, then press "),
+            em("Copy"),
+            text("; a screen reader announces the result."),
+        ]),
+        h2("screen-readers", "Using a screen reader"),
+        bullets(&[
+            "Each page has one main region, a labelled main navigation and a footer, so landmark navigation works.",
+            "Headings are in order: one level-one heading per page, then a level-two heading for each section.",
+            "The page you are on is announced as the current page in the navigation.",
+            "A standard's status is read as “Status: adopted” or “Status: proposed”, not as a colour.",
+            "Links say where they go, including the ones in the footer, such as “Register as JSON” and “Source on GitHub”.",
+            "Images that only decorate, such as the Bundu mark beside the site name, are hidden from screen readers.",
+        ]),
+        h2("vision", "Zoom, contrast and colour"),
+        bullets(&[
+            "Text can be zoomed to 400% and the page reflows to one column with no sideways scrolling.",
+            "Light and dark themes follow your device setting. Both meet the contrast floor.",
+            "Colour never carries meaning on its own: every status and every colour-scale band also has a text label. The coloured strip down the left edge only decorates, and is hidden from screen readers.",
+            "The weather colour scales publish, for each band, where its label goes and which surfaces it needs an outline on, and the scales we designed stay distinguishable for people with red, green or blue colour blindness.",
+        ]),
+        h2("data", "Data without the pages"),
+        p(vec![
+            text("Everything on these pages is also available as data: the register as "),
+            a("/register/index.json", vec![text("JSON")]),
+            text(" and each vocabulary term as JSON-LD. Assistive tools and scripts can read it directly."),
+        ]),
+        p(vec![text(
+            "Any page can also be copied as Markdown, which keeps its headings, lists, tables and links as plain text. Markdown is offered rather than HTML because it reads cleanly anywhere you paste it.",
+        )]),
+        h2("checked", "How this is checked"),
+        p(vec![text(
+            "Every change runs the site's tests, which fail if the skip link, the labelled navigation, the main region or a text label goes missing. The pages are also audited with axe-core against WCAG 2.2 AA in the light and dark themes; the last audit, on 15 November 2026, found no violations.",
+        )]),
+        h2("report", "Report a barrier"),
+        p(vec![
+            text("If something on these sites does not work for you, tell us. Open an issue at "),
+            a(
+                bundu_site::REPORT_URL,
+                vec![text("github.com/bundu-labs/bundu-standards")],
+            ),
+            text(", saying which page, what you were trying to do and what you use (for example a screen reader or zoom). A barrier is treated as a bug, not a feature request."),
+        ]),
+    ]
 }
 
 #[cfg(test)]
@@ -637,12 +856,22 @@ mod tests {
         for p in paths {
             let html = page(&p);
             assert!(html.starts_with("<!doctype html><html lang=\"en\">"), "{p}");
+            // Mzizi's docs shell: skip link first, the mineral strip, header, sidebar, main.
             assert!(
-                html.contains(r##"<a class="skip" href="#main">Skip to main content</a>"##),
+                html.contains(
+                    r##"<a data-slot="skip-link" href="#main">Skip to main content</a><div data-slot="mineral-strip" aria-hidden="true">"##
+                ),
                 "{p}"
             );
-            assert!(html.contains(r#"<nav aria-label="Main">"#), "{p}");
-            assert!(html.contains(r#"<main id="main" tabindex="-1">"#), "{p}");
+            assert!(html.contains(r#"<header data-slot="docs-header">"#), "{p}");
+            assert!(
+                html.contains(r#"<nav data-slot="docs-sidebar" id="docs-sidebar" aria-label="Main" popover="auto">"#),
+                "{p}"
+            );
+            assert!(
+                html.contains(r#"<main data-slot="docs-main" id="main" tabindex="-1">"#),
+                "{p}"
+            );
             assert_eq!(html.matches("<h1").count(), 1, "{p}: one h1");
             assert!(
                 html.contains(r#"<div class="copy" data-copy="" data-md-skip="" hidden="hidden">"#),
@@ -651,7 +880,7 @@ mod tests {
             assert!(html.contains(r#"<script src="/copy.js" defer"#), "{p}");
             assert!(!html.contains(r#"value="html""#), "{p}: Markdown, not HTML");
             assert!(
-                html.contains(&format!(r#"<link rel="canonical" href="{SITE}{p}"/>"#)),
+                html.contains(&format!(r#"<link rel="canonical" href="{SITE}{p}">"#)),
                 "{p}"
             );
         }
@@ -659,11 +888,20 @@ mod tests {
 
     #[test]
     fn the_current_page_is_marked_in_the_navigation() {
-        assert!(page("/").contains(r#"<a class="brand" href="/" aria-current="page">"#));
-        assert!(page("/register/").contains(r#"<a href="/register/" aria-current="page">"#));
+        let c = REGISTER.counts;
+        let side = |label: &str, href: &str| {
+            format!(
+                r#"<a data-slot="sidebar-item" href="{href}" aria-current="page" data-state="active">{label}</a>"#
+            )
+        };
+        assert!(
+            page("/register/").contains(&side(&format!("Adopted ({})", c.adopted), "/register/"))
+        );
+        assert!(page("/accessibility/").contains(&side("Accessibility", "/accessibility/")));
+        assert!(page("/ai-guardrails/").contains(r#"href="/ai-guardrails/" aria-current="page""#));
+        // A register entry is inside a tab, not the tab's page.
         let id = &REGISTER.standards[0].id;
-        assert!(page(&format!("/register/{id}/"))
-            .contains(r#"<a href="/register/" aria-current="location">"#));
+        assert!(!page(&format!("/register/{id}/")).contains(r#"href="/register/" aria-current"#));
         assert!(!page("/accessibility/").contains(r#"href="/register/" aria-current"#));
     }
 

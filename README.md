@@ -241,22 +241,24 @@ deploy workflow) is removed. The vocabulary's liveness path is now `/healthz`
 (it was `/health`). The DNS record for `vocab.bundu.org` must point at the
 running instance before any published `additionalType` URI will resolve.
 
-Releases are automatic. Every release merge to `main` is tagged, once the
+Releases are automatic. Every merge to `main` is tagged, once the
 checks pass, by [`.github/workflows/main-release.yml`](.github/workflows/main-release.yml):
-it takes the next minor above the highest tag and creates a GitHub release from
+it takes the next patch above the highest tag and creates a GitHub release from
 that version's `CHANGELOG.md` section, or from `## Unreleased`. A commit that is
-already tagged releases nothing. No one pushes tags by hand.
+already tagged releases nothing. A patch does not go live: a person makes a
+minor or a major with [`go-live.yml`](.github/workflows/go-live.yml), and only
+that does.
 
 ## Versioning
 
 Releases follow the org policy
 ([nyuchi/.github#80](https://github.com/nyuchi/.github/issues/80)):
 
-- Work is trunk-based: pull requests merge into `main`. A merge to `main` is a minor (x.y.z → x.y+1.0), computed from the tags.
+- Work is trunk-based: pull requests merge into `main`. A merge to `main` is a patch (x.y.z → x.y.z+1), computed from the tags, and does not go live.
   No file holds the release version: `version` in `Cargo.toml` is the
   `bundu-vocab` crate's own and is not read for releases.
-- A major is only released by hand: run the Release workflow with
-  `bump: major`. Each segment holds 0–999.
+- A minor or a major is made by hand: run the _Go live_ workflow and pick one.
+  Only that puts the site live.
 
 ## History
 

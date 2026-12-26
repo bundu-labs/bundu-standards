@@ -61,5 +61,7 @@ docker build --build-arg BIN=standards -t standards .   # or BIN=vocab; from the
 ## Branching
 
 Trunk-based: open a pull request against `main`; never push to `main` directly.
-A merge to `main` is a minor release. Add a `CHANGELOG.md` entry for every
+A merge to `main` is the next patch, tagged by itself. A minor or a major is
+the owner's call, from the _Go live_ workflow, and only that puts
+standards.bundu.org and vocab.bundu.org live. Add a `CHANGELOG.md` entry for every
 change.

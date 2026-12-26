@@ -1,11 +1,11 @@
 name: Release
 
-# Every release merge to main is tagged as the next MINOR above the highest
-# tag (x.y.z -> x.y+1.0, org policy nyuchi/.github#80): once the checks pass,
-# the `release` job tags vX.Y.Z and creates a GitHub release whose notes are
-# that version's CHANGELOG.md section, or the "## Unreleased" section when
-# there is none. A commit that is already tagged releases nothing. A MAJOR is
-# only ever released by hand (run this workflow with bump: major).
+# Every merge to main is tagged as the next PATCH above the highest tag
+# (x.y.z -> x.y.z+1): once the checks pass, the `release` job tags vX.Y.Z and
+# creates a GitHub release whose notes are that version's CHANGELOG.md section,
+# or the "## Unreleased" section when there is none. A commit that is already
+# tagged releases nothing. A MINOR or a MAJOR is made by hand in go-live.yml,
+# and only that goes live (org rule, 2026-12-26).
 #
 # The version comes from the tags, through the org's next-version action. It
 # is not read from Cargo.toml: that is the bundu-vocab crate's own version
@@ -15,21 +15,14 @@ name: Release
 # (the bundu-release app) skips repos that have it and tag their own
 # releases, so a release is tagged once, here.
 #
-# Deploys are not here: Coolify builds standards.bundu.org from Dockerfile and
-# vocab.bundu.org from the same Dockerfile (BIN=vocab). The release never waits for either. It uses GITHUB_TOKEN
-# (bundu-labs has no RELEASE_BUMP_TOKEN); nothing here runs on a tag, so no
-# other workflow needs to start from it.
+# Deploys are not here: Vercel builds standards.bundu.org and vocab.bundu.org,
+# and go-live.yml puts a build live. This uses GITHUB_TOKEN (bundu-labs has no
+# RELEASE_BUMP_TOKEN); nothing here runs on a tag, so no other workflow needs
+# to start from it.
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: Override the release bump (major is manual only).
-        type: choice
-        options: [minor, patch, major]
-        default: minor
 
 # One release at a time, in order.
 concurrency:
@@ -82,11 +75,9 @@ jobs:
 
       - name: Compute the version
         id: v
-        uses: nyuchi/.github/.github/actions/next-version@64f0ef5c2d63afe948c426c805a9c373fee41db1  # v0.56.0
+        uses: nyuchi/.github/.github/actions/next-version@2aa306a81eb78a689ea816d1f99540a784facbb4  # v0.60.1
         with:
           channel: main
-          bump: ${{ inputs.bump || '' }}
-          manual: ${{ github.event_name == 'workflow_dispatch' }}
 
       - name: Tag and release the version
         env:

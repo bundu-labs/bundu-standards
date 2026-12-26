@@ -6,12 +6,18 @@ definition or promote it to stable, and never removes a term or changes a
 stable term's meaning.
 
 From 2026-10-04 releases follow the org versioning policy
-([nyuchi/.github#80](https://github.com/nyuchi/.github/issues/80)): a release
-to `main` is the next minor above the highest tag (so the next is 0.2.0),
-and a major is only released by hand. Work is trunk-based on `main`.
+([nyuchi/.github#80](https://github.com/nyuchi/.github/issues/80)): a merge
+to `main` is the next patch above the highest tag, and a minor or a major is
+only made by hand. Work is trunk-based on `main`.
 Versions released before then are not renumbered.
 
 ## Unreleased
+
+### Only a minor or a major goes live
+
+- Every merge to `main` is the next patch and does not go live. A minor or a major, made by hand with
+  the _Go live_ workflow, points standards.bundu.org and vocab.bundu.org at the build `main` already
+  made (owner, 2026-12-26).
 
 ### Standards and vocabulary on Vercel containers
 

@@ -121,7 +121,18 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(found(api(API_CONSENT)), [("custom", "ConsentRequest", "purpose"), ("values", "ConsentRequest", "status")])
 
     def test_a_standards_own_names_need_no_statement(self):
-        r = api({"E": {"properties": {"startDate": {}, "hasConsentStatus": {}, "eventStatus": {"enum": ["https://schema.org/EventCancelled"]}}}})
+        r = api(
+            {
+                "E": {
+                    "properties": {
+                        "startDate": {},
+                        "hasConsentStatus": {},
+                        "email_verified": {},
+                        "eventStatus": {"enum": ["https://schema.org/EventCancelled"]},
+                    }
+                }
+            }
+        )
         self.assertEqual(r.new, [])
 
     def test_a_json_ld_context_says_what_a_name_is(self):

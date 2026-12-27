@@ -32,8 +32,8 @@ First look for a standard: the [register](../register/REGISTER.md), then
 schema.org, W3C, IETF, ISO, OGC and WMO. Then do one of three things.
 
 **Use the standard's name.** In an API, a field that carries a name of
-schema.org, Activity Streams, the Data Privacy Vocabulary or Dublin Core needs
-nothing more.
+schema.org, Activity Streams, the Data Privacy Vocabulary, Dublin Core, OpenID
+Connect or OAuth needs nothing more.
 
 **Name the standard.** In the model:
 

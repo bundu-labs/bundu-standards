@@ -68,12 +68,6 @@ PLUMBING = {
 }  # fmt: skip
 LINK = re.compile(r"(?:[a-z0-9](?:Id|Ids)|_ids?)$")
 STATUS = re.compile(r"(?:^|_|[a-z])(?:[sS]tatus|[sS]tate)$")
-# RFC 9457 problem details; RFC 6749 and RFC 8628 parameters and answers.
-RFC_NAMES = {
-    "type", "title", "status", "detail", "instance",
-    "grant_type", "client_id", "client_secret", "redirect_uri", "scope", "state", "code", "access_token", "token_type", "expires_in",
-    "refresh_token", "device_code", "user_code", "verification_uri", "verification_uri_complete", "interval",
-}  # fmt: skip
 
 
 # --- the register and its vocabularies ----------------------------------------
@@ -115,6 +109,7 @@ class Register:
                 if e.get(key):
                     self.pages[e[key].rstrip("/")] = sid
         self.names = set().union(*(v["terms"].known - v["terms"].superseded for v in self.vocabularies if v.get("names")))
+        self.names |= {n for v in self.vocabularies for n in v.get("fields") or []}
 
     def of(self, iri: str) -> tuple[dict, str] | None:
         for v in self.vocabularies:
@@ -401,7 +396,7 @@ def _walk(scan: Scan, reg: Register, file: str, record: str, schema, ctx: dict, 
                 scan.tally(record, "standard" if not explained else "explained")
             elif name in PLUMBING or name.isdigit() or LINK.search(name) or _holds_records(sub):
                 scan.tally(record, "link")
-            elif name in RFC_NAMES or name in reg.names:
+            elif name in reg.names:
                 scan.tally(record, "standard")
             else:
                 scan.tally(record, "ours")

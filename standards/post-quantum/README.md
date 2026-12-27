@@ -61,7 +61,7 @@ Each rule has an enforcement. A rule with no check is a wish.
 
    | Protocol | Required                                                                                          |
    | -------- | ------------------------------------------------------------------------------------------------- |
-   | TLS      | `X25519MLKEM768` (ML-KEM-768, FIPS 203, with X25519), required for new services, no classical fallback |
+   | TLS      | `X25519MLKEM768` (ML-KEM-768, FIPS 203, with X25519), no classical fallback                       |
    | SSH      | `mlkem768x25519-sha256` preferred                                                                 |
    | age      | `mlkem768x25519` recipients (`age1pq1...`)                                                        |
 

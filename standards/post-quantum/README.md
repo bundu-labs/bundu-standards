@@ -1,7 +1,7 @@
 # Post-quantum cryptography standard
 
-**Status:** proposed, awaiting the owner's adoption. Written 2026-12-04 on the owner's request "we
-need to update where we can now". Register entry: `post_quantum_cryptography`. The estate's
+**Status:** adopted 2026-12-27. Register entry: `post_quantum_cryptography`.
+The estate's
 inventory is [`INVENTORY.md`](INVENTORY.md); the lint is [`pq_lint.py`](pq_lint.py).
 
 This standard adopts NIST and IETF work; it invents no cryptography. Following `AGENTS.md`, every
@@ -32,16 +32,36 @@ ranking ML-KEM and ML-DSA among the strongest public-key options. Every source r
 conclusion for this estate: **keep migrating, use hybrids, choose the highest level, stay
 crypto-agile.**
 
+## SiafuDB release requirements
+
+These requirements take precedence over migration allowances below. Apply them
+to new writes, replication, identity and recovery, including API and database
+entry points. Reject unsupported builds before opening a writable session.
+Use ML-KEM-768 with X25519 for key establishment and Ed25519 with ML-DSA-65
+for author, authority transition and durable commit signatures. Verify both
+signatures against trusted keys, scope and current epoch. Require TLS 1.3 with
+X25519MLKEM768 on TLS links and check peer authentication independently.
+Keep classical-only operations isolated to test controls and offline historical
+imports. Preserve existing data and require explicit migration before writing.
+
+Block promotion on unknown suites, missing components, classical negotiation
+or absent evidence. Exercise both entry points with identical fixtures, compare
+acceptance and reopened state, and require zero durable effects on rejection.
+Verify stale epochs and revoked authors fail and retries commit once. Record
+build features, algorithms, versions and outcomes. BL-004 covers recipient
+rotation and file interoperability only. A passing lint or enabled feature
+alone cannot qualify a runtime.
+
 ## 2. The rules
 
 Each rule has an enforcement. A rule with no check is a wish.
 
-1. **Hybrid key exchange wherever the protocol offers one.** Hybrid means a classical and a
-   post-quantum algorithm combined, so breaking one breaks nothing. Never post-quantum only.
+1. **Require hybrid key exchange for new services.** Hybrid means a classical and a
+   post-quantum algorithm combined in a published protocol.
 
    | Protocol | Required                                                                                          |
    | -------- | ------------------------------------------------------------------------------------------------- |
-   | TLS      | `X25519MLKEM768` (ML-KEM-768, FIPS 203, with X25519), offered first, classical groups as fallback |
+   | TLS      | `X25519MLKEM768` (ML-KEM-768, FIPS 203, with X25519), required for new services, no classical fallback |
    | SSH      | `mlkem768x25519-sha256` preferred                                                                 |
    | age      | `mlkem768x25519` recipients (`age1pq1...`)                                                        |
 

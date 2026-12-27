@@ -2581,3 +2581,104 @@ standards:
     status: adopted
     decided: Owner decision 2026-12-11 to adopt with agrovoc (#190)
     url: https://www.fao.org/4/x0490e/x0490e00.htm
+  # --- consent (nyuchi/nyuchi-servers-api#403) -------------------------------
+  - id: iso_iec_ts_27560
+    name: ISO/IEC TS 27560 (consent record information structure)
+    domain: identity
+    category: specification
+    steward: ISO/IEC JTC 1/SC 27
+    commitment: ISO/IEC TS 27560:2023, through the W3C guide that expresses it in DPV
+    current: >-
+      ISO/IEC TS 27560:2023, edition 1 (August 2023). ISO lists it as to be
+      revised (stage 90.92, 2025-04-03) and to be replaced by ISO/IEC DIS 27560,
+      which is still being written.
+    governs: >-
+      Every record that somebody agreed to something, or refused, and the receipt
+      they are given: which fields it holds and which are required.
+    status: adopted
+    decided: >-
+      Owner decision 2026-12-27 (#211): "Nothing in the api or db gets customized
+      our consent is to be 100% interoperable from day1", "We adopt standards",
+      and, asked about this entry and the three after it, "Put it live".
+    evidence:
+      - platform.consents
+    url: https://www.iso.org/standard/80392.html
+    docs: https://w3id.org/dpv/guides/consent-27560
+    notes: >-
+      A record names the profile it follows in `conformsTo`
+      (`https://w3id.org/dpv/schema/dpv-27560#record`), so records of this
+      edition and of the next one can be told apart. The standard sets no API:
+      the routes that keep the records are ours. What a notice has to say is
+      ISO/IEC 29184, which is not registered because nobody has checked our
+      wording against it.
+    rationale: >-
+      The one published standard for a consent record. Schema.org has no type for
+      it.
+  - id: w3c_dpv
+    name: Data Privacy Vocabulary (DPV)
+    domain: identity
+    category: vocabulary
+    steward: W3C Data Privacy Vocabularies and Controls Community Group
+    commitment: DPV 2.3, with its extensions for personal data (pd) and locations (loc)
+    current: DPV 2.3, Final Community Group Report, 25 February 2026
+    governs: >-
+      The names and values of consent and of how personal data is used: consent
+      status, purpose, legal basis, controller, recipient, place and length of
+      storage, rights.
+    status: adopted
+    decided: Owner decision 2026-12-27 to adopt with iso_iec_ts_27560, which it expresses (#211)
+    evidence:
+      - platform.consents.hasConsentStatus
+      - platform.consents.hasProcess
+    url: https://w3id.org/dpv
+    docs: https://w3id.org/dpv/guides/consent-27560
+    notes: >-
+      A Community Group report, not a W3C Recommendation. A record is JSON-LD with
+      the vocabulary's terms unprefixed (`@vocab`).
+    rationale: >-
+      The only open vocabulary that covers every field of ISO/IEC TS 27560, with
+      the mapping written by its own group.
+  - id: dcmi_terms
+    name: DCMI Metadata Terms (Dublin Core)
+    domain: core
+    category: vocabulary
+    steward: Dublin Core Metadata Initiative
+    commitment: The DCMI Metadata Terms of 2020-01-20
+    current: DCMI Metadata Terms, 2020-01-20; as an ISO standard, ISO 15836-2:2019
+    governs: >-
+      Metadata that Schema.org is not the base for: `conformsTo`, `created`,
+      `identifier`, `language` and `provenance` of a consent record, the source
+      and format of an open dataset.
+    status: adopted
+    decided: >-
+      Owner decision 2026-12-27 to adopt with iso_iec_ts_27560 (#211): the W3C
+      guide to it uses these terms, and the canonical model already cites them
+    evidence:
+      - platform.consents.conformsTo
+      - "nyuchi/data-infra schemas/model/agriculture.yaml (dcterms:source, dcterms:format)"
+    url: https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+    rationale: What DPV, DCAT and SKOS records use for their own metadata.
+  - id: openid_authzen
+    name: OpenID Authorization API (AuthZEN)
+    domain: identity
+    category: protocol
+    steward: OpenID Foundation (AuthZEN Working Group)
+    commitment: Authorization API 1.0
+    current: Authorization API 1.0, Final Specification (January 2026)
+    governs: >-
+      How one service asks another whether something may be done: a subject, an
+      action, a resource and a context go in, a `decision` comes out.
+    status: adopted
+    decided: >-
+      Owner decision 2026-12-27 to adopt with iso_iec_ts_27560 (#211), for the
+      question "may we email this address?"
+    evidence:
+      - "nyuchi/nyuchi-servers-api /v1/consent/evaluations"
+    url: https://openid.net/specs/authorization-api-1_0.html
+    notes: >-
+      The endpoint has a path of its own, which the specification allows when the
+      caller is told it. We answer every question of a batch (`execute_all`) and
+      not the two semantics that stop early.
+    rationale: >-
+      A yes or no between services has a published shape, so we don't write our
+      own for each API.

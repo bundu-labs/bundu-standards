@@ -13,6 +13,14 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Standards for consent (#211)
+
+- **Four standards adopted** (owner decision 2026-12-27): ISO/IEC TS 27560 (`iso_iec_ts_27560`),
+  the consent record and receipt; the W3C Data Privacy Vocabulary 2.3 (`w3c_dpv`), its names and values; DCMI
+  Metadata Terms (`dcmi_terms`), which both use; and OpenID's Authorization API 1.0 (`openid_authzen`), for one
+  service asking another whether something may be done. The platform's consent records and API move to them
+  (nyuchi/nyuchi-servers-api#403).
+
 ### Standards and vocabulary on Vercel containers
 
 - `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of

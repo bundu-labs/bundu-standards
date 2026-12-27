@@ -13,6 +13,11 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Post-quantum baseline
+
+- Adopt `post_quantum_cryptography` and require evidence for SiafuDB writes,
+  replication, identity and recovery. Reject classical-only fallback.
+
 ### Standards for consent (#211)
 
 - **Four standards adopted** (owner decision 2026-12-27): ISO/IEC TS 27560 (`iso_iec_ts_27560`),

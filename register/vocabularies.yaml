@@ -91,3 +91,8 @@ vocabularies:
   - standard: rfc_8628
     namespaces: ["https://www.rfc-editor.org/rfc/rfc8628"]
     fields: [device_code, user_code, verification_uri, verification_uri_complete, interval]
+  - standard: openid_authzen
+    namespaces: ["https://openid.net/specs/authorization-api-1_0.html"]
+    # `subject`, `action` and `context` are its names too, but too common to prove
+    # that a field follows it: a contract says so itself.
+    fields: [decision, evaluations, evaluations_semantic]

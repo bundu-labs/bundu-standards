@@ -23,6 +23,14 @@ Versions released before then are not renumbered.
   `register/terms/` holds the names of Schema.org 30.1, DPV 2.3, Activity Streams 2.0 and Dublin Core,
   built from each one's own published file by `register/tools/terms.py`.
 
+### Standards for consent (#211)
+
+- **Four standards adopted** (owner decision 2026-12-27): ISO/IEC TS 27560 (`iso_iec_ts_27560`),
+  the consent record and receipt; the W3C Data Privacy Vocabulary 2.3 (`w3c_dpv`), its names and values; DCMI
+  Metadata Terms (`dcmi_terms`), which both use; and OpenID's Authorization API 1.0 (`openid_authzen`), for one
+  service asking another whether something may be done. The platform's consent records and API move to them
+  (nyuchi/nyuchi-servers-api#403).
+
 ### Standards and vocabulary on Vercel containers
 
 - `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of

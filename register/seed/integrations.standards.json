@@ -2724,7 +2724,7 @@
     "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
     "stewardOrganisation": "ISO/IEC JTC 1/SC 27",
     "usageNotes": "A record names the profile it follows in `conformsTo` (`https://w3id.org/dpv/schema/dpv-27560#record`), so records of this edition and of the next one can be told apart. The standard sets no API: the routes that keep the records are ours. What a notice has to say is ISO/IEC 29184, which is not registered because nobody has checked our wording against it. Cited by: platform.consents.",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "The one published standard for a consent record. Schema.org has no type for it."
@@ -2747,7 +2747,7 @@
     "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
     "stewardOrganisation": "W3C Data Privacy Vocabularies and Controls Community Group",
     "usageNotes": "A Community Group report, not a W3C Recommendation. A record is JSON-LD with the vocabulary's terms unprefixed (`@vocab`). Cited by: platform.consents.hasConsentStatus, platform.consents.hasProcess.",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "The only open vocabulary that covers every field of ISO/IEC TS 27560, with the mapping written by its own group."
@@ -2770,7 +2770,7 @@
     "documentationUrl": null,
     "stewardOrganisation": "Dublin Core Metadata Initiative",
     "usageNotes": "Cited by: platform.consents.conformsTo.",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "What DPV, DCAT and SKOS records use for their own metadata."
@@ -2793,7 +2793,7 @@
     "documentationUrl": null,
     "stewardOrganisation": "OpenID Foundation (AuthZEN Working Group)",
     "usageNotes": "The endpoint has a path of its own, which the specification allows when the caller is told it. We answer every question of a batch (`execute_all`) and not the two semantics that stop early.",
-    "isActive": false,
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "A yes or no between services has a published shape, so we don't write our own for each API."

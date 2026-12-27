@@ -2595,12 +2595,11 @@ standards:
     governs: >-
       Every record that somebody agreed to something, or refused, and the receipt
       they are given: which fields it holds and which are required.
-    status: proposed
+    status: adopted
     decided: >-
-      Proposed 2026-12-27 (#211). The owner on consent, that day: "Nothing in the
-      api or db gets customized our consent is to be 100% interoperable from
-      day1", "We adopt standards". The owner's adoption of this entry is still
-      to come.
+      Owner decision 2026-12-27 (#211): "Nothing in the api or db gets customized
+      our consent is to be 100% interoperable from day1", "We adopt standards",
+      and, asked about this entry and the three after it, "Put it live".
     evidence:
       - platform.consents
     url: https://www.iso.org/standard/80392.html
@@ -2626,10 +2625,8 @@ standards:
       The names and values of consent and of how personal data is used: consent
       status, purpose, legal basis, controller, recipient, place and length of
       storage, rights.
-    status: proposed
-    decided: >-
-      Proposed 2026-12-27 (#211), with iso_iec_ts_27560, which it expresses. The
-      owner's adoption is still to come.
+    status: adopted
+    decided: Owner decision 2026-12-27 to adopt with iso_iec_ts_27560, which it expresses (#211)
     evidence:
       - platform.consents.hasConsentStatus
       - platform.consents.hasProcess
@@ -2652,10 +2649,10 @@ standards:
       Metadata that Schema.org is not the base for: `conformsTo`, `created`,
       `identifier`, `language` and `provenance` of a consent record, the source
       and format of an open dataset.
-    status: proposed
+    status: adopted
     decided: >-
-      Proposed 2026-12-27 (#211): the W3C guide to iso_iec_ts_27560 uses it, and
-      the canonical model already cites it. The owner's adoption is still to come.
+      Owner decision 2026-12-27 to adopt with iso_iec_ts_27560 (#211): the W3C
+      guide to it uses these terms, and the canonical model already cites them
     evidence:
       - platform.consents.conformsTo
       - "nyuchi/data-infra schemas/model/agriculture.yaml (dcterms:source, dcterms:format)"
@@ -2671,10 +2668,10 @@ standards:
     governs: >-
       How one service asks another whether something may be done: a subject, an
       action, a resource and a context go in, a `decision` comes out.
-    status: proposed
+    status: adopted
     decided: >-
-      Proposed 2026-12-27 (#211) for the question "may we email this address?".
-      The owner's adoption is still to come.
+      Owner decision 2026-12-27 to adopt with iso_iec_ts_27560 (#211), for the
+      question "may we email this address?"
     evidence:
       - "nyuchi/nyuchi-servers-api /v1/consent/evaluations"
     url: https://openid.net/specs/authorization-api-1_0.html

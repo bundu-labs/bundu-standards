@@ -13,6 +13,13 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Nine standards already in use, proposed for the register
+
+- `openid_identity_assurance`, `rfc_8414`, `rfc_7591`, `rfc_9964`, `web_push`, `webfinger`,
+  `rfc_9457`, `w3c_trace_context` and `ratelimit_headers`. The platform's code already follows
+  them, except `openid_identity_assurance`, which is what a finished identity check should be
+  written in. All nine are `proposed`: adopting them is the owner's decision.
+
 ### Standards and vocabulary on Vercel containers
 
 - `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of

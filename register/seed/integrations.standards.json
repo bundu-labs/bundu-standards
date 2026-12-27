@@ -621,6 +621,98 @@
     }
   },
   {
+    "_id": "standard_openid_identity_assurance",
+    "_schemaVersion": "v3.1",
+    "displayName": "OpenID Identity Assurance Schema Definition",
+    "category": "specification",
+    "description": "How a finished identity check is written down: `verified_claims`, holding what was proved and how it was proved (trust framework, assurance level, time, process, and evidence as a document, an electronic record, a vouch or an electronic signature).",
+    "versionCommitment": "1.0",
+    "specificationUrl": "https://openid.net/specs/openid-ida-verified-claims-1_0.html",
+    "documentationUrl": null,
+    "stewardOrganisation": "OpenID Foundation",
+    "usageNotes": "It covers natural persons only: a check of a business has no equivalent in it. Assurance levels stay NIST SP 800-63-4 (nist_sp_800_63_4), and a result handed to anyone else stays a Verifiable Credential (w3c_vc).",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found the platform's new identity checks written in a shape of their own, where this standard has one. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_8414",
+    "_schemaVersion": "v3.1",
+    "displayName": "OAuth 2.0 Authorization Server Metadata",
+    "category": "rfc",
+    "description": "The well-known document that tells a client where to sign in, get tokens and find the signing keys.",
+    "versionCommitment": "RFC 8414",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc8414",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_7591",
+    "_schemaVersion": "v3.1",
+    "displayName": "OAuth 2.0 Dynamic Client Registration",
+    "category": "rfc",
+    "description": "The field names of a client's registration, used by the downloadable credentials file of an API key.",
+    "versionCommitment": "RFC 7591",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc7591",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_9964",
+    "_schemaVersion": "v3.1",
+    "displayName": "ML-DSA for JOSE and COSE",
+    "category": "rfc",
+    "description": "How a token is signed with ML-DSA: the algorithm names and the key format. The choice of ML-DSA itself is in post_quantum_cryptography.",
+    "versionCommitment": "RFC 9964",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc9964",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_rfc_8628",
     "_schemaVersion": "v3.1",
     "displayName": "OAuth 2.0 Device Authorization Grant",
@@ -1072,6 +1164,52 @@
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Adopted: The October 2026 standards audit (nyuchi/data-infra#94, docs/standards-audit-2026-10.md, 2026-10-07) found the model using Activity Streams 2.0 through ActivityPub and the standard not registered on its own. #94 lists it and does not adopt it (\"Adding a standard is an owner decision\"), so it was registered as proposed until the owner adopted it. Listed in the register on 2026-11-11, tracked in nyuchi/data-infra#179. Adopted 2026-11-11 on the owner's instruction in the coordinator's chat (\"all the proposed standards please release them, into a beta. if they are ones we are adopting then we fully adopt everything now\", then \"we fully adopt\")."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_web_push",
+    "_schemaVersion": "v3.1",
+    "displayName": "Web Push (RFC 8030, RFC 8291, RFC 8292)",
+    "category": "rfc",
+    "description": "A notification sent to a browser or an installed web app: the subscription, its keys, the encryption of the message and the sender's identity.",
+    "versionCommitment": "RFC 8030, RFC 8291 and RFC 8292",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc8291",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_webfinger",
+    "_schemaVersion": "v3.1",
+    "displayName": "WebFinger",
+    "category": "rfc",
+    "description": "Finding a person or a circle from its handle (acct:name@host), which ActivityPub servers rely on.",
+    "versionCommitment": "RFC 7033",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc7033",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2061,6 +2199,75 @@
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Adopted: OD (register P-8); api-gateway serves its schema (gateway/main.py)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_9457",
+    "_schemaVersion": "v3.1",
+    "displayName": "Problem Details for HTTP APIs",
+    "category": "rfc",
+    "description": "The shape of every error an API answers with (application/problem+json).",
+    "versionCommitment": "RFC 9457",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc9457",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_w3c_trace_context",
+    "_schemaVersion": "v3.1",
+    "displayName": "W3C Trace Context",
+    "category": "specification",
+    "description": "The traceparent header that follows one request through every service.",
+    "versionCommitment": "Level 1, W3C Recommendation",
+    "specificationUrl": "https://www.w3.org/TR/trace-context/",
+    "documentationUrl": null,
+    "stewardOrganisation": "W3C (Distributed Tracing Working Group)",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_ratelimit_headers",
+    "_schemaVersion": "v3.1",
+    "displayName": "RateLimit header fields for HTTP",
+    "category": "specification",
+    "description": "How an API tells a caller what it may still ask for: RateLimit-Policy and RateLimit. Not final, so a consumer must not rely on it alone.",
+    "versionCommitment": "Follow the working group draft until it is an RFC",
+    "specificationUrl": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF (HTTPAPI Working Group)",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"

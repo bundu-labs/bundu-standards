@@ -2712,5 +2712,97 @@
     "updatedAt": {
       "$date": "2026-10-02T00:00:00Z"
     }
+  },
+  {
+    "_id": "standard_iso_iec_ts_27560",
+    "_schemaVersion": "v3.1",
+    "displayName": "ISO/IEC TS 27560 (consent record information structure)",
+    "category": "specification",
+    "description": "Every record that somebody agreed to something, or refused, and the receipt they are given: which fields it holds and which are required.",
+    "versionCommitment": "ISO/IEC TS 27560:2023, through the W3C guide that expresses it in DPV",
+    "specificationUrl": "https://www.iso.org/standard/80392.html",
+    "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
+    "stewardOrganisation": "ISO/IEC JTC 1/SC 27",
+    "usageNotes": "A record names the profile it follows in `conformsTo` (`https://w3id.org/dpv/schema/dpv-27560#record`), so records of this edition and of the next one can be told apart. The standard sets no API: the routes that keep the records are ours. What a notice has to say is ISO/IEC 29184, which is not registered because nobody has checked our wording against it. Cited by: platform.consents.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "The one published standard for a consent record. Schema.org has no type for it."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_w3c_dpv",
+    "_schemaVersion": "v3.1",
+    "displayName": "Data Privacy Vocabulary (DPV)",
+    "category": "vocabulary",
+    "description": "The names and values of consent and of how personal data is used: consent status, purpose, legal basis, controller, recipient, place and length of storage, rights.",
+    "versionCommitment": "DPV 2.3, with its extensions for personal data (pd) and locations (loc)",
+    "specificationUrl": "https://w3id.org/dpv",
+    "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
+    "stewardOrganisation": "W3C Data Privacy Vocabularies and Controls Community Group",
+    "usageNotes": "A Community Group report, not a W3C Recommendation. A record is JSON-LD with the vocabulary's terms unprefixed (`@vocab`). Cited by: platform.consents.hasConsentStatus, platform.consents.hasProcess.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "The only open vocabulary that covers every field of ISO/IEC TS 27560, with the mapping written by its own group."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_dcmi_terms",
+    "_schemaVersion": "v3.1",
+    "displayName": "DCMI Metadata Terms (Dublin Core)",
+    "category": "vocabulary",
+    "description": "Metadata that Schema.org is not the base for: `conformsTo`, `created`, `identifier`, `language` and `provenance` of a consent record, the source and format of an open dataset.",
+    "versionCommitment": "The DCMI Metadata Terms of 2020-01-20",
+    "specificationUrl": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Dublin Core Metadata Initiative",
+    "usageNotes": "Cited by: platform.consents.conformsTo.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "What DPV, DCAT and SKOS records use for their own metadata."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_openid_authzen",
+    "_schemaVersion": "v3.1",
+    "displayName": "OpenID Authorization API (AuthZEN)",
+    "category": "protocol",
+    "description": "How one service asks another whether something may be done: a subject, an action, a resource and a context go in, a `decision` comes out.",
+    "versionCommitment": "Authorization API 1.0",
+    "specificationUrl": "https://openid.net/specs/authorization-api-1_0.html",
+    "documentationUrl": null,
+    "stewardOrganisation": "OpenID Foundation (AuthZEN Working Group)",
+    "usageNotes": "The endpoint has a path of its own, which the specification allows when the caller is told it. We answer every question of a batch (`execute_all`) and not the two semantics that stop early.",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "A yes or no between services has a published shape, so we don't write our own for each API."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
   }
 ]

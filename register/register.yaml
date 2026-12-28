@@ -1149,6 +1149,28 @@ standards:
       - campfire.participants.membershipStatus
     url: https://spec.matrix.org/latest/
 
+  - id: tmf621
+    name: TM Forum Trouble Ticket Management API (TMF621)
+    domain: communication
+    category: specification
+    steward: TM Forum
+    commitment: 5.0.1
+    current: 5.0.1, Apache-2.0; read at source 2026-12-28
+    governs: >-
+      A support ticket: what somebody asks for help with, where it stands, who
+      has it and the messages on it. The record takes the standard's member
+      names and its eight statuses.
+    status: proposed
+    decided: >-
+      Proposed 2026-12-28 for the Mukoko admin's support page
+      (mukoko-dev/mukoko-events-admin#124, nyuchi/data-infra#234); adoption is
+      the owner's
+    url: https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/v5.0
+    rationale: >-
+      Schema.org has no type for a support ticket. TMF621 is published, open
+      and in use between support systems, so a ticket of ours can move to
+      another tool, or come from one, without a guide to our names.
+
   # --- commerce ---------------------------------------------------------------
   - id: ucp
     name: Universal Commerce Protocol (UCP)

@@ -96,3 +96,5 @@ vocabularies:
     # `subject`, `action` and `context` are its names too, but too common to prove
     # that a field follows it: a contract says so itself.
     fields: [decision, evaluations, evaluations_semantic]
+  - standard: tmf621
+    namespaces: ["https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/"]

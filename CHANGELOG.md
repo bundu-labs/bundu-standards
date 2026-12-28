@@ -13,6 +13,11 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### A standard for support tickets
+
+- **Proposed:** TM Forum's Trouble Ticket Management API 5.0.1 (`tmf621`), for what somebody asks for help with.
+  Adoption is the owner's (nyuchi/data-infra#234).
+
 ### A check for custom formats (#213)
 
 - `register/tools/custom_formats.py` and the action `.github/actions/custom-formats` flag a new

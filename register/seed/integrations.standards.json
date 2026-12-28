@@ -1104,6 +1104,29 @@
     }
   },
   {
+    "_id": "standard_tmf621",
+    "_schemaVersion": "v3.1",
+    "displayName": "TM Forum Trouble Ticket Management API (TMF621)",
+    "category": "specification",
+    "description": "A support ticket: what somebody asks for help with, where it stands, who has it and the messages on it. The record takes the standard's member names and its eight statuses.",
+    "versionCommitment": "5.0.1",
+    "specificationUrl": "https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/v5.0",
+    "documentationUrl": null,
+    "stewardOrganisation": "TM Forum",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Schema.org has no type for a support ticket. TMF621 is published, open and in use between support systems, so a ticket of ours can move to another tool, or come from one, without a guide to our names."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_ucp",
     "_schemaVersion": "v3.1",
     "displayName": "Universal Commerce Protocol (UCP)",

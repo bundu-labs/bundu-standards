@@ -22,8 +22,8 @@ Versions released before then are not renumbered.
 
 ### A standard for support tickets
 
-- **Proposed:** TM Forum's Trouble Ticket Management API 5.0.1 (`tmf621`), for what somebody asks for help with.
-  Adoption is the owner's (nyuchi/data-infra#234).
+- **Adopted:** TM Forum's Trouble Ticket Management API 5.0.1 (`tmf621`), for what somebody asks for help with
+  (owner decision 2026-12-28, nyuchi/data-infra#234).
 
 ### A check for custom formats (#213)
 

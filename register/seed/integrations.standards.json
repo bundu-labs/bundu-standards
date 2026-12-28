@@ -1251,8 +1251,8 @@
     "specificationUrl": "https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/v5.0",
     "documentationUrl": null,
     "stewardOrganisation": "TM Forum",
-    "usageNotes": null,
-    "isActive": false,
+    "usageNotes": "Cited by: platform.troubleTickets.",
+    "isActive": true,
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Schema.org has no type for a support ticket. TMF621 is published, open and in use between support systems, so a ticket of ours can move to another tool, or come from one, without a guide to our names."

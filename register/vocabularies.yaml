@@ -7,6 +7,8 @@
 #   terms       its names (register/terms/), when we keep a list. A name that is
 #               not in the list is reported. Without a list, only the standard is
 #               checked and not the name.
+#   source      the file here that defines its terms, for our own vocabulary: a name
+#               is known once that file has it, so there is no second list to keep
 #   fields      names it gives to the fields of a request or an answer, where it has
 #               no address for each: an API field with this name follows it
 #   names       true: the same for everything in `terms`. A contract need not say
@@ -30,6 +32,7 @@ vocabularies:
     names: true
   - standard: vocab_bundu
     namespaces: ["https://vocab.bundu.org/"]
+    source: src/terms.rs
   - standard: json_ld
     namespaces: ["http://www.w3.org/1999/02/22-rdf-syntax-ns#"]
   - standard: skos

@@ -13,6 +13,11 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### The custom-formats check knows Bundu's own names (#218)
+
+- A `bundu:` name that vocab.bundu.org doesn't publish is now reported, as a schema.org name that doesn't
+  exist already was. The names are read from `src/terms.rs`. What was there before still stops nothing.
+
 ### Five terms Schema.org has no word for (#219)
 
 - **`Mantis`**, a comic series by African creators, and **`Manga`**, one in the Japanese tradition. Both

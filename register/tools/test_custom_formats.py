@@ -13,7 +13,7 @@ import custom_formats as cf
 
 REG = cf.Register()
 HEAD = """
-prefixes: {schema: "http://schema.org/", nyuchi: "https://schema.nyuchi.com/canonical/", dpv: "https://w3id.org/dpv#", as: "https://www.w3.org/ns/activitystreams#", ical: "http://www.w3.org/2002/12/cal/ical#", workos: "https://workos.com/docs/reference/"}
+prefixes: {bundu: "https://vocab.bundu.org/", schema: "http://schema.org/", nyuchi: "https://schema.nyuchi.com/canonical/", dpv: "https://w3id.org/dpv#", as: "https://www.w3.org/ns/activitystreams#", ical: "http://www.w3.org/2002/12/cal/ical#", workos: "https://workos.com/docs/reference/"}
 """
 
 
@@ -83,6 +83,17 @@ class ModelTests(unittest.TestCase):
             'classes: {R: {class_uri: "schema:OnlineCommunityGroup", slots: [x]}}\nslots: {x: {slot_uri: "schema:paymentDue", annotations: {mongo_name: paymentDue}}}'
         )
         self.assertEqual(found(r), [("unknown", "R", ""), ("unknown", "R", "x")])
+
+    def test_a_name_bundu_has_not_published(self):
+        body = 'classes: {{R: {{class_uri: "bundu:{}"}}}}'
+        self.assertEqual(found(model(body.format("NotATermAtAll"))), [("unknown", "R", "")])
+        for term in ("Community", "Nhimbe", "Manga", "Mantis"):
+            self.assertEqual(model(body.format(term)).new, [], term)
+        beside = 'classes: {{R: {{class_uri: "schema:Organization", annotations: {{additional_type: "https://vocab.bundu.org/{}"}}}}}}'
+        self.assertEqual(found(model(beside.format("Circle"))), [("unknown", "R", "")])
+        self.assertEqual(model(beside.format("Community")).new, [])
+        # A proposed name that was there before stops nothing until it is changed.
+        self.assertEqual(model(body.format("Circle"), body.format("Circle")).new, [])
 
     def test_a_vendor_is_not_a_standard(self):
         r = model('classes: {R: {class_uri: "schema:Person", slots: [x]}}\nslots: {x: {exact_mappings: ["workos:user"]}}')
@@ -196,6 +207,13 @@ class VocabularyTests(unittest.TestCase):
         self.assertIn("Event", schema.known)
         self.assertIn("OrderDelivered", schema.values["orderStatus"])
         self.assertNotIn("serviceType", schema.values)
+
+    def test_our_own_terms_are_the_ones_the_site_serves(self):
+        ours = next(v["terms"] for v in REG.vocabularies if v["standard"] == "vocab_bundu")
+        terms = (cf.REGISTER.parent / "src" / "terms.rs").read_text().split("pub const TERMS", 1)[1].split("\n];", 1)[0]
+        self.assertEqual(len(ours.known), terms.count("\n        id: "))
+        with self.assertRaises(ValueError):
+            cf.published("nothing here")
 
 
 if __name__ == "__main__":

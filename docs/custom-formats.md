@@ -5,7 +5,13 @@ published standard, in the pull request that adds it. It holds the rule in
 [AGENTS.md](../AGENTS.md): we use the standard that exists, and where none does,
 we say so.
 
-It is a draft. No repository runs it as a required check.
+Where it runs (owner decision 2026-12-28):
+
+| Repository                | What a finding does |
+| ------------------------- | ------------------- |
+| nyuchi/data-infra         | Blocks the merge    |
+| nyuchi/nyuchi-servers-api | Is reported         |
+| nyuchi/nyuchi-api         | Is reported         |
 
 ## What it compares
 

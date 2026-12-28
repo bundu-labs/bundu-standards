@@ -13,15 +13,21 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
-### A check for custom formats (draft, #213)
+### A check for custom formats (#213)
 
 - `register/tools/custom_formats.py` and the action `.github/actions/custom-formats` flag a new
   field or record, in a LinkML model or an OpenAPI 3.1 contract, that names no standard and gives
   no reason. They compare with the base branch, so what was there before stops nothing, and they
-  only report unless told to block. How to settle a finding: `docs/custom-formats.md`.
+  only report unless told to block. nyuchi/data-infra blocks, and the two APIs only report (owner decision
+  2026-12-28). How to settle a finding: `docs/custom-formats.md`.
 - `register/vocabularies.yaml` says which registered standard a term's address belongs to, and
   `register/terms/` holds the names of Schema.org 30.1, DPV 2.3, Activity Streams 2.0 and Dublin Core,
   built from each one's own published file by `register/tools/terms.py`.
+
+### Post-quantum baseline
+
+- Adopt `post_quantum_cryptography` and require evidence for SiafuDB writes,
+  replication, identity and recovery. Reject classical-only fallback.
 
 ### Standards for consent (#211)
 

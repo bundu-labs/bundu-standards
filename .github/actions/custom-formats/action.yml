@@ -1,0 +1,68 @@
+# Composite action: flag custom formats in a pull request, before it is merged.
+#
+# Runs register/tools/custom_formats.py from this repository, at the commit the
+# caller pins, so the check, the register and the standards' lists of names always
+# belong together. It reads files and Git: no network, no database, no secret, and
+# nothing is written to the pull request but the job's summary and one annotation.
+#
+# It compares with the commit before this one (`HEAD^1`): on a pull request that is
+# the tip of the base branch, in a merge queue the entry ahead, on a push the last
+# state of the branch. What was already there never stops anything.
+#
+# Usage, pinned to a commit:
+#
+#   - uses: actions/checkout@<sha>
+#     with: { fetch-depth: 2 }
+#   - uses: bundu-labs/bundu-standards/.github/actions/custom-formats@<40-hex>
+#     with:
+#       model: schemas/model/*.yaml           # LinkML, one pattern to a line
+#       openapi: src/namespaces/*/openapi.json
+#       block: "false"                        # "true": a finding fails the job
+#
+# How a change answers a finding: docs/custom-formats.md.
+
+name: Custom formats
+description: Flag fields and records that follow no published standard and do not say why.
+
+inputs:
+  model:
+    description: LinkML model files, one glob to a line.
+    required: false
+    default: ""
+  openapi:
+    description: OpenAPI 3.1 documents or fragments (JSON), one glob to a line.
+    required: false
+    default: ""
+  base:
+    description: The commit to compare with.
+    required: false
+    default: HEAD^1
+  before:
+    description: A directory with the earlier version of the files, for a contract that is generated. Replaces `base`.
+    required: false
+    default: ""
+  block:
+    description: '"true" fails the job when there is a finding. Anything else only reports.'
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MODEL: ${{ inputs.model }}
+        OPENAPI: ${{ inputs.openapi }}
+        BASE: ${{ inputs.base }}
+        BEFORE: ${{ inputs.before }}
+        BLOCK: ${{ inputs.block }}
+        TOOL: ${{ github.action_path }}/../../../register/tools/custom_formats.py
+      run: |
+        set -euo pipefail
+        python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet --break-system-packages pyyaml
+        args=(--summary "$GITHUB_STEP_SUMMARY" --annotate)
+        if [ -n "$BEFORE" ]; then args+=(--before "$BEFORE"); else args+=(--base "$BASE"); fi
+        while IFS= read -r p; do [ -z "$p" ] || args+=(--model "$p"); done <<<"$MODEL"
+        while IFS= read -r p; do [ -z "$p" ] || args+=(--openapi "$p"); done <<<"$OPENAPI"
+        [ "$BLOCK" != true ] || args+=(--block)
+        python3 "$TOOL" "${args[@]}"

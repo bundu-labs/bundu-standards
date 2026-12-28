@@ -541,6 +541,77 @@ standards:
       `registrationNumber`, `gln` and `openCorporatesId` and no `leiCode` (audit
       2026-10-07, nyuchi/data-infra#94). Added from nyuchi/data-infra#94 and
       #179.
+  - id: openid_identity_assurance
+    name: OpenID Identity Assurance Schema Definition
+    domain: identity
+    category: specification
+    steward: OpenID Foundation
+    commitment: "1.0"
+    current: >-
+      1.0 incorporating errata set 1, Final (2026-07-01); read at source 2026-12-27.
+    governs: >-
+      How a finished identity check is written down: `verified_claims`, holding what
+      was proved and how it was proved (trust framework, assurance level, time,
+      process, and evidence as a document, an electronic record, a vouch or an
+      electronic signature).
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found the platform's
+      new identity checks written in a shape of their own, where this standard has
+      one. Proposed; adopting it is the owner's decision.
+    url: https://openid.net/specs/openid-ida-verified-claims-1_0.html
+    notes: >-
+      It covers natural persons only: a check of a business has no equivalent in it.
+      Assurance levels stay NIST SP 800-63-4 (nist_sp_800_63_4), and a result handed
+      to anyone else stays a Verifiable Credential (w3c_vc).
+  - id: rfc_8414
+    name: OAuth 2.0 Authorization Server Metadata
+    domain: identity
+    category: rfc
+    steward: IETF
+    commitment: RFC 8414
+    current: >-
+      RFC 8414 (June 2018), Proposed Standard; read at source 2026-12-27.
+    governs: >-
+      The well-known document that tells a client where to sign in, get tokens and
+      find the signing keys.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc8414
+  - id: rfc_7591
+    name: OAuth 2.0 Dynamic Client Registration
+    domain: identity
+    category: rfc
+    steward: IETF
+    commitment: RFC 7591
+    current: >-
+      RFC 7591 (July 2015), Proposed Standard; read at source 2026-12-27.
+    governs: >-
+      The field names of a client's registration, used by the downloadable
+      credentials file of an API key.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc7591
+  - id: rfc_9964
+    name: ML-DSA for JOSE and COSE
+    domain: identity
+    category: rfc
+    steward: IETF
+    commitment: RFC 9964
+    current: >-
+      RFC 9964 (May 2026), Proposed Standard; read at source 2026-12-27.
+    governs: >-
+      How a token is signed with ML-DSA: the algorithm names and the key format.
+      The choice of ML-DSA itself is in post_quantum_cryptography.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc9964
 
   # --- devices ----------------------------------------------------------------
   - id: rfc_8628
@@ -1133,6 +1204,39 @@ standards:
       mappings on the model's classes, listed by the audit
       (docs/standards-audit-2026-10.md, 2026-10-07). Added from
       nyuchi/data-infra#94 and #179.
+  - id: web_push
+    name: Web Push (RFC 8030, RFC 8291, RFC 8292)
+    domain: communication
+    category: rfc
+    steward: IETF
+    commitment: RFC 8030, RFC 8291 and RFC 8292
+    current: >-
+      RFC 8291 (November 2017), Proposed Standard, over RFC 8030; read at source 2026-12-27. RFC 8292
+      (VAPID) identifies the sender.
+    governs: >-
+      A notification sent to a browser or an installed web app: the subscription, its
+      keys, the encryption of the message and the sender's identity.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc8291
+  - id: webfinger
+    name: WebFinger
+    domain: communication
+    category: rfc
+    steward: IETF
+    commitment: RFC 7033
+    current: >-
+      RFC 7033 (September 2013), Proposed Standard; read at source 2026-12-27.
+    governs: >-
+      Finding a person or a circle from its handle (acct:name@host), which
+      ActivityPub servers rely on.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc7033
   - id: matrix
     name: Matrix
     domain: communication
@@ -2029,6 +2133,53 @@ standards:
     status: adopted
     decided: OD (register P-8); api-gateway serves its schema (gateway/main.py)
     url: https://spec.openapis.org/oas/latest.html
+  - id: rfc_9457
+    name: Problem Details for HTTP APIs
+    domain: streaming
+    category: rfc
+    steward: IETF
+    commitment: RFC 9457
+    current: >-
+      RFC 9457 (July 2023), Proposed Standard, obsoletes RFC 7807; read at source 2026-12-27.
+    governs: >-
+      The shape of every error an API answers with (application/problem+json).
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.rfc-editor.org/rfc/rfc9457
+  - id: w3c_trace_context
+    name: W3C Trace Context
+    domain: streaming
+    category: specification
+    steward: W3C (Distributed Tracing Working Group)
+    commitment: Level 1, W3C Recommendation
+    current: >-
+      Level 1 is the Recommendation; Level 2 is a Candidate Recommendation Draft
+      (2024-03-28); read at source 2026-12-27.
+    governs: >-
+      The traceparent header that follows one request through every service.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://www.w3.org/TR/trace-context/
+  - id: ratelimit_headers
+    name: RateLimit header fields for HTTP
+    domain: streaming
+    category: specification
+    steward: IETF (HTTPAPI Working Group)
+    commitment: Follow the working group draft until it is an RFC
+    current: >-
+      draft-ietf-httpapi-ratelimit-headers-12 (2026-11-20), an Internet-Draft; read at source 2026-12-27.
+    governs: >-
+      How an API tells a caller what it may still ask for: RateLimit-Policy and
+      RateLimit. Not final, so a consumer must not rely on it alone.
+    status: proposed
+    decided: >-
+      The December 2026 standards check (nyuchi/data-infra#122) found it in use and
+      not in the register. Proposed; adopting it is the owner's decision.
+    url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/
 
   # --- first-party ------------------------------------------------------------
   - id: siafudb_graph_sync

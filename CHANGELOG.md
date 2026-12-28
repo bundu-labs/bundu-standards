@@ -13,6 +13,14 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### Five terms Schema.org has no word for (#219)
+
+- **`Mantis`**, a comic series by African creators, and **`Manga`**, one in the Japanese tradition. Both
+  extend `schema:ComicSeries`.
+- **`ReligiousEvent`**, **`CommunityWork`** and **`ProposeAction`**: gathering to worship, working together
+  unpaid, and putting a proposal to a community. `Nhimbe` is one kind of `CommunityWork`.
+- All five are pending, so their wording may still be refined. Their URIs are permanent.
+
 ### Nine standards already in use, proposed for the register
 
 - `openid_identity_assurance`, `rfc_8414`, `rfc_7591`, `rfc_9964`, `web_push`, `webfinger`,

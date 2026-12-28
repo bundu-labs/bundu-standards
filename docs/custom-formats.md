@@ -92,6 +92,8 @@ good reason from a poor one. A person reads them.
 - A database collection that is made outside the data model.
 - The names inside a standard whose list of names we do not keep. The ones we keep
   are in `register/terms/`, and `register/vocabularies.yaml` says which is which.
+  Bundu's own names are read from `src/terms.rs`, so a `bundu:` name passes once it
+  is published there.
 - The values in a field that is only text, and the names of query parameters.
 
 ## Running it

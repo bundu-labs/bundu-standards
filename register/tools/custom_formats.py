@@ -19,6 +19,8 @@ register and to the standard's own list of names. A change says it like this.
 In a LinkML model:
 
     slot_uri: schema:startDate            # or exact_mappings / close_mappings
+    annotations: {additional_type: "https://vocab.bundu.org/Community"}  # on a class: Bundu's
+                                          # word beside the schema.org one, where that has none
     annotations: {standard: iso_4217}     # a code list or a form, by register id
     annotations: {no_standard: "..."}     # why there is none; on a class it covers its fields
 
@@ -95,6 +97,17 @@ def read_terms(text: str) -> Terms:
     return t
 
 
+TERM_ID = re.compile(r'^\s+id: "([^"]+)",$', re.MULTILINE)
+
+
+def published(source: str) -> Terms:
+    """The names our own vocabulary answers, read from the code that serves them (vocab.bundu.org)."""
+    names = set(TERM_ID.findall(source))
+    if not names:
+        raise ValueError("no term found in the vocabulary's source: has its layout changed?")
+    return Terms(names, set(), {})
+
+
 class Register:
     """What is adopted, what is proposed, and which standard an address belongs to."""
 
@@ -102,7 +115,10 @@ class Register:
         self.standards = {e["id"]: e for e in yaml.safe_load((root / "register.yaml").read_text())["standards"]}
         self.vocabularies = yaml.safe_load((root / "vocabularies.yaml").read_text())["vocabularies"]
         for v in self.vocabularies:
-            v["terms"] = read_terms((root / "terms" / v["terms"]).read_text()) if v.get("terms") else None
+            if v.get("source"):
+                v["terms"] = published((root.parent / v["source"]).read_text())
+            else:
+                v["terms"] = read_terms((root / "terms" / v["terms"]).read_text()) if v.get("terms") else None
         self.pages = {}
         for sid, e in self.standards.items():
             for key in ("url", "docs"):
@@ -228,6 +244,8 @@ def scan_model(files: dict[str, str], reg: Register) -> Scan:
         iri = expand(body.get("class_uri"))
         says = bool(iri) and not any(iri.startswith(o) for o in own) and check_term(scan, reg, iri, where)[0]
         says = says or any(reg.of(expand(m)) for k in MAPPINGS for m in body.get(k) or [])
+        if cann.get("additional_type"):
+            says = check_term(scan, reg, expand(cann["additional_type"]), where)[0] or says
         if cann.get("standard"):
             says = named(where, cann["standard"])
         if why:

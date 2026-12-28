@@ -149,6 +149,25 @@ category and its severity. The URI is the code, so
 published with the standard under CC BY 4.0 and is not copied into this CC0
 vocabulary.
 
+### Creative works
+
+| Term     | Kind  | Extends              | Status  |
+| -------- | ----- | -------------------- | ------- |
+| `Manga`  | class | `schema:ComicSeries` | pending |
+| `Mantis` | class | `schema:ComicSeries` | pending |
+
+`Mantis` is the name for African comics, as manga is for Japanese ones.
+
+### Community life
+
+| Term             | Kind  | Extends                    | Status  |
+| ---------------- | ----- | -------------------------- | ------- |
+| `ReligiousEvent` | class | `schema:Event`             | pending |
+| `CommunityWork`  | class | `schema:SocialEvent`       | pending |
+| `ProposeAction`  | class | `schema:CommunicateAction` | pending |
+
+`CommunityWork` is the general word. `Nhimbe`, among the agriculture terms, is one kind of it.
+
 ### Conversations and assistants
 
 Terms for the Bundu Conversation Interchange (BCI 0.1.0,

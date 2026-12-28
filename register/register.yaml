@@ -107,7 +107,7 @@ standards:
       Live terms (CC0); additions by review in bundu-labs/bundu-standards;
       flat URIs (vocab.bundu.org/<term>); stable terms never change meaning
     current: >-
-      48 terms (47 stable, 1 testing). 0.1.3 made the AI guardrail terms
+      57 terms (47 stable, 10 testing). 0.1.3 made the AI guardrail terms
       stable, 0.1.4 added notificationPreference (testing), and the nine
       Bundu Conversation Interchange terms were added in testing and made
       stable on 2026-11-17, once BCI was adopted and published. Live once
@@ -129,6 +129,9 @@ standards:
       Stable since 2026-11-17, for the Bundu Conversation Interchange:
       Project, Artifact, MemoryEntry, scope, pinned, instructions, skill,
       provenance and consent.
+
+      Testing since 2026-12-28, where Schema.org has no word: Manga and Mantis
+      (comic traditions), ReligiousEvent, CommunityWork and ProposeAction.
 
       Proposed, not yet in the
       live index: trustScore (a cached schema.org Rating per trust context

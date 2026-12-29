@@ -1,0 +1,103 @@
+# Which registered standard a term's address belongs to, for the check that flags
+# custom formats (register/tools/custom_formats.py).
+#
+#   standard    the register id (register/register.yaml). An id that is not there
+#               yet is reported as "not in the register", not refused here.
+#   namespaces  how the addresses of its terms start
+#   terms       its names (register/terms/), when we keep a list. A name that is
+#               not in the list is reported. Without a list, only the standard is
+#               checked and not the name.
+#   source      the file here that defines its terms, for our own vocabulary: a name
+#               is known once that file has it, so there is no second list to keep
+#   fields      names it gives to the fields of a request or an answer, where it has
+#               no address for each: an API field with this name follows it
+#   names       true: the same for everything in `terms`. A contract need not say
+#               so again
+vocabularies:
+  - standard: schema_org
+    namespaces: ["http://schema.org/", "https://schema.org/"]
+    terms: schema-org-30.1.txt
+    names: true
+  - standard: activitystreams_2
+    namespaces: ["https://www.w3.org/ns/activitystreams#"]
+    terms: activitystreams-2.txt
+    names: true
+  - standard: w3c_dpv
+    namespaces: ["https://w3id.org/dpv#"]
+    terms: dpv-2.3.txt
+    names: true
+  - standard: dcmi_terms
+    namespaces: ["http://purl.org/dc/terms/"]
+    terms: dcterms-2020.txt
+    names: true
+  - standard: vocab_bundu
+    namespaces: ["https://vocab.bundu.org/"]
+    source: src/terms.rs
+  - standard: json_ld
+    namespaces: ["http://www.w3.org/1999/02/22-rdf-syntax-ns#"]
+  - standard: skos
+    namespaces: ["http://www.w3.org/2004/02/skos/core#"]
+  - standard: spdx
+    namespaces: ["http://spdx.org/rdf/terms#"]
+  - standard: w3c_prov
+    namespaces: ["http://www.w3.org/ns/prov#"]
+  - standard: dcat
+    namespaces: ["http://www.w3.org/ns/dcat#"]
+  - standard: icalendar
+    namespaces: ["http://www.w3.org/2002/12/cal/ical#"]
+  - standard: geojson
+    namespaces: ["https://purl.org/geojson/vocab#"]
+  - standard: cloudevents
+    namespaces: ["https://github.com/cloudevents/spec/"]
+  - standard: hl7_fhir
+    namespaces: ["http://hl7.org/fhir/"]
+  - standard: gs1
+    namespaces: ["https://ref.gs1.org/voc/"]
+  - standard: gtfs
+    namespaces: ["http://vocab.gtfs.org/terms#"]
+  - standard: iptc_media_topics
+    namespaces: ["http://cv.iptc.org/newscodes/"]
+  - standard: iptc_ninjs
+    namespaces: ["http://www.iptc.org/std/ninjs/"]
+  - standard: sosa_ssn
+    namespaces: ["http://www.w3.org/ns/sosa/", "http://www.w3.org/ns/ssn/"]
+  - standard: oasis_cap
+    namespaces: ["urn:oasis:names:tc:emergency:cap:1.2:"]
+  - standard: c2pa
+    namespaces: ["https://c2pa.org/specifications/"]
+  - standard: oidc
+    namespaces: ["https://openid.net/specs/openid-connect-core-1_0.html"]
+    fields:
+      [
+        sub, given_name, family_name, middle_name, nickname, preferred_username, profile,
+        picture, website, email, email_verified, gender, birthdate, zoneinfo, locale,
+        phone_number, phone_number_verified, address, id_token, nonce
+      ]
+  - standard: rfc_6749
+    namespaces: ["https://www.rfc-editor.org/rfc/rfc6749"]
+    fields:
+      [
+        grant_type, client_id, client_secret, redirect_uri, response_type, scope, state,
+        code, access_token, token_type, expires_in, refresh_token, error,
+        error_description, error_uri
+      ]
+  - standard: rfc_8693
+    namespaces: ["https://www.rfc-editor.org/rfc/rfc8693"]
+    fields:
+      [
+        subject_token, subject_token_type, actor_token, actor_token_type,
+        requested_token_type, issued_token_type, audience, resource
+      ]
+  - standard: rfc_9457
+    namespaces: ["https://www.rfc-editor.org/rfc/rfc9457"]
+    fields: [type, title, status, detail, instance]
+  - standard: rfc_8628
+    namespaces: ["https://www.rfc-editor.org/rfc/rfc8628"]
+    fields: [device_code, user_code, verification_uri, verification_uri_complete, interval]
+  - standard: openid_authzen
+    namespaces: ["https://openid.net/specs/authorization-api-1_0.html"]
+    # `subject`, `action` and `context` are its names too, but too common to prove
+    # that a field follows it: a contract says so itself.
+    fields: [decision, evaluations, evaluations_semantic]
+  - standard: tmf621
+    namespaces: ["https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/"]

@@ -115,6 +115,10 @@ pub enum Domain {
     /// Farming, food and the agromet conditions behind farm advice. Most of
     /// its concepts come from AGROVOC; terms here cover what AGROVOC lacks.
     Agriculture,
+    /// Books, comics and the traditions they belong to.
+    CreativeWorks,
+    /// What a community does together: worship, shared work and deciding.
+    CommunityLife,
 }
 
 impl Domain {
@@ -128,6 +132,8 @@ impl Domain {
             Domain::AiGuardrails => "AI guardrails",
             Domain::ConversationsAndAssistants => "Conversations and assistants",
             Domain::Agriculture => "Agriculture",
+            Domain::CreativeWorks => "Creative works",
+            Domain::CommunityLife => "Community life",
         }
     }
 
@@ -141,6 +147,8 @@ impl Domain {
         Domain::AiGuardrails,
         Domain::ConversationsAndAssistants,
         Domain::Agriculture,
+        Domain::CreativeWorks,
+        Domain::CommunityLife,
     ];
 }
 
@@ -1614,6 +1622,102 @@ pub const TERMS: &[Term] = &[
         rationale: "Neither AGROVOC, ISO 8601 nor UCUM names the ten-day period that \
                     WFP and WMO agromet series use, so a series cannot say \
                     which period a value covers without it.",
+    },
+    Term {
+        id: "Manga",
+        kind: Kind::Class,
+        domain: Domain::CreativeWorks,
+        status: Status::Pending,
+        label: "manga",
+        comment: "A comic series in the Japanese tradition, usually read \
+                  from right to left.",
+        sub_class_of: Some("schema:ComicSeries"),
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: None,
+        rationale: "schema:ComicSeries, ComicIssue and ComicStory name a \
+                    comic by its form and not by the tradition it belongs \
+                    to, and GraphicNovel is only a format of a book. A \
+                    reader looks for the tradition, and the reading \
+                    direction depends on it.",
+    },
+    Term {
+        id: "Mantis",
+        kind: Kind::Class,
+        domain: Domain::CreativeWorks,
+        status: Status::Pending,
+        label: "mantis",
+        comment: "A comic series by African creators, published in \
+                  instalments.",
+        sub_class_of: Some("schema:ComicSeries"),
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: None,
+        rationale: "schema.org names a comic by its form and has no word \
+                    for a comic tradition, so an African one could only be \
+                    described as a comic. As manga does for Japan, a name \
+                    of its own lets readers find it and creators be found \
+                    by it.",
+    },
+    Term {
+        id: "ReligiousEvent",
+        kind: Kind::Class,
+        domain: Domain::CommunityLife,
+        status: Status::Pending,
+        label: "religious event",
+        comment: "A gathering for worship or religious observance, such as \
+                  a church service, a crossover night or Ramadan prayers.",
+        sub_class_of: Some("schema:Event"),
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: None,
+        rationale: "schema.org has over twenty kinds of event, from \
+                    business to food, and none for worship. Typed as \
+                    schema:Event the purpose is lost, and as \
+                    schema:SocialEvent it is wrong.",
+    },
+    Term {
+        id: "CommunityWork",
+        kind: Kind::Class,
+        domain: Domain::CommunityLife,
+        status: Status::Pending,
+        label: "community work",
+        comment: "People of one community working together, unpaid, for one \
+                  another or on something they share, such as clearing a road \
+                  or building a classroom.",
+        sub_class_of: Some("schema:SocialEvent"),
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: None,
+        rationale: "schema:SocialEvent describes company and not work, and \
+                    schema.org has no event for shared labour. bundu:Nhimbe \
+                    is one kind of it: neighbours farm one household's \
+                    plot, and the favour is returned. CommunityWork is the \
+                    general word, in the field or anywhere else.",
+    },
+    Term {
+        id: "ProposeAction",
+        kind: Kind::Class,
+        domain: Domain::CommunityLife,
+        status: Status::Pending,
+        label: "propose",
+        comment: "Putting a proposal to a community, so that its members \
+                  can decide on it.",
+        sub_class_of: Some("schema:CommunicateAction"),
+        domain_includes: None,
+        range: None,
+        values: None,
+        individual: None,
+        rationale: "schema.org has schema:VoteAction for the decision and \
+                    nothing for the step before it. schema:PlanAction is \
+                    about intending to do something and schema:AskAction \
+                    about wanting an answer. A savings group or a burial \
+                    society decides this way, with no board to do it for \
+                    them.",
     },
 ];
 

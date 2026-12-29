@@ -19,6 +19,55 @@ Versions released before then are not renumbered.
   the _Go live_ workflow, points standards.bundu.org and vocab.bundu.org at the build `main` already
   made (owner, 2026-12-26).
 
+### The custom-formats check knows Bundu's own names (#218)
+
+- A `bundu:` name that vocab.bundu.org doesn't publish is now reported, as a schema.org name that doesn't
+  exist already was. The names are read from `src/terms.rs`. What was there before still stops nothing.
+
+### Five terms Schema.org has no word for (#219)
+
+- **`Mantis`**, a comic series by African creators, and **`Manga`**, one in the Japanese tradition. Both
+  extend `schema:ComicSeries`.
+- **`ReligiousEvent`**, **`CommunityWork`** and **`ProposeAction`**: gathering to worship, working together
+  unpaid, and putting a proposal to a community. `Nhimbe` is one kind of `CommunityWork`.
+- All five are pending, so their wording may still be refined. Their URIs are permanent.
+
+### Nine standards already in use, proposed for the register
+
+- `openid_identity_assurance`, `rfc_8414`, `rfc_7591`, `rfc_9964`, `web_push`, `webfinger`,
+  `rfc_9457`, `w3c_trace_context` and `ratelimit_headers`. The platform's code already follows
+  them, except `openid_identity_assurance`, which is what a finished identity check should be
+  written in. All nine are `proposed`: adopting them is the owner's decision.
+
+### A standard for support tickets
+
+- **Adopted:** TM Forum's Trouble Ticket Management API 5.0.1 (`tmf621`), for what somebody asks for help with
+  (owner decision 2026-12-28, nyuchi/data-infra#234).
+
+### A check for custom formats (#213)
+
+- `register/tools/custom_formats.py` and the action `.github/actions/custom-formats` flag a new
+  field or record, in a LinkML model or an OpenAPI 3.1 contract, that names no standard and gives
+  no reason. They compare with the base branch, so what was there before stops nothing, and they
+  only report unless told to block. nyuchi/data-infra blocks, and the two APIs only report (owner decision
+  2026-12-28). How to settle a finding: `docs/custom-formats.md`.
+- `register/vocabularies.yaml` says which registered standard a term's address belongs to, and
+  `register/terms/` holds the names of Schema.org 30.1, DPV 2.3, Activity Streams 2.0 and Dublin Core,
+  built from each one's own published file by `register/tools/terms.py`.
+
+### Post-quantum baseline
+
+- Adopt `post_quantum_cryptography` and require evidence for SiafuDB writes,
+  replication, identity and recovery. Reject classical-only fallback.
+
+### Standards for consent (#211)
+
+- **Four standards adopted** (owner decision 2026-12-27): ISO/IEC TS 27560 (`iso_iec_ts_27560`),
+  the consent record and receipt; the W3C Data Privacy Vocabulary 2.3 (`w3c_dpv`), its names and values; DCMI
+  Metadata Terms (`dcmi_terms`), which both use; and OpenID's Authorization API 1.0 (`openid_authzen`), for one
+  service asking another whether something may be done. The platform's consent records and API move to them
+  (nyuchi/nyuchi-servers-api#403).
+
 ### Standards and vocabulary on Vercel containers
 
 - `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of

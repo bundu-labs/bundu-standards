@@ -149,6 +149,25 @@ category and its severity. The URI is the code, so
 published with the standard under CC BY 4.0 and is not copied into this CC0
 vocabulary.
 
+### Creative works
+
+| Term     | Kind  | Extends              | Status  |
+| -------- | ----- | -------------------- | ------- |
+| `Manga`  | class | `schema:ComicSeries` | pending |
+| `Mantis` | class | `schema:ComicSeries` | pending |
+
+`Mantis` is the name for African comics, as manga is for Japanese ones.
+
+### Community life
+
+| Term             | Kind  | Extends                    | Status  |
+| ---------------- | ----- | -------------------------- | ------- |
+| `ReligiousEvent` | class | `schema:Event`             | pending |
+| `CommunityWork`  | class | `schema:SocialEvent`       | pending |
+| `ProposeAction`  | class | `schema:CommunicateAction` | pending |
+
+`CommunityWork` is the general word. `Nhimbe`, among the agriculture terms, is one kind of it.
+
 ### Conversations and assistants
 
 Terms for the Bundu Conversation Interchange (BCI 0.1.0,
@@ -284,7 +303,7 @@ other systems to adopt, that is the point.
 ## Governance
 
 The Bundu Foundation (Zimbabwean Company Limited by Guarantee) is the
-governance body for this namespace; [Nyuchi Africa](https://nyuchi.com) is the
+governance body for this namespace; [Nyuchi Africa](https://www.nyuchi.com) is the
 operator that runs the deployment. The URIs are a permanent contract, and the
 Foundation exists so that the contract outlives whoever happens to be paying
 the hosting bill.

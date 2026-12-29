@@ -1,0 +1,53 @@
+# Vercel builds standards.bundu.org and vocab.bundu.org from this file, as two container services
+# of one project (vercel.json). Each service names its own final stage: `standards` or `vocab`.
+# The root Dockerfile stays as it is for Coolify, which picks the site with the BIN build argument
+# instead; Vercel services take a stage, not a build argument.
+#
+# Both servers listen on LISTEN_ADDR (0.0.0.0:8080). The project's PORT environment variable is
+# set to 8080 so Vercel sends traffic there. Nothing is kept on disk or between requests:
+# everything the servers answer with is compiled into the binary.
+
+# Bookworm, to match the distroless debian12 runtime's glibc.
+FROM rust:1.90-slim-bookworm AS deps
+WORKDIR /app
+# Dependencies first, from the manifests and the one lockfile alone. --locked on every build.
+COPY Cargo.toml Cargo.lock ./
+COPY workers/standards-api/Cargo.toml workers/standards-api/
+COPY site/Cargo.toml site/
+RUN mkdir -p src site/src workers/standards-api/src \
+ && : > site/src/lib.rs \
+ && echo 'fn main() {}' > site/build.rs \
+ && echo 'fn main() {}' > src/main.rs \
+ && echo 'fn main() {}' > workers/standards-api/src/main.rs \
+ && : > workers/standards-api/src/lib.rs \
+ && echo 'fn main() {}' > workers/standards-api/build.rs \
+ && cargo build --release --locked -p bundu-standards-api -p bundu-vocab \
+ && rm -rf src site/src site/build.rs workers/standards-api/src workers/standards-api/build.rs
+COPY src ./src
+COPY site ./site
+COPY workers/standards-api ./workers/standards-api
+COPY register ./register
+COPY standards ./standards
+RUN touch src/main.rs site/build.rs site/src/lib.rs workers/standards-api/build.rs workers/standards-api/src/main.rs workers/standards-api/src/lib.rs
+
+FROM deps AS build-standards
+RUN cargo build --release --locked -p bundu-standards-api --bin bundu-standards \
+ && cp target/release/bundu-standards /server
+
+FROM deps AS build-vocab
+RUN cargo build --release --locked -p bundu-vocab --bin bundu-vocab \
+ && cp target/release/bundu-vocab /server
+
+FROM gcr.io/distroless/cc-debian12:nonroot AS standards
+COPY --from=build-standards /server /server
+ENV LISTEN_ADDR=0.0.0.0:8080
+EXPOSE 8080
+USER nonroot:nonroot
+ENTRYPOINT ["/server"]
+
+FROM gcr.io/distroless/cc-debian12:nonroot AS vocab
+COPY --from=build-vocab /server /server
+ENV LISTEN_ADDR=0.0.0.0:8080
+EXPOSE 8080
+USER nonroot:nonroot
+ENTRYPOINT ["/server"]

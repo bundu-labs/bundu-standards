@@ -415,7 +415,7 @@ mod tests {
     fn every_page_links_the_document_as_its_service_description() {
         let html = String::from_utf8(site::reply("GET", "/").unwrap().body.unwrap()).unwrap();
         assert!(html.contains(
-            r#"<link rel="service-desc" type="application/openapi+json" href="/openapi.json"/>"#
+            r#"<link rel="service-desc" type="application/openapi+json" href="/openapi.json">"#
         ));
     }
 

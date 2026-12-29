@@ -1,0 +1,231 @@
+{
+  "$comment": "The Bundu Order as data: https://standards.bundu.org/bundu-order/. Lengths are in CSS pixels, or the platform's own unit (pt, dp). CC0.",
+  "name": "The Bundu Order",
+  "version": "5.1.0",
+  "status": "adopted",
+  "decided": "2026-12-22",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "replaces": "The Bundu Order 5.0.2",
+  "number": {
+    "domains": [
+      {
+        "number": 3,
+        "domain": "Stability"
+      },
+      {
+        "number": 4,
+        "domain": "Foundation"
+      },
+      {
+        "number": 5,
+        "domain": "Ethics"
+      },
+      {
+        "number": 7,
+        "domain": "Covenant"
+      },
+      {
+        "number": 12,
+        "domain": "Federation"
+      },
+      {
+        "number": 17,
+        "domain": "Founding completeness"
+      },
+      {
+        "number": 40,
+        "domain": "Transformation"
+      }
+    ],
+    "sealed": [
+      {
+        "count": 3,
+        "set": "Tiers"
+      },
+      {
+        "count": 3,
+        "set": "Sources of truth"
+      },
+      {
+        "count": 3,
+        "set": "Typefaces"
+      },
+      {
+        "count": 4,
+        "set": "Tokens (proposed; none issued)"
+      },
+      {
+        "count": 4,
+        "set": "Colour sets"
+      },
+      {
+        "count": 7,
+        "set": "Colours in each set"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu questions"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu pillars"
+      },
+      {
+        "count": 5,
+        "set": "Ubuntu principles"
+      },
+      {
+        "count": 7,
+        "set": "Covenants"
+      },
+      {
+        "count": 7,
+        "set": "Cells in the mark: 1 + 6"
+      },
+      {
+        "count": 12,
+        "set": "Manifesto sections"
+      }
+    ],
+    "grows": ["Mini-apps (17 is the founding set)", "Products"],
+    "source": "https://bundu.org/newsroom/the-bundu-order-v5-0-1"
+  },
+  "measure": {
+    "allowed": "Every length is a multiple of 3, a multiple of 7, or a prime.",
+    "multiplesOf": [3, 7],
+    "primes": true,
+    "countsAreNotSizes": "The seven numbers are for counts. 4 and 40 are never sizes.",
+    "direction": "Take the nearest allowed value at or above the recommended value, never below it.",
+    "layout": {
+      "multipleOf": 7,
+      "appliesTo": ["cards", "containers", "page layout", "page widths"]
+    },
+    "covers": [
+      "spacing",
+      "controls",
+      "icons",
+      "type sizes",
+      "corners",
+      "page margins",
+      "page widths",
+      "shadows",
+      "borders"
+    ],
+    "exceptions": [
+      {
+        "px": 1,
+        "where": "borders and dividers",
+        "why": "The usual thin line; rounding it up would double its weight. 1 is not a prime or a multiple of 3 or 7."
+      },
+      {
+        "px": 17,
+        "where": "page margin on phones",
+        "why": "Takes the general rule, not the seven: the next allowed value at or above 16."
+      }
+    ],
+    "notMeasured": [
+      "ratios, percentages, angles, time and shares of the window",
+      "breakpoints",
+      "sizes that another standard or platform fixes"
+    ],
+    "unitPx": 7,
+    "radiusPx": [5, 7, 12, 14, 17],
+    "pill": "Fully rounded; buttons are always a pill.",
+    "pageMarginPx": {
+      "phone": 17,
+      "tablet": 28,
+      "desktop": 35,
+      "wide": 42
+    },
+    "roundUp": [
+      {
+        "usual": 4,
+        "allowed": 5,
+        "layout": 7
+      },
+      {
+        "usual": 8,
+        "allowed": 9,
+        "layout": 14
+      },
+      {
+        "usual": 10,
+        "allowed": 11,
+        "layout": 14
+      },
+      {
+        "usual": 12,
+        "allowed": 12,
+        "layout": 14
+      },
+      {
+        "usual": 16,
+        "allowed": 17,
+        "layout": 21
+      },
+      {
+        "usual": 20,
+        "allowed": 21,
+        "layout": 21
+      },
+      {
+        "usual": 24,
+        "allowed": 24,
+        "layout": 28
+      },
+      {
+        "usual": 32,
+        "allowed": 33,
+        "layout": 35
+      },
+      {
+        "usual": 40,
+        "allowed": 41,
+        "layout": 42
+      },
+      {
+        "usual": 48,
+        "allowed": 48,
+        "layout": 49
+      },
+      {
+        "usual": 64,
+        "allowed": 66,
+        "layout": 70
+      },
+      {
+        "usual": 80,
+        "allowed": 81,
+        "layout": 84
+      },
+      {
+        "usual": 128,
+        "allowed": 129,
+        "layout": 133
+      },
+      {
+        "usual": 1280,
+        "allowed": 1281,
+        "layout": 1281
+      }
+    ],
+    "controlPx": {
+      "touch": {
+        "standard": 42,
+        "field": 45,
+        "heroOrCallToAction": 49,
+        "extraLarge": 56
+      },
+      "mouse": {
+        "dense": 28,
+        "small": 33,
+        "standard": 36,
+        "large": 42
+      },
+      "drafted": {
+        "mouseExtraLarge": 49
+      }
+    },
+    "controlNote": "Drawn heights. The tap area is the Bundu floor's 45 on touch, whatever is drawn."
+  }
+}

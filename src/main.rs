@@ -566,6 +566,7 @@ fn prose(s: &str) -> String {
 /// canonical link; `data` is what "Copy this page as" offers as JSON-LD (a page without it
 /// offers Markdown only).
 fn page(title: &str, path: Option<&str>, data: Option<Value>, body: &str) -> String {
+    let here = path.unwrap_or("");
     let site = bundu_site::Page {
         path: path.unwrap_or("/").to_owned(),
         canonical: path.is_some(),
@@ -580,18 +581,36 @@ fn page(title: &str, path: Option<&str>, data: Option<Value>, body: &str) -> Str
         description: "The Bundu vocabulary: RDF terms for concepts schema.org has no word for."
             .into(),
         brand: "Bundu vocabulary".into(),
-        links: vec![
-            bundu_site::NavLink::new("All terms", "/"),
-            bundu_site::NavLink::new("JSON-LD context", "/context.jsonld"),
-            bundu_site::NavLink::new(
-                "Standards register",
-                "https://standards.bundu.org/register/",
-            ),
-            bundu_site::NavLink::new(
-                "Accessibility",
-                "https://standards.bundu.org/accessibility/",
-            ),
+        sidebar: vec![
+            bundu_site::SidebarGroup {
+                label: "Vocabulary".into(),
+                items: vec![
+                    bundu_site::item(here, "All terms", "/"),
+                    bundu_site::item(here, "JSON-LD context", "/context.jsonld"),
+                ],
+            },
+            bundu_site::SidebarGroup {
+                label: "Standards".into(),
+                items: vec![
+                    bundu_site::item(
+                        here,
+                        "Standards register",
+                        "https://standards.bundu.org/register/",
+                    ),
+                    bundu_site::item(here, "Accessibility", bundu_site::ACCESSIBILITY_URL),
+                ],
+            },
         ],
+        footer_columns: vec![bundu_site::FooterColumn {
+            title: "Data".into(),
+            links: vec![
+                bundu_site::link("JSON-LD context", "/context.jsonld"),
+                bundu_site::link(
+                    "Source on GitHub",
+                    "https://github.com/bundu-labs/bundu-standards",
+                ),
+            ],
+        }],
         json_label: "JSON-LD".into(),
         json_ld: None,
         // `</script>` cannot appear inside the JSON: every `<` is written as \u003c.
@@ -602,8 +621,7 @@ fn page(title: &str, path: Option<&str>, data: Option<Value>, body: &str) -> Str
             )
         }),
     };
-    let footer = r##"<p>Every page works with a keyboard alone: <kbd>Tab</kbd> moves forward, <kbd>Shift</kbd>+<kbd>Tab</kbd> moves back, <kbd>Enter</kbd> follows a link. Read the <a href="https://standards.bundu.org/accessibility/">accessibility statement</a> or <a href="https://github.com/bundu-labs/bundu-standards/issues/new?title=Accessibility%3A%20">report a barrier</a>.</p>"##;
-    bundu_site::render_html(site, "", footer, body)
+    bundu_site::render_html(&site, "", "The vocabulary is CC0.", body)
 }
 
 /// The shared stylesheet, the one standards.bundu.org serves.
@@ -687,14 +705,17 @@ mod tests {
         let html = page("t", None, None, "<p>b</p>");
         let body = html.find("<body>").unwrap();
         let skip = html
-            .find(r##"<a class="skip" href="#main">Skip to main content</a>"##)
+            .find(r##"<a data-slot="skip-link" href="#main">Skip to main content</a>"##)
             .unwrap();
         assert!(
             skip > body && skip < html.find("<header").unwrap(),
             "skip link must come first"
         );
-        assert!(html.contains(r#"<nav aria-label="Main">"#));
-        assert!(html.contains(r#"<main id="main" tabindex="-1">"#));
+        // Mzizi's docs shell: the mineral strip, the header, the sidebar and main.
+        assert!(html.contains(r#"<div data-slot="mineral-strip" aria-hidden="true">"#));
+        assert!(html.contains(r#"<header data-slot="docs-header">"#));
+        assert!(html.contains(r#"aria-label="Main" popover="auto">"#));
+        assert!(html.contains(r#"<main data-slot="docs-main" id="main" tabindex="-1">"#));
         assert!(html.contains("<footer") && html.contains("<kbd>Tab</kbd>"));
         assert!(html.contains("report a barrier"));
         assert!(html.contains(r#"<html lang="en">"#));
@@ -1045,7 +1066,7 @@ mod tests {
         ));
         assert!(!html.contains(r#"value="html""#), "Markdown, not HTML");
         assert!(html.contains(r#"<script src="/copy.js" defer="defer">"#));
-        assert!(html.contains(r#"<link rel="canonical" href="https://vocab.bundu.org/"/>"#));
+        assert!(html.contains(r#"<link rel="canonical" href="https://vocab.bundu.org/">"#));
         let t = &terms::TERMS[0];
         let term_page = body(term(Path(t.id.to_string()), accept("text/html")).await).await;
         let start = term_page

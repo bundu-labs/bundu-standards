@@ -52,6 +52,7 @@ See `docs/where-things-live.md`. The register of adopted standards is
 python3 register/tools/register.py write    # regenerate REGISTER.md and the seed
 python3 register/tools/register.py check    # lint; generated files must be current
 python3 register/tools/register.py live FILE # compare a database export with the register
+python3 register/tools/custom_formats.py --help   # flag custom formats in a model or an API (docs/custom-formats.md)
 python3 -m unittest discover register/tools
 # One Cargo workspace: the vocab crate (root) and the standards server (workers/standards-api)
 cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked

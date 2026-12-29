@@ -1,6 +1,6 @@
 # The Bundu floor
 
-**Version 1.1.0, adopted.** The owner set these values on 2026-11-19. Licence: CC BY 4.0 for the
+**Version 1.1.1, adopted.** The owner set these values on 2026-11-19. Licence: CC BY 4.0 for the
 text, CC0 for [`floor.json`](floor.json), which holds every value below as data.
 
 The Bundu floor is the set of minimums no screen in the ecosystem can go under: how large a
@@ -27,13 +27,11 @@ text is published.
 
 ## The number rule
 
-Every length in the floor is a multiple of 3, a multiple of 7, or a prime.
-
-1. Start from the recommended value: WCAG 2.2, Apple's Human Interface Guidelines or Material 3.
-2. Take the nearest allowed value at or above it, never below it. So WCAG's 44 becomes 45
-   (3 × 15), and Material's 8 becomes 9 (3 × 3).
-3. Cards, containers and page layout step on the seven: 7, 14, 21, 28, 49. The one exception is
-   the page edge on phones, which takes the general rule: 17, the next allowed value at or above 16.
+Every length in the floor follows the rule of measure in
+[the Bundu Order](https://standards.bundu.org/bundu-order/), which says which sizes are allowed and
+how a recommended value is rounded up to one. So WCAG's 44 becomes 45 (3 × 15), and Material's 8
+becomes 9 (3 × 3). The recommended values here are from WCAG 2.2, Apple's Human Interface Guidelines
+and Material 3.
 
 ## Hit area
 
@@ -156,6 +154,10 @@ The Bundu floor makes the same split explicit and testable.
 - The single 14px inset floor became a **floor per layer, each with a dense step**.
 - Unchanged: body text 17px and 15px, captions 14px, contrast 7:1, 4.5:1 and 3:1, and body
   leading 1.5.
+
+## Version 1.1.1
+
+The number rule moved to the Bundu Order, and this page refers to it (2026-12-22). No value changed.
 
 ## Sources
 

@@ -7,7 +7,7 @@ stylesheet and the static files are compiled into the binary.
 
 | Route                                                   | Answer                                                                        |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `/`, `/register/`, `/register/<id>/`, `/accessibility/` | the pages, rendered with Dioxus and Mzizi Roots from the register             |
+| `/`, `/register/`, `/register/<id>/`, `/accessibility/` | the pages, rendered with Mzizi Roots, in its docs shell, from the register    |
 | `/register/index.json`                                  | the register as JSON, open to any origin                                      |
 | `/<40-hex commit>/register/<f>`                         | one of the four register files at that commit, immutable, open to any origin  |
 | `/register/latest`                                      | the head of `main` and the URLs of the four files (REST API, then git's refs) |

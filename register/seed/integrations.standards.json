@@ -73,7 +73,7 @@
     "_schemaVersion": "v3.1",
     "displayName": "Bundu vocabulary (vocab.bundu.org)",
     "category": "vocabulary",
-    "description": "Terms Schema.org lacks. Stable: Family, Community, PlaceOwner, PublishingHouse, NewsDesk, recognitionBasis, verificationTier, ubuntuScore, communityVouches, isInformal, assuranceLevel, attestation, defaultFamily, kAnonymity, maxReidentificationRisk, and, since BAGS was published on bundu.org, the AI guardrail terms (AIGuardrail, PlatformGuardrail, EntityGuardrail, GuardrailCategory, guardrailSeverity, guardrailCategory, appliesToSurface, enforcementLayer, isCoreGuardrail, standardVersion) and the BAGS set with BAGS-01 to BAGS-12. Testing: notificationPreference (identity.persons.notificationPreferences). Stable since 2026-11-17, for the Bundu Conversation Interchange: Project, Artifact, MemoryEntry, scope, pinned, instructions, skill, provenance and consent. Proposed, not yet in the live index: trustScore (a cached schema.org Rating per trust context in `bundu`, nyuchi/api-gateway#272); added in bundu-labs/bundu-standards before any app emits it.",
+    "description": "Terms Schema.org lacks. Stable: Family, Community, PlaceOwner, PublishingHouse, NewsDesk, recognitionBasis, verificationTier, ubuntuScore, communityVouches, isInformal, assuranceLevel, attestation, defaultFamily, kAnonymity, maxReidentificationRisk, and, since BAGS was published on bundu.org, the AI guardrail terms (AIGuardrail, PlatformGuardrail, EntityGuardrail, GuardrailCategory, guardrailSeverity, guardrailCategory, appliesToSurface, enforcementLayer, isCoreGuardrail, standardVersion) and the BAGS set with BAGS-01 to BAGS-12. Testing: notificationPreference (identity.persons.notificationPreferences). Stable since 2026-11-17, for the Bundu Conversation Interchange: Project, Artifact, MemoryEntry, scope, pinned, instructions, skill, provenance and consent. Testing since 2026-12-28, where Schema.org has no word: Manga and Mantis (comic traditions), ReligiousEvent, CommunityWork and ProposeAction. Proposed, not yet in the live index: trustScore (a cached schema.org Rating per trust context in `bundu`, nyuchi/api-gateway#272); added in bundu-labs/bundu-standards before any app emits it.",
     "versionCommitment": "Live terms (CC0); additions by review in bundu-labs/bundu-standards; flat URIs (vocab.bundu.org/<term>); stable terms never change meaning",
     "specificationUrl": "https://vocab.bundu.org",
     "documentationUrl": "https://github.com/bundu-labs/bundu-standards",
@@ -621,6 +621,98 @@
     }
   },
   {
+    "_id": "standard_openid_identity_assurance",
+    "_schemaVersion": "v3.1",
+    "displayName": "OpenID Identity Assurance Schema Definition",
+    "category": "specification",
+    "description": "How a finished identity check is written down: `verified_claims`, holding what was proved and how it was proved (trust framework, assurance level, time, process, and evidence as a document, an electronic record, a vouch or an electronic signature).",
+    "versionCommitment": "1.0",
+    "specificationUrl": "https://openid.net/specs/openid-ida-verified-claims-1_0.html",
+    "documentationUrl": null,
+    "stewardOrganisation": "OpenID Foundation",
+    "usageNotes": "It covers natural persons only: a check of a business has no equivalent in it. Assurance levels stay NIST SP 800-63-4 (nist_sp_800_63_4), and a result handed to anyone else stays a Verifiable Credential (w3c_vc).",
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found the platform's new identity checks written in a shape of their own, where this standard has one. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_8414",
+    "_schemaVersion": "v3.1",
+    "displayName": "OAuth 2.0 Authorization Server Metadata",
+    "category": "rfc",
+    "description": "The well-known document that tells a client where to sign in, get tokens and find the signing keys.",
+    "versionCommitment": "RFC 8414",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc8414",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_7591",
+    "_schemaVersion": "v3.1",
+    "displayName": "OAuth 2.0 Dynamic Client Registration",
+    "category": "rfc",
+    "description": "The field names of a client's registration, used by the downloadable credentials file of an API key.",
+    "versionCommitment": "RFC 7591",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc7591",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_9964",
+    "_schemaVersion": "v3.1",
+    "displayName": "ML-DSA for JOSE and COSE",
+    "category": "rfc",
+    "description": "How a token is signed with ML-DSA: the algorithm names and the key format. The choice of ML-DSA itself is in post_quantum_cryptography.",
+    "versionCommitment": "RFC 9964",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc9964",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_rfc_8628",
     "_schemaVersion": "v3.1",
     "displayName": "OAuth 2.0 Device Authorization Grant",
@@ -989,6 +1081,29 @@
     }
   },
   {
+    "_id": "standard_post_quantum_cryptography",
+    "_schemaVersion": "v3.1",
+    "displayName": "Post-quantum cryptography (NIST FIPS 203, 204, 205; hybrid TLS key exchange)",
+    "category": "specification",
+    "description": "Require hybrid key exchange, TLS 1.3 for new services, 256-bit symmetric keys and versioned suites. SiafuDB requires post-quantum protection for new writes, replication, identity and recovery. Require ML-KEM-768 with X25519 for key establishment and ML-DSA-65 with Ed25519 for author and commit signatures. Reject missing components, unknown suites and classical-only fallback. See standards/post-quantum/ for scope and qualification.",
+    "versionCommitment": "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 for the transition dates",
+    "specificationUrl": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "documentationUrl": null,
+    "stewardOrganisation": "NIST",
+    "usageNotes": null,
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "One published rule set, with a lint and a handshake test per service, means every service upgrades the same way and a regression fails a build."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_mls",
     "_schemaVersion": "v3.1",
     "displayName": "Messaging Layer Security (MLS)",
@@ -1058,6 +1173,52 @@
     }
   },
   {
+    "_id": "standard_web_push",
+    "_schemaVersion": "v3.1",
+    "displayName": "Web Push (RFC 8030, RFC 8291, RFC 8292)",
+    "category": "rfc",
+    "description": "A notification sent to a browser or an installed web app: the subscription, its keys, the encryption of the message and the sender's identity.",
+    "versionCommitment": "RFC 8030, RFC 8291 and RFC 8292",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc8291",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_webfinger",
+    "_schemaVersion": "v3.1",
+    "displayName": "WebFinger",
+    "category": "rfc",
+    "description": "Finding a person or a circle from its handle (acct:name@host), which ActivityPub servers rely on.",
+    "versionCommitment": "RFC 7033",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc7033",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_matrix",
     "_schemaVersion": "v3.1",
     "displayName": "Matrix",
@@ -1072,6 +1233,29 @@
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Adopted: Live validators"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_tmf621",
+    "_schemaVersion": "v3.1",
+    "displayName": "TM Forum Trouble Ticket Management API (TMF621)",
+    "category": "specification",
+    "description": "A support ticket: what somebody asks for help with, where it stands, who has it and the messages on it. The record takes the standard's member names and its eight statuses.",
+    "versionCommitment": "5.0.1",
+    "specificationUrl": "https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/v5.0",
+    "documentationUrl": null,
+    "stewardOrganisation": "TM Forum",
+    "usageNotes": "Cited by: platform.troubleTickets.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Schema.org has no type for a support ticket. TMF621 is published, open and in use between support systems, so a ticket of ours can move to another tool, or come from one, without a guide to our names."
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -1817,11 +2001,34 @@
     }
   },
   {
+    "_id": "standard_bundu_order",
+    "_schemaVersion": "v3.1",
+    "displayName": "The Bundu Order",
+    "category": "specification",
+    "description": "The numbers the ecosystem builds with. The rule of number: the seven counts (3, 4, 5, 7, 12, 17, 40), what each is for, the sets that are sealed, and the sets that grow (mini-apps and products). The rule of measure: every length on a screen (spacing, controls, type, corners, page margins and widths, shadows, borders) is a multiple of 3, a multiple of 7, or a prime, rounded up from the recommended value; layout steps on the seven; a 1px hairline is the exception. Mzizi and the Bundu floor follow it.",
+    "versionCommitment": "5.1.0 (semver); a change to a sealed count or to the allowed sizes is a major, and only the founder starts one.",
+    "specificationUrl": "https://standards.bundu.org/bundu-order/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Bundu Foundation",
+    "usageNotes": null,
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Accessibility guidelines set minimum sizes, not which sizes to use, and the Order's rules were spread over an organisation profile, a design system's code and the floor. One published text is what the rest follows."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
     "_id": "standard_bundu_floor",
     "_schemaVersion": "v3.1",
     "displayName": "The Bundu floor",
     "category": "specification",
-    "description": "The minimums no screen in the ecosystem can go under: hit areas (45px on touch, 24px with a fine pointer), control heights (33 and 41), text (17px body on touch, 15px on a fine pointer, 14px captions, 1.5 leading), contrast (7:1 body, 4.5:1 other text, 3:1 interface parts), and a spacing floor for each layer (pills, chips, controls, cards, lists, containers, page), at default and dense density. Every length is a multiple of 3, a multiple of 7, or a prime: the nearest one at or above the WCAG, Apple or Material value, never below it. It is the engineering constraint `bundu-floor`, and Mzizi implements it.",
+    "description": "The minimums no screen in the ecosystem can go under: hit areas (45px on touch, 24px with a fine pointer), control heights (33 and 41), text (17px body on touch, 15px on a fine pointer, 14px captions, 1.5 leading), contrast (7:1 body, 4.5:1 other text, 3:1 interface parts), and a spacing floor for each layer (pills, chips, controls, cards, lists, containers, page), at default and dense density. Every length follows the Bundu Order's rule of measure (`bundu_order`), at or above the WCAG, Apple or Material value. It is the engineering constraint `bundu-floor`, and Mzizi implements it.",
     "versionCommitment": "1.0.0 (semver); lowering any value is a major.",
     "specificationUrl": "https://standards.bundu.org/bundu-floor/",
     "documentationUrl": null,
@@ -2015,6 +2222,75 @@
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Adopted: OD (register P-8); api-gateway serves its schema (gateway/main.py)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_rfc_9457",
+    "_schemaVersion": "v3.1",
+    "displayName": "Problem Details for HTTP APIs",
+    "category": "rfc",
+    "description": "The shape of every error an API answers with (application/problem+json).",
+    "versionCommitment": "RFC 9457",
+    "specificationUrl": "https://www.rfc-editor.org/rfc/rfc9457",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_w3c_trace_context",
+    "_schemaVersion": "v3.1",
+    "displayName": "W3C Trace Context",
+    "category": "specification",
+    "description": "The traceparent header that follows one request through every service.",
+    "versionCommitment": "Level 1, W3C Recommendation",
+    "specificationUrl": "https://www.w3.org/TR/trace-context/",
+    "documentationUrl": null,
+    "stewardOrganisation": "W3C (Distributed Tracing Working Group)",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_ratelimit_headers",
+    "_schemaVersion": "v3.1",
+    "displayName": "RateLimit header fields for HTTP",
+    "category": "specification",
+    "description": "How an API tells a caller what it may still ask for: RateLimit-Policy and RateLimit. Not final, so a consumer must not rely on it alone.",
+    "versionCommitment": "Follow the working group draft until it is an RFC",
+    "specificationUrl": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/",
+    "documentationUrl": null,
+    "stewardOrganisation": "IETF (HTTPAPI Working Group)",
+    "usageNotes": null,
+    "isActive": false,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Proposed: The December 2026 standards check (nyuchi/data-infra#122) found it in use and not in the register. Proposed; adopting it is the owner's decision."
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"
@@ -2521,6 +2797,236 @@
     "bundu": {
       "isFoundational": false,
       "adoptionRationale": "Adopted: Owner decision 2026-10-30, adopt global standards and convert at the edge"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_agrovoc",
+    "_schemaVersion": "v3.1",
+    "displayName": "AGROVOC Multilingual Thesaurus",
+    "category": "vocabulary",
+    "description": "The meaning of agriculture terms across the agriculture domain and the knowledge topics that link to it. Current consumers: Shamwari farmer insights, and weather (the Weather Commons and Mukoko Weather farm advice)",
+    "versionCommitment": "Current release; track the monthly releases. Every agricultural concept (crop, livestock, farm practice, agromet variable, food-security term) carries its AGROVOC concept URI; a Bundu term with no exact concept carries a SKOS closeMatch or broadMatch to the nearest one",
+    "specificationUrl": "https://agrovoc.fao.org/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": "Licence: FAO's access page (read 2026-12-11) states CC BY IGO 3.0 for content in English, French, Spanish, Russian, Arabic and Chinese; content in other languages rests with the institutions that wrote it, so Swahili and other labels need their own attribution. Commodity concepts (maize, c_12332) are used for statistics and prices; taxon concepts (Zea mays, c_8504) for advice about the growing plant. 65 Bundu terms mapped on 2026-12-11: 46 exact, 5 close, 8 broad, 6 none. No Shona or Ndebele labels exist yet.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": true,
+      "adoptionRationale": "Agriculture is its own data domain built on global standards, and no adopted standard covered it."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_skos",
+    "_schemaVersion": "v3.1",
+    "displayName": "Simple Knowledge Organization System (SKOS)",
+    "category": "vocabulary",
+    "description": "How a Bundu vocabulary term points at a concept in another vocabulary (exactMatch, closeMatch, broadMatch, narrowMatch), as in the AGROVOC mapping.",
+    "versionCommitment": "Links between a Bundu term and an external concept use the SKOS mapping properties",
+    "specificationUrl": "https://www.w3.org/TR/skos-reference/",
+    "documentationUrl": null,
+    "stewardOrganisation": "W3C",
+    "usageNotes": null,
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_ipc",
+    "_schemaVersion": "v3.1",
+    "displayName": "Integrated Food Security Phase Classification (IPC)",
+    "category": "specification",
+    "description": "The meaning of food-insecurity phases in the IPC and FEWS NET datasets the Weather Commons catalogues, and in insights that cite them.",
+    "versionCommitment": "Acute food insecurity is recorded as an IPC phase (1 to 5) with its analysis period and area",
+    "specificationUrl": "https://www.ipcinfo.org/",
+    "documentationUrl": null,
+    "stewardOrganisation": "IPC Global Partnership",
+    "usageNotes": "Cited by: agriculture.datasets (zimbabwe-acute-food-insecurity-country-data, queued).",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_geoglam_crop_calendars",
+    "_schemaVersion": "v3.1",
+    "displayName": "GEOGLAM Crop Monitor Sub-National Crop Calendars (CM4EW)",
+    "category": "data_format",
+    "description": "Crop calendars by admin-1 region (for Zimbabwe: maize, sorghum and winter wheat) and the stage names Mukoko Weather farm advice uses.",
+    "versionCommitment": "Crop stages and planting to harvest windows follow the GEOGLAM calendars and their five stage keys",
+    "specificationUrl": "https://doi.org/10.5281/zenodo.15850408",
+    "documentationUrl": null,
+    "stewardOrganisation": "GEOGLAM Crop Monitor",
+    "usageNotes": null,
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190); already used by mukoko-dev/mukoko-weather"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_faostat_codes",
+    "_schemaVersion": "v3.1",
+    "displayName": "FAOSTAT item and element code lists",
+    "category": "identifier_scheme",
+    "description": "Which commodity and which measure a FAOSTAT series holds, such as area harvested, which AGROVOC does not name.",
+    "versionCommitment": "FAOSTAT series keep their FAO item and element codes (for example item 56 maize, element yield), exchanged through SDMX",
+    "specificationUrl": "https://www.fao.org/faostat/en/#definitions",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": "Builds on sdmx. Cited by: agriculture.observations.itemCode, agriculture.observations.elementCode.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_fao_56",
+    "_schemaVersion": "v3.1",
+    "displayName": "FAO-56 Penman-Monteith reference evapotranspiration",
+    "category": "specification",
+    "description": "The ET0 and water-balance figures in farm advice.",
+    "versionCommitment": "Reference evapotranspiration (ET0) is computed or sourced by the FAO-56 method and says so",
+    "specificationUrl": "https://www.fao.org/4/x0490e/x0490e00.htm",
+    "documentationUrl": null,
+    "stewardOrganisation": "Food and Agriculture Organization of the United Nations (FAO)",
+    "usageNotes": null,
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "Adopted: Owner decision 2026-12-11 to adopt with agrovoc (#190)"
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_iso_iec_ts_27560",
+    "_schemaVersion": "v3.1",
+    "displayName": "ISO/IEC TS 27560 (consent record information structure)",
+    "category": "specification",
+    "description": "Every record that somebody agreed to something, or refused, and the receipt they are given: which fields it holds and which are required.",
+    "versionCommitment": "ISO/IEC TS 27560:2023, through the W3C guide that expresses it in DPV",
+    "specificationUrl": "https://www.iso.org/standard/80392.html",
+    "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
+    "stewardOrganisation": "ISO/IEC JTC 1/SC 27",
+    "usageNotes": "A record names the profile it follows in `conformsTo` (`https://w3id.org/dpv/schema/dpv-27560#record`), so records of this edition and of the next one can be told apart. The standard sets no API: the routes that keep the records are ours. What a notice has to say is ISO/IEC 29184, which is not registered because nobody has checked our wording against it. Cited by: platform.consents.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "The one published standard for a consent record. Schema.org has no type for it."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_w3c_dpv",
+    "_schemaVersion": "v3.1",
+    "displayName": "Data Privacy Vocabulary (DPV)",
+    "category": "vocabulary",
+    "description": "The names and values of consent and of how personal data is used: consent status, purpose, legal basis, controller, recipient, place and length of storage, rights.",
+    "versionCommitment": "DPV 2.3, with its extensions for personal data (pd) and locations (loc)",
+    "specificationUrl": "https://w3id.org/dpv",
+    "documentationUrl": "https://w3id.org/dpv/guides/consent-27560",
+    "stewardOrganisation": "W3C Data Privacy Vocabularies and Controls Community Group",
+    "usageNotes": "A Community Group report, not a W3C Recommendation. A record is JSON-LD with the vocabulary's terms unprefixed (`@vocab`). Cited by: platform.consents.hasConsentStatus, platform.consents.hasProcess.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "The only open vocabulary that covers every field of ISO/IEC TS 27560, with the mapping written by its own group."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_dcmi_terms",
+    "_schemaVersion": "v3.1",
+    "displayName": "DCMI Metadata Terms (Dublin Core)",
+    "category": "vocabulary",
+    "description": "Metadata that Schema.org is not the base for: `conformsTo`, `created`, `identifier`, `language` and `provenance` of a consent record, the source and format of an open dataset.",
+    "versionCommitment": "The DCMI Metadata Terms of 2020-01-20",
+    "specificationUrl": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+    "documentationUrl": null,
+    "stewardOrganisation": "Dublin Core Metadata Initiative",
+    "usageNotes": "Cited by: platform.consents.conformsTo.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "What DPV, DCAT and SKOS records use for their own metadata."
+    },
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "_id": "standard_openid_authzen",
+    "_schemaVersion": "v3.1",
+    "displayName": "OpenID Authorization API (AuthZEN)",
+    "category": "protocol",
+    "description": "How one service asks another whether something may be done: a subject, an action, a resource and a context go in, a `decision` comes out.",
+    "versionCommitment": "Authorization API 1.0",
+    "specificationUrl": "https://openid.net/specs/authorization-api-1_0.html",
+    "documentationUrl": null,
+    "stewardOrganisation": "OpenID Foundation (AuthZEN Working Group)",
+    "usageNotes": "The endpoint has a path of its own, which the specification allows when the caller is told it. We answer every question of a batch (`execute_all`) and not the two semantics that stop early.",
+    "isActive": true,
+    "bundu": {
+      "isFoundational": false,
+      "adoptionRationale": "A yes or no between services has a published shape, so we don't write our own for each API."
     },
     "createdAt": {
       "$date": "2026-10-02T00:00:00Z"

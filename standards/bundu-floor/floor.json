@@ -1,21 +1,21 @@
 {
   "$comment": "The Bundu floor as data: https://standards.bundu.org/bundu-floor/. Every length is in CSS pixels. Each entry gives its value, the recommended value it was taken from, and where that recommendation comes from. A spacing entry has a default value (the floor at default density) and, where it has one, a dense value (the absolute floor). A component may go larger than a value, never smaller. Owner's canonical values, 2026-11-19. CC0.",
   "name": "The Bundu floor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "adopted",
   "decided": "2026-11-19",
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "numberRule": {
-    "allowed": "Every length is a multiple of 3, a multiple of 7, or a prime.",
-    "direction": "Take the nearest allowed value at or above the recommended value, never below it.",
+    "standard": "bundu_order",
+    "url": "https://standards.bundu.org/bundu-order/",
+    "data": "https://standards.bundu.org/bundu-order/order.json",
     "multipleOf7": [
       "spacing.card",
       "spacing.list",
       "spacing.container",
       "spacing.page.edgeWide",
       "spacing.page.betweenSections"
-    ],
-    "exceptions": "The phone page edge takes the general rule, not the seven: 17, the next allowed value at or above 16 (owner, 2026-11-19)."
+    ]
   },
   "tiers": {
     "touch": "Every screen that is not the fine-pointer tier: a coarse pointer, or a window under 64rem.",

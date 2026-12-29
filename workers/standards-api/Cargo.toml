@@ -18,10 +18,10 @@ path = "src/main.rs"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-# Mzizi Roots: the pages are Dioxus components rendered on the server, with the Mzizi badge.
-dioxus = { version = "0.7", default-features = false, features = ["macro", "html"] }
-dioxus-ssr = "0.7"
-mzizi-roots = { version = "0.12", default-features = false }
+# Mzizi Roots: the pages are Roots element trees rendered on the server, with the Mzizi badge,
+# inside Mzizi's docs shell (through `bundu-site`). Same version as `site/Cargo.toml`, so there is
+# one copy of the crate.
+mzizi-roots = { version = "0.14.0", default-features = false }
 bundu-site = { path = "../../site" }
 # The server: axum on tokio, and a small HTTPS client (rustls, no OpenSSL) for the file
 # endpoint's reads of GitHub.

@@ -13,6 +13,123 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### The custom-formats check knows Bundu's own names (#218)
+
+- A `bundu:` name that vocab.bundu.org doesn't publish is now reported, as a schema.org name that doesn't
+  exist already was. The names are read from `src/terms.rs`. What was there before still stops nothing.
+
+### Five terms Schema.org has no word for (#219)
+
+- **`Mantis`**, a comic series by African creators, and **`Manga`**, one in the Japanese tradition. Both
+  extend `schema:ComicSeries`.
+- **`ReligiousEvent`**, **`CommunityWork`** and **`ProposeAction`**: gathering to worship, working together
+  unpaid, and putting a proposal to a community. `Nhimbe` is one kind of `CommunityWork`.
+- All five are pending, so their wording may still be refined. Their URIs are permanent.
+
+### Nine standards already in use, proposed for the register
+
+- `openid_identity_assurance`, `rfc_8414`, `rfc_7591`, `rfc_9964`, `web_push`, `webfinger`,
+  `rfc_9457`, `w3c_trace_context` and `ratelimit_headers`. The platform's code already follows
+  them, except `openid_identity_assurance`, which is what a finished identity check should be
+  written in. All nine are `proposed`: adopting them is the owner's decision.
+
+### A standard for support tickets
+
+- **Adopted:** TM Forum's Trouble Ticket Management API 5.0.1 (`tmf621`), for what somebody asks for help with
+  (owner decision 2026-12-28, nyuchi/data-infra#234).
+
+### A check for custom formats (#213)
+
+- `register/tools/custom_formats.py` and the action `.github/actions/custom-formats` flag a new
+  field or record, in a LinkML model or an OpenAPI 3.1 contract, that names no standard and gives
+  no reason. They compare with the base branch, so what was there before stops nothing, and they
+  only report unless told to block. nyuchi/data-infra blocks, and the two APIs only report (owner decision
+  2026-12-28). How to settle a finding: `docs/custom-formats.md`.
+- `register/vocabularies.yaml` says which registered standard a term's address belongs to, and
+  `register/terms/` holds the names of Schema.org 30.1, DPV 2.3, Activity Streams 2.0 and Dublin Core,
+  built from each one's own published file by `register/tools/terms.py`.
+
+### Post-quantum baseline
+
+- Adopt `post_quantum_cryptography` and require evidence for SiafuDB writes,
+  replication, identity and recovery. Reject classical-only fallback.
+
+### Standards for consent (#211)
+
+- **Four standards adopted** (owner decision 2026-12-27): ISO/IEC TS 27560 (`iso_iec_ts_27560`),
+  the consent record and receipt; the W3C Data Privacy Vocabulary 2.3 (`w3c_dpv`), its names and values; DCMI
+  Metadata Terms (`dcmi_terms`), which both use; and OpenID's Authorization API 1.0 (`openid_authzen`), for one
+  service asking another whether something may be done. The platform's consent records and API move to them
+  (nyuchi/nyuchi-servers-api#403).
+
+### Standards and vocabulary on Vercel containers
+
+- `vercel.json` and `Dockerfile.vercel` deploy both sites to Vercel as two container services of
+  one project, picked by host: a host with `vocab` in it goes to the vocabulary, any other to
+  standards. Coolify was not stable enough for production (owner, 2026-12-23). The root
+  `Dockerfile` stays for Coolify until the Vercel sites have proven themselves.
+
+### The Bundu Order (adopted, #199)
+
+- **The Bundu Order is written as a standard** (register `bundu_order`, 5.1.0, adopted by
+  the owner on 2026-12-22). The rule of number holds the seven numbers and their domains, the sealed
+  sets, and the sets that grow: mini-apps (17 is the founding set) and products. The rule of measure,
+  until now only inside the Bundu floor, covers every length on a screen: spacing, controls, type, corners, page margins and widths, shadows and borders. `order.json` holds
+  the rules, the corner set (5, 7, 12, 14, 17 and a pill), the page margins (17, 28, 35, 42), the
+  control heights as drawn (42, 45, 49 and 56 on touch; 28, 33, 36 and 42 with a mouse) and the
+  1px hairline exception.
+- **Bundu floor 1.1.1** refers to the Order for its number rule instead of holding a copy. No value
+  changed. In `floor.json`, `numberRule.allowed`, `direction` and `exceptions` give way to a link to
+  `order.json`.
+- `openapi.json` describes the three new routes. A test holds the Order's own sets, its rounding
+  table and every length in the floor to the rule as `order.json` states it.
+
+### Standards and vocabulary on Mzizi's Rust docs shell
+
+- standards.bundu.org and vocab.bundu.org are framed in Mzizi's docs shell
+  (`mzizi-roots` `docs_shell`, mzizi-dev/mzizi-registry PR 803), the Rust
+  sibling of the Starlight shell Bundu docs uses: the vertical mineral
+  strip, a header with the Bundu mark and the family links (Docs,
+  Standards, Vocabulary, Living lab), a sidebar of the site's own pages
+  (a menu button on phones), and a footer with link columns, the shared
+  Ecosystem column and the keyboard help. Copper accent. Issue #193.
+- Dioxus is gone from the repository: `bundu-site` and the standards pages
+  are Mzizi Roots element trees, rendered with no UI framework.
+- `mzizi-roots` 0.14.0 from crates.io, which carries the spacing fix
+  (mzizi-registry #806) and the Bundu Order sizes; `site/tools/vendor-tokens.sh`
+  now vendors `docs-shell.css` with the tokens from that release's commit.
+- The Copy button is a pill.
+- The page audit knows the shell (`data-slot` skip link, header and brand)
+  and checks heading order inside `main`; the stylesheet audit checks the
+  shell's links and controls are full hit regions.
+
+### Agriculture domain (proposed)
+
+- A new `agriculture` register domain, with AGROVOC proposed as its
+  vocabulary and five companion standards proposed beside it: SKOS (the
+  mapping links), IPC (food-insecurity phases), GEOGLAM crop calendars,
+  FAOSTAT code lists and FAO-56. Current consumers: Shamwari farmer insights
+  and weather. All six are `proposed`; adoption is the owner's.
+- `register/mappings/agrovoc-mapping.csv`: 65 Bundu agriculture terms mapped
+  to AGROVOC concept URIs with SKOS match types (46 exact, 5 close, 8 broad,
+  6 none), each looked up at agrovoc.fao.org on 2026-12-11.
+- Four pending vocabulary terms in a new Agriculture subject area for what
+  AGROVOC lacks: LeafWetness, LeanSeason, Nhimbe and Dekad.
+
+### Agriculture standards adopted
+
+- The owner adopted the agriculture domain's six standards on 2026-12-11
+  (#190): AGROVOC, SKOS, IPC, GEOGLAM crop calendars, FAOSTAT code lists and
+  FAO-56 move from `proposed` to `adopted`, and their seed documents are now
+  active. Each entry's current version was read at source that day: AGROVOC
+  releases monthly, IPC Technical Manual 3.1, FAOSTAT on CPC Ver. 2.1 with the
+  older item codes kept for mapping, and FAO-56's 1998 edition until the
+  announced second edition is read.
+
+### Cell architecture transition
+
+- Record owner-directed retirement of pod terminology and Cell lifecycle migration (#183).
+
 ### Dependencies
 
 - **`mzizi-ui` 0.7 to 0.8 and the status badge.** `Badge` and `BadgeVariant` left `mzizi-ui` for
@@ -326,6 +443,11 @@ Versions released before then are not renumbered.
 
 ### Fixed
 
+- Updated serde_json from 1.0.154 to 1.0.157. `cargo audit` flagged 1.0.154
+  for RUSTSEC-2026-0659 (invalid UTF-8 in a `bool` map-key error),
+  RUSTSEC-2026-0649 (`RawValue` from a map skipped JSON validation) and
+  RUSTSEC-2026-0650 (stack overflow parsing nested `Value`). The audit is
+  clean of those three advisories after the bump.
 - **The Worker's tests draw a fresh CSP nonce** instead of the fixed
   `0123…cdef` value, which CodeQL reported as a hard-coded cryptographic value
   (`rust/hard-coded-cryptographic-value`, critical) on the OpenAPI drift tests

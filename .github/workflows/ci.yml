@@ -167,6 +167,9 @@ jobs:
       - name: Register tool tests
         run: python3 -m unittest discover register/tools
 
+      - name: Post-quantum lint and inventory tests
+        run: python3 -m unittest discover standards/post-quantum
+
       - name: Weather colour scales are valid and their results are current
         run: |
           python3 standards/weather-colour-scales/scales.py check

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "standards": {
+      "runtime": "container",
+      "root": "./",
+      "entrypoint": "Dockerfile.vercel#standards"
+    },
+    "vocab": {
+      "runtime": "container",
+      "root": "./",
+      "entrypoint": "Dockerfile.vercel#vocab"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<host>.*vocab.*)" }],
+      "destination": { "service": "vocab" }
+    },
+    { "source": "/(.*)", "destination": { "service": "standards" } }
+  ]
+}

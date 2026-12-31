@@ -1100,10 +1100,14 @@ standards:
     domain: identity
     category: specification
     steward: NIST
-    commitment: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 for the transition dates
+    commitment: >-
+      FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); revised NIST algorithm
+      transition schedule (2026-12-30), superseding IR 8547 dates
     current: >-
       FIPS 203, 204 and 205 final (2024-08-13); hybrid X25519MLKEM768 for TLS,
-      mlkem768x25519-sha256 for OpenSSH, mlkem768x25519 for age
+      mlkem768x25519-sha256 for OpenSSH, mlkem768x25519 for age. Curves below 384 bits deprecated now,
+      standalone new use disallowed from 2028; other vulnerable public-key algorithms deprecated from 2029
+      and generally disallowed from 2033. See the use-specific NIST schedule for legacy and approved hybrid/dual uses.
     governs: >-
       Require hybrid key exchange, TLS 1.3 for new services, 256-bit symmetric keys
       and versioned suites. SiafuDB requires post-quantum protection for new writes,

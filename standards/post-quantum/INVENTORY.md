@@ -9,6 +9,10 @@ upgradeable now, **D** needs ecosystem support later, **E** vendor-controlled.
 handshake test is the only thing that counts as verified. Running servers, DNS and vendor settings
 were not touched or queried.
 
+## Transition priority update — 2026-12-31
+
+This remains a 4 December snapshot, not a refreshed census. Follow the [revised NIST algorithm schedule](https://csrc.nist.gov/projects/crypto-transitions/timelines) and the December 30 joint statement linked in the standard. Prioritise DSA, deprecated DH groups and pairing-based cryptography immediately; identify each P-256/Ed25519 signing/key-establishment surface by operation (generation versus verification) before the 2027 cutoff. In particular, recheck Git/SSH signing, Sigstore, TLS CA and managed identity, platform JWT issuance, GSP/NTL/Cell key epochs and database authentication separately. The Nyuchi API public JWKS was checked on 31 December and advertised ES256 only. Servers API #370 and Nyuchi API #673 document staged RFC 9964 ML-DSA-44 implementation; end-to-end issuance and verification remain gates. Class counts below are unchanged until actual current evidence is collected. Do not infer that a library feature or encrypted transport proves PQ authentication.
+
 ## Summary
 
 <!-- counts are checked by test_inventory.py -->

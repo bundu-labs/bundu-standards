@@ -1086,7 +1086,7 @@
     "displayName": "Post-quantum cryptography (NIST FIPS 203, 204, 205; hybrid TLS key exchange)",
     "category": "specification",
     "description": "Require hybrid key exchange, TLS 1.3 for new services, 256-bit symmetric keys and versioned suites. SiafuDB requires post-quantum protection for new writes, replication, identity and recovery. Require ML-KEM-768 with X25519 for key establishment and ML-DSA-65 with Ed25519 for author and commit signatures. Reject missing components, unknown suites and classical-only fallback. See standards/post-quantum/ for scope and qualification.",
-    "versionCommitment": "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); NIST IR 8547 for the transition dates",
+    "versionCommitment": "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA); revised NIST algorithm transition schedule (2026-12-30), superseding IR 8547 dates",
     "specificationUrl": "https://csrc.nist.gov/projects/post-quantum-cryptography",
     "documentationUrl": null,
     "stewardOrganisation": "NIST",

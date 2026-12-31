@@ -183,7 +183,7 @@ version = "0.1.0"
 dependencies = [
  "lightningcss",
  "mzizi-roots",
- "mzizi-tokens 0.12.0",
+ "mzizi-tokens",
 ]
 
 [[package]]
@@ -988,15 +988,9 @@ version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "edae95aee91f25c2225dda1d086224eb4dad4c4b4d9cf6ce787ab57a3b64a395"
 dependencies = [
- "mzizi-tokens 0.14.0",
+ "mzizi-tokens",
  "url",
 ]
-
-[[package]]
-name = "mzizi-tokens"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7b732c4986e772381eb7a9eb7d8652e8840b218543ee5ce5a3050cc6edc9a09"
 
 [[package]]
 name = "mzizi-tokens"

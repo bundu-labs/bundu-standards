@@ -489,7 +489,7 @@ products:
     status: production
     status_source: owner, 2027-01-01
     last_reviewed: 2027-01-01
-    url: https://id.mukoko.com
+    url: https://accounts.mukoko.com
     depends_on: [nyuchi-api]
     description: One account that signs a person in to every Mukoko app.
 
@@ -758,3 +758,126 @@ products:
     last_reviewed: 2027-01-01
     description: >-
       Digital services for governments, starting with Zimpass Arrival. Nothing public yet.
+
+  - id: mukoko-campfire
+    name: Campfire
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Families, friends and groups
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Messages between people, inside Mukoko.
+
+  - id: mukoko-pulse
+    name: Pulse
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and communities
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: What is happening around a person, in one feed.
+
+  - id: mukoko-bytes
+    name: Bytes
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Creators and viewers
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Short video, inside Mukoko.
+
+  - id: mukoko-novels
+    name: Novels
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Writers and readers
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Writing and reading long stories.
+
+  - id: mukoko-jobs
+    name: Jobs
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: People looking for work, and those who hire
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Finding and offering work.
+
+  - id: mukoko-transport
+    name: Transport
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: People who travel in town
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Getting around by public transport.
+
+  - id: mukoko-health
+    name: Mukoko Health
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and families
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Looking after health and wellness.
+
+  - id: mukoko-planner
+    name: Planner
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and families
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Plans, calendar and tasks in one place.
+
+  - id: digital-twin
+    name: Digital Twin
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Everyone with a Mukoko account
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: A person's own AI, kept on their device.
+
+  - id: mukoko-home
+    name: Mukoko Home
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Everyone with a Mukoko account
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: The first screen of Mukoko on a phone.
+
+  - id: ubuntu-layer
+    name: Ubuntu Layer
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Communities on Mukoko
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      Recognition for what people give their community. The doctrine is published, and the
+      layer isn't built.

@@ -22,7 +22,7 @@ Versions released before then are not renumbered.
   word keeps its own meaning. Masasa is in planning, not beta.
 - The Foundation governs and controls the ecosystem's intellectual property. It is not registered yet, so the
   record no longer says it holds it.
-- Twenty-four products that had a public label but no record now have one.
+- Thirty-five products that had a public label but no record now have one.
 
 ### The custom-formats check knows Bundu's own names (#218)
 

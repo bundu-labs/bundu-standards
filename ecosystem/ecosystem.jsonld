@@ -530,7 +530,7 @@
       "description": "One account that signs a person in to every Mukoko app.",
       "version": "1.0.0",
       "dateModified": "2027-01-01",
-      "url": "https://id.mukoko.com",
+      "url": "https://accounts.mukoko.com",
       "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
@@ -967,6 +967,226 @@
       "audience": {
         "@type": "Audience",
         "audienceType": "Governments and public institutions"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-campfire",
+      "identifier": "mukoko-campfire",
+      "name": "Campfire",
+      "description": "Messages between people, inside Mukoko.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Families, friends and groups"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-pulse",
+      "identifier": "mukoko-pulse",
+      "name": "Pulse",
+      "description": "What is happening around a person, in one feed.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals and communities"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-bytes",
+      "identifier": "mukoko-bytes",
+      "name": "Bytes",
+      "description": "Short video, inside Mukoko.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Creators and viewers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-novels",
+      "identifier": "mukoko-novels",
+      "name": "Novels",
+      "description": "Writing and reading long stories.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Writers and readers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-jobs",
+      "identifier": "mukoko-jobs",
+      "name": "Jobs",
+      "description": "Finding and offering work.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People looking for work, and those who hire"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-transport",
+      "identifier": "mukoko-transport",
+      "name": "Transport",
+      "description": "Getting around by public transport.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People who travel in town"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-health",
+      "identifier": "mukoko-health",
+      "name": "Mukoko Health",
+      "description": "Looking after health and wellness.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals and families"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-planner",
+      "identifier": "mukoko-planner",
+      "name": "Planner",
+      "description": "Plans, calendar and tasks in one place.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals and families"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#digital-twin",
+      "identifier": "digital-twin",
+      "name": "Digital Twin",
+      "description": "A person's own AI, kept on their device.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Everyone with a Mukoko account"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-home",
+      "identifier": "mukoko-home",
+      "name": "Mukoko Home",
+      "description": "The first screen of Mukoko on a phone.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Everyone with a Mukoko account"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#ubuntu-layer",
+      "identifier": "ubuntu-layer",
+      "name": "Ubuntu Layer",
+      "description": "Recognition for what people give their community. The doctrine is published, and the layer isn't built.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Communities on Mukoko"
       }
     },
     {

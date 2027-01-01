@@ -2,8 +2,8 @@
 # written down. Everything else is generated from this file or checked against it
 # (`deno task ecosystem`; see ecosystem/README.md). Edit here, never in the generated files.
 #
-# Approved by the owner on 2026-11-17 (#105). Every change needs the owner's approval, through
-# a pull request. The Ubuntu doctrine (pillars, principles) and the seven engineering
+# Approved by the owner on 2026-11-17 (#105); new status labels approved on 2027-01-01. Every
+# change needs the owner's approval, through a pull request. The Ubuntu doctrine (pillars, principles) and the seven engineering
 # constraints are NOT restated here: they live in Mzizi and are referenced by id.
 #
 # Every record carries:
@@ -11,15 +11,22 @@
 #   name           the display name
 #   owner          the id of the organisation or pillar that owns it
 #   version        bumped on any change to its meaning (semver)
-#   status         canonical | live | beta | in-development | planned | retired
+#   status         canonical | production | beta | research-preview | in-planning | not-planned | retired
+#                    production        anyone it's for can use it today, and we keep it working
+#                    beta              people outside the team can use it today, but it's unfinished,
+#                                      by invitation, or may change
+#                    research-preview  it works well enough to try and learn from; no promise that it
+#                                      is right, or that it becomes a product
+#                    in-planning       nobody outside can use it yet, whether still deciding or building
+#                    not-planned       an idea only (terms, never a product)
 #   last_reviewed  YYYY-MM-DD
 #   description    one paragraph; what it is, not what it might become
 
 meta:
   id: bundu-ecosystem
   name: The Bundu Ecosystem
-  version: 1.0.0
-  last_reviewed: 2026-11-17
+  version: 1.1.0
+  last_reviewed: 2027-01-01
   approved_by: owner
   governing_principle: One ecosystem. One doctrine. One source of truth. Many interfaces.
 
@@ -29,13 +36,14 @@ organisations:
     legal_form: Zimbabwe Company Limited by Guarantee
     role: umbrella
     owner: bundu-foundation
-    version: 1.0.0
+    version: 1.1.0
     status: canonical
-    last_reviewed: 2026-11-17
+    last_reviewed: 2027-01-01
     url: https://www.bundu.org
     description: >-
-      The umbrella of the ecosystem. It governs the four pillars, holds their intellectual
-      property, and publishes the ecosystem's open standards. Bundu is Shona for wilderness.
+      The umbrella of the ecosystem. It governs the four pillars, governs and controls
+      their intellectual property, and publishes the ecosystem's open standards. Its
+      incorporation is pending. Bundu is Shona for wilderness.
 
 pillars:
   - id: bundu-labs
@@ -128,9 +136,9 @@ foundations:
     role: Shared design system and implementation foundations
     owner: bundu-foundation
     built_by: nyuchi-africa
-    version: 1.0.0
-    status: live
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    last_reviewed: 2027-01-01
     url: https://mzizi.dev
     description: >-
       The open design system every surface in the ecosystem is built with: components,
@@ -141,9 +149,9 @@ foundations:
     name: .cell
     role: The data store for one entity, stored in SiafuDB
     owner: bundu-labs
-    version: 0.1.0
-    status: proposed
-    last_reviewed: 2026-11-17
+    version: 0.2.0
+    status: research-preview
+    last_reviewed: 2027-01-01
     url: https://github.com/siafuDB/cell
     see: [pod]
     description: >-
@@ -152,15 +160,16 @@ foundations:
       structured so its data and text cannot diverge. A Foundation project like Mzizi; it maps
       directly to SiafuDB: on the device and at the edge a cell is a SiafuDB node, and SiafuDB
       sync carries it to the cloud and the honeycomb. Its reference implementation is being
-      written in Rust. Proposed, not adopted (bundu-labs/bundu-standards#107).
+      written in Rust. The specification and a demo are public, as a 0.1.0 draft: proposed,
+      not adopted (bundu-labs/bundu-standards#107).
 
   - id: nyuchi-api
     name: Nyuchi API
     role: The common API and infrastructure
     owner: nyuchi-africa
-    version: 1.0.0
-    status: live
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    last_reviewed: 2027-01-01
     url: https://api.nyuchi.com
     description: >-
       The one API every Mukoko app and Nyuchi product reads and writes through: identity,
@@ -170,9 +179,9 @@ foundations:
     name: Bundu standards
     role: Data architecture and interoperability standards
     owner: bundu-labs
-    version: 1.0.0
-    status: live
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    last_reviewed: 2027-01-01
     url: https://standards.bundu.org
     description: >-
       The register of external standards the ecosystem adopts, the standards it publishes,
@@ -196,32 +205,32 @@ terms:
   - id: platform-tokens
     name: Platform tokens (MIT, MXT, NST, NHC)
     owner: mukoko
-    version: 0.1.0
-    status: proposed
-    last_reviewed: 2026-11-17
+    version: 0.2.0
+    status: not-planned
+    last_reviewed: 2027-01-01
     description: >-
-      A proposed Mukoko project and a future build-out, not on the current roadmap (owner,
-      2026-11-17). Four tokens are proposed: MIT (identity, soulbound) and MXT (exchange) for
+      An idea only, not planned and not on the roadmap (owner, 2026-11-17 and 2027-01-01).
+      Four tokens have been described: MIT (identity, soulbound) and MXT (exchange) for
       Mukoko, NST and NHC for the Nyuchi Honeycomb. Not in development, none issued, none on
-      sale. Never described as live, scheduled or governed today.
+      sale. Never described as live, in planning, scheduled or governed.
 
   - id: nyuchi-honeycomb
     name: Nyuchi Honeycomb
     owner: nyuchi-africa
-    version: 1.0.0
-    status: in-development
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: in-planning
+    last_reviewed: 2027-01-01
     description: >-
-      The distributed, decentralised platform Nyuchi is building. Like a honeycomb, it holds
-      cells: each person's data lives in their own pod. In development; never described as
-      live.
+      The distributed, decentralised platform Nyuchi plans to build. Like a honeycomb, it holds
+      cells: each person's data lives in their own pod. In planning: nothing is deployed, and it is
+      never described as live.
 
   - id: pod
     name: Pod
     owner: nyuchi-africa
-    version: 1.0.0
-    status: in-development
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: in-planning
+    last_reviewed: 2027-01-01
     see: [cell, nyuchi-honeycomb]
     description: >-
       A person's own store of data in the Nyuchi Honeycomb, made of cells. Today personal data
@@ -231,13 +240,13 @@ terms:
   - id: mukoko-apps
     name: Mukoko apps
     owner: mukoko
-    version: 1.0.0
+    version: 1.1.0
     status: canonical
-    last_reviewed: 2026-11-17
+    last_reviewed: 2027-01-01
     description: >-
       The apps inside the Mukoko platform, available in the super app and standalone in their
-      own domains. Nhimbe, bushtrade, lingo and the other single-purpose brands are Mukoko
-      apps.
+      own domains. Mukoko Events, BushTrade, Mukoko Lingo and the other single-purpose brands
+      are Mukoko apps. They are an open set, founded with seventeen.
 
   - id: frontier-infrastructure
     name: Frontier infrastructure
@@ -271,16 +280,16 @@ banned_terms:
     use_instead: platform and infrastructure
 
 products:
-  # Status as shown on nyuchi.com on 2026-11-17 (status_source). A product's status changes
+  # Statuses decided by the owner on 2027-01-01 (status_source). A product's status changes
   # here first; the sites read it from here.
   - id: nyuchi-console
     name: Nyuchi console
     owner: nyuchi-africa
     audience: Organisations and developers
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://platform.nyuchi.com
     depends_on: [nyuchi-api]
     description: Where organisations sign in, manage their workspaces and issue API keys.
@@ -289,22 +298,22 @@ products:
     name: Nyuchi AI
     owner: nyuchi-africa
     audience: Developers and organisations; Shamwari AI is its consumer face
-    version: 1.0.0
-    status: in-development
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: research-preview
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://shamwari.ai
     depends_on: [nyuchi-api]
-    description: The AI layer inside the platform, on which Shamwari AI runs.
+    description: The AI layer inside the platform, on which Shamwari AI runs. In public it is called Shamwari.
 
   - id: workspace-tools
     name: Workspace Tools
     owner: nyuchi-africa
     audience: Teams on Google Workspace
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://tools.nyuchi.com
     description: Google Workspace and Gmail add-ons that work inside a team's own workflows.
 
@@ -312,91 +321,92 @@ products:
     name: Mailsense
     owner: nyuchi-africa
     audience: Gmail users
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: Gmail management that keeps the inbox under control.
 
   - id: campuspass
-    name: CampusPass
+    name: Nyuchi Pass
     owner: nyuchi-africa
     audience: Students and schools
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
-    description: A student ID in Apple Wallet, signed entirely on-device.
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://pass.nyuchi.com
+    description: An access card in Apple Wallet, signed entirely on-device. It was called CampusPass.
 
   - id: masasa
-    name: Masasa
+    name: Nyuchi Masasa
     owner: nyuchi-africa
     audience: Organisations running Linux fleets
-    version: 1.0.0
-    status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: Mobile device management for Linux fleets.
 
   - id: nyuchi-logistics
     name: Nyuchi Logistics
     owner: nyuchi-africa
     audience: Transport and logistics operators
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: Transport and logistics software, starting with car rentals.
 
   - id: social-proof
     name: Social Proof
     owner: nyuchi-africa
     audience: Small businesses with their own websites
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: An embeddable widget that surfaces social proof on a business's own website.
 
   - id: seo-manager
     name: SEO Manager for WordPress
     owner: nyuchi-africa
     audience: WordPress site owners
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: AI-assisted SEO fields plus database and media upkeep, for WordPress.
 
   - id: trip-tools
     name: Trip Tools for WP Travel
     owner: nyuchi-africa
     audience: Tour operators on WP Travel
-    version: 1.0.0
+    version: 1.1.0
     status: beta
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     description: Itinerary tools for tour operators running WP Travel.
 
   - id: nyuchi-medical
     name: Nyuchi Medical
     owner: nyuchi-africa
     audience: Healthcare providers
-    version: 1.0.0
-    status: planned
-    status_source: nyuchi.com ("Soon"), 2026-11-17
-    last_reviewed: 2026-11-17
-    description: Healthcare software, announced as coming soon.
+    version: 1.1.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Clinic software that keeps working through a power cut. Nyuchi is talking to clinics before building it.
 
   - id: mukoko-events
     name: Mukoko Events
     owner: mukoko
     built_by: nyuchi-africa
     audience: Communities and event organisers
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://events.mukoko.com
     depends_on: [nyuchi-api]
     description: Events and gatherings, as a Mukoko app.
@@ -406,10 +416,10 @@ products:
     owner: mukoko
     built_by: nyuchi-africa
     audience: Farmers, miners, travellers and everyone planning their day
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://weather.mukoko.com
     depends_on: [nyuchi-api]
     description: >-
@@ -421,10 +431,10 @@ products:
     owner: mukoko
     built_by: nyuchi-africa
     audience: Readers across Africa
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://news.mukoko.com
     depends_on: [nyuchi-api]
     description: News, as a Mukoko app.
@@ -434,10 +444,10 @@ products:
     owner: mukoko
     built_by: nyuchi-africa
     audience: Everyone looking up a place
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://kweli.mukoko.com
     depends_on: [nyuchi-api]
     description: Places, as a Mukoko app, with an MCP server for agents.
@@ -447,10 +457,427 @@ products:
     owner: mukoko
     built_by: nyuchi-africa
     audience: Language learners
-    version: 1.0.0
-    status: live
-    status_source: nyuchi.com, 2026-11-17
-    last_reviewed: 2026-11-17
+    version: 1.1.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
     url: https://lingo.mukoko.com
     depends_on: [nyuchi-api]
     description: Language learning, as a Mukoko app.
+
+  - id: mukoko-web
+    name: Mukoko on the web
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals, families and communities
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://app.mukoko.com
+    depends_on: [nyuchi-api]
+    description: >-
+      Mukoko in a browser: events, circles, news and weather today, with much of the
+      platform still to come.
+
+  - id: mukoko-id
+    name: Mukoko ID
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Everyone with a Mukoko account
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://accounts.mukoko.com
+    depends_on: [nyuchi-api]
+    description: One account that signs a person in to every Mukoko app.
+
+  - id: mukoko-circles
+    name: Mukoko Circles
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Communities and groups
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    depends_on: [mukoko-web]
+    description: Communities with a purpose, inside Mukoko on the web.
+
+  - id: bushtrade
+    name: BushTrade
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Farmers, traders and equipment owners
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://www.bushtrade.co.zw
+    depends_on: [nyuchi-api, nyuchi-logistics]
+    description: A marketplace for rural trade and equipment, as a Mukoko app.
+
+  - id: mukoko-phone-apps
+    name: Mukoko phone apps
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals, families and communities
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    depends_on: [nyuchi-api]
+    description: Mukoko as an app for a phone. In no store yet.
+
+  - id: mukoko-wallet
+    name: Mukoko Wallet
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals, families and traders
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    depends_on: [nyuchi-pay]
+    description: Money and payments inside Mukoko. Nothing to use yet.
+
+  - id: nyuchi-pay
+    name: Nyuchi Pay
+    owner: nyuchi-africa
+    audience: Nyuchi and Mukoko products that take a payment
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      A payment gateway for mobile money, bank transfers and cards. Internal only so far.
+
+  - id: nyuchi-learning
+    name: Nyuchi Learning
+    owner: nyuchi-africa
+    audience: Schools and universities
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://learning.nyuchi.com
+    description: Open school technology, from consultation to handover.
+
+  - id: toddle-enhancement-extension
+    name: Toddle Enhancement Extension
+    owner: nyuchi-africa
+    audience: Teachers on Toddle
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://learning.nyuchi.com/toddle-enhancement-extension
+    description: >-
+      A Chrome and Firefox extension that shows the whole gradebook at once and keeps
+      student flags off the screen.
+
+  - id: nyuchi-web-services
+    name: Nyuchi Web Services
+    owner: nyuchi-africa
+    audience: Organisations that need software built or looked after
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://www.nyuchi.com
+    description: >-
+      The development division: client builds, custom development and platform
+      maintenance.
+
+  - id: nyuchi-maps
+    name: Nyuchi Maps
+    owner: nyuchi-africa
+    audience: Developers
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://maps.nyuchi.com
+    description: Open maps and place search, as an API with its own documentation and keys.
+
+  - id: nyuchi-weather-stations
+    name: Nyuchi Weather Stations
+    owner: nyuchi-africa
+    audience: People and organisations that host a weather station
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://weatherstations.nyuchi.com
+    depends_on: [nyuchi-api]
+    description: >-
+      The console for the StationKit network: register a station, watch its readings and
+      manage its software.
+
+  - id: stationkit
+    name: StationKit
+    owner: bundu-foundation
+    audience: Farms, schools and communities that host a station
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://github.com/nyuchi/stationkit
+    description: >-
+      A solar-powered weather and soil station with open hardware and software. Pilot
+      hosts only.
+
+  - id: bundu-weather-commons
+    name: Bundu Weather Commons
+    owner: bundu-foundation
+    audience: Farmers, researchers and developers
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      Open weather and agricultural data for Africa, with every record attributed. Mukoko
+      Weather turns it into advice.
+
+  - id: zimbabwe-travel-information
+    name: Zimbabwe Travel Information
+    owner: bundu-foundation
+    audience: Travellers and the businesses that serve them
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://www.travel-info.co.zw
+    description: A free travel guide to Zimbabwe, with its sources on every page.
+
+  - id: zimbabwe-economy-dashboard
+    name: Zimbabwe Economy dashboard
+    owner: bundu-foundation
+    audience: Journalists, teachers, researchers and businesses
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://economy.travel-info.co.zw
+    description: Zimbabwe's economy in dated figures, with the source of each one.
+
+  - id: zimbabwe-data-api
+    name: Zimbabwe data API
+    owner: bundu-foundation
+    audience: Journalists, teachers, researchers and developers
+    version: 1.0.0
+    status: production
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://api.travel-info.co.zw
+    description: >-
+      Open figures on Zimbabwe's economy and earthquakes, free to read without an account.
+
+  - id: living-laboratory
+    name: Living Laboratory
+    owner: bundu-labs
+    audience: Researchers and builders
+    version: 1.0.0
+    status: research-preview
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://lab.bundu.org
+    description: Experiments run in the open by Bundu Labs, some with no result yet.
+
+  - id: siafudb
+    name: SiafuDB
+    owner: bundu-foundation
+    audience: Developers of apps that must work offline
+    version: 1.0.0
+    status: beta
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://siafudb.org
+    description: >-
+      An embedded graph database for the device, the edge and the browser, with sync
+      between devices built in.
+
+  - id: openntl
+    name: OpenNTL
+    owner: bundu-foundation
+    audience: Researchers and protocol developers
+    version: 1.0.0
+    status: research-preview
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://openntl.org
+    description: >-
+      The Neural Transfer Layer: signal-based data transfer for decentralised networks.
+
+  - id: mzizi-language
+    name: Mzizi, the language
+    owner: bundu-foundation
+    built_by: nyuchi-africa
+    audience: Researchers and Rust developers
+    version: 1.0.0
+    status: research-preview
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://docs.mzizi.dev
+    description: >-
+      A programming language meant to make Rust easier to write. In research, with no
+      advantage shown yet.
+
+  - id: ndiri-pano
+    name: Ndiri pano
+    owner: bundu-foundation
+    audience: People travelling in Harare
+    version: 1.0.0
+    status: research-preview
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      A free Harare Metro app that gives directions by landmark. Nobody has walked its
+      directions yet.
+
+  - id: harare-metro-routing
+    name: Harare Metro routing
+    owner: bundu-foundation
+    audience: People travelling in Harare
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    url: https://github.com/bundu-labs/harare-metro
+    description: Open public transport routing for Harare. Nothing to use yet.
+
+  - id: nyuchi-gov-tech
+    name: Nyuchi Gov Tech
+    owner: bundu-foundation
+    built_by: bundu-labs
+    audience: Governments and public institutions
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      Digital services for governments, starting with Zimpass Arrival. Nothing public yet.
+
+  - id: mukoko-campfire
+    name: Campfire
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Families, friends and groups
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Messages between people, inside Mukoko.
+
+  - id: mukoko-pulse
+    name: Pulse
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and communities
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: What is happening around a person, in one feed.
+
+  - id: mukoko-bytes
+    name: Bytes
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Creators and viewers
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Short video, inside Mukoko.
+
+  - id: mukoko-novels
+    name: Novels
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Writers and readers
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Writing and reading long stories.
+
+  - id: mukoko-jobs
+    name: Jobs
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: People looking for work, and those who hire
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Finding and offering work.
+
+  - id: mukoko-transport
+    name: Transport
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: People who travel in town
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Getting around by public transport.
+
+  - id: mukoko-health
+    name: Mukoko Health
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and families
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Looking after health and wellness.
+
+  - id: mukoko-planner
+    name: Planner
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Individuals and families
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: Plans, calendar and tasks in one place.
+
+  - id: digital-twin
+    name: Digital Twin
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Everyone with a Mukoko account
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: A person's own AI, kept on their device.
+
+  - id: mukoko-home
+    name: Mukoko Home
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Everyone with a Mukoko account
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: The first screen of Mukoko on a phone.
+
+  - id: ubuntu-layer
+    name: Ubuntu Layer
+    owner: mukoko
+    built_by: nyuchi-africa
+    audience: Communities on Mukoko
+    version: 1.0.0
+    status: in-planning
+    status_source: owner, 2027-01-01
+    last_reviewed: 2027-01-01
+    description: >-
+      Recognition for what people give their community. The doctrine is published, and the
+      layer isn't built.

@@ -19,9 +19,10 @@ const OUTPUTS = {
   served: "workers/standards-api/public/ecosystem.jsonld",
 };
 
-// "proposed": designed, not being built yet (a future build-out). Terms only, never a product.
-export const STATUSES = ["canonical", "live", "beta", "in-development", "planned", "proposed", "retired"];
-export const PRODUCT_STATUSES = ["live", "beta", "in-development", "planned", "retired"];
+// The four public labels are production, beta, research-preview and in-planning; ecosystem.yaml says
+// what each one means. "not-planned": an idea only. Terms only, never a product.
+export const PRODUCT_STATUSES = ["production", "beta", "research-preview", "in-planning", "retired"];
+export const STATUSES = ["canonical", "not-planned", ...PRODUCT_STATUSES];
 export const CONSTRAINTS = [
   "outdoor-readability",
   "connectivity-gradient-design",
@@ -74,7 +75,7 @@ export function validate(eco: Ecosystem): string[] {
     if (r.status && !STATUSES.includes(r.status)) errors.push(`${where}: unknown status ${r.status}`);
     if (section === "products") {
       if (r.status && !PRODUCT_STATUSES.includes(r.status)) {
-        errors.push(`${where}: a product is live, beta, in-development, planned or retired, not ${r.status}`);
+        errors.push(`${where}: a product is production, beta, research-preview, in-planning or retired, not ${r.status}`);
       }
       if (!r.status_source) errors.push(`${where}: missing status_source (where the status was read)`);
     }
@@ -118,11 +119,11 @@ export function validate(eco: Ecosystem): string[] {
 const iri = (id: string) => `${SITE}/ecosystem#${id}`;
 const STATUS_LABEL: Record<string, string> = {
   canonical: "Canonical",
-  live: "Live",
+  production: "Production",
   beta: "Beta",
-  "in-development": "In development",
-  planned: "Planned",
-  proposed: "Proposed",
+  "research-preview": "Research preview",
+  "in-planning": "In planning",
+  "not-planned": "Not planned",
   retired: "Retired",
 };
 

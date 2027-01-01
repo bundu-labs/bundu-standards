@@ -21,7 +21,7 @@ Deno.test("a duplicate id, a dangling reference and a bad status are refused", (
   const errors = validate(eco).join("\n");
   assert(errors.includes("duplicate id"), errors);
   assert(errors.includes('owner "nobody" is not a record here'), errors);
-  assert(errors.includes("a product is live, beta, in-development, planned or retired"), errors);
+  assert(errors.includes("a product is production, beta, research-preview, in-planning or retired"), errors);
 });
 
 Deno.test("a banned term in a description is refused", () => {
@@ -45,7 +45,7 @@ Deno.test("JSON-LD: the Foundation holds the four pillars; products carry status
   const foundation = parts.find((p) => p.identifier === "bundu-foundation")!;
   assertEquals((foundation.subOrganization as unknown[]).length, 4);
   const api = parts.find((p) => p.identifier === "mukoko-weather")!;
-  assertEquals(api.creativeWorkStatus, "Live");
+  assertEquals(api.creativeWorkStatus, "Production");
   assertEquals(api.maintainer, { "@id": "https://standards.bundu.org/ecosystem#mukoko" });
 });
 
@@ -55,8 +55,8 @@ Deno.test("the served copy is the published JSON-LD", () => {
   assert(files.markdown.startsWith("# The Bundu ecosystem"));
 });
 
-Deno.test("the platform tokens are proposed, never more", () => {
+Deno.test("the platform tokens are not planned, never more", () => {
   const t = real().terms.find((x) => x.id === "platform-tokens")!;
-  assertEquals(t.status, "proposed");
-  assert(!PRODUCT_STATUSES.includes("proposed"), "proposed is not a product status");
+  assertEquals(t.status, "not-planned");
+  assert(!PRODUCT_STATUSES.includes("not-planned"), "not planned is not a product status");
 });

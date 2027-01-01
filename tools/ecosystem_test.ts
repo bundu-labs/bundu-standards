@@ -55,8 +55,8 @@ Deno.test("the served copy is the published JSON-LD", () => {
   assert(files.markdown.startsWith("# The Bundu ecosystem"));
 });
 
-Deno.test("the platform tokens are not planned, never more", () => {
+Deno.test("the platform tokens are proposed, never more", () => {
   const t = real().terms.find((x) => x.id === "platform-tokens")!;
-  assertEquals(t.status, "not-planned");
-  assert(!PRODUCT_STATUSES.includes("not-planned"), "not planned is not a product status");
+  assertEquals(t.status, "proposed");
+  assert(!PRODUCT_STATUSES.includes("proposed"), "proposed is not a product status");
 });

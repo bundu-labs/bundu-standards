@@ -20,9 +20,9 @@ const OUTPUTS = {
 };
 
 // The four public labels are production, beta, research-preview and in-planning; ecosystem.yaml says
-// what each one means. "not-planned": an idea only. Terms only, never a product.
+// what each one means. "proposed": a proposed future project. Terms only, never a product.
 export const PRODUCT_STATUSES = ["production", "beta", "research-preview", "in-planning", "retired"];
-export const STATUSES = ["canonical", "not-planned", ...PRODUCT_STATUSES];
+export const STATUSES = ["canonical", "proposed", ...PRODUCT_STATUSES];
 export const CONSTRAINTS = [
   "outdoor-readability",
   "connectivity-gradient-design",
@@ -123,7 +123,7 @@ const STATUS_LABEL: Record<string, string> = {
   beta: "Beta",
   "research-preview": "Research preview",
   "in-planning": "In planning",
-  "not-planned": "Not planned",
+  proposed: "Proposed",
   retired: "Retired",
 };
 

@@ -17,7 +17,7 @@ Versions released before then are not renumbered.
 
 - Statuses are now **Production**, **Beta**, **Research preview** and **In planning**, and
   `ecosystem.yaml` says what each one means. They replace live, in development, planned and proposed. The
-  platform tokens are "Not planned": an idea only.
+  platform tokens are "Proposed": a proposed future project.
 - CampusPass is now Nyuchi Pass (its id stays `campuspass`). "Nhimbe" as an app is Mukoko Events; the Shona
   word keeps its own meaning. Masasa is in planning, not beta.
 - The Foundation governs and controls the ecosystem's intellectual property. It is not registered yet, so the

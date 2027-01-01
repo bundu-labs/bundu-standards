@@ -3,8 +3,8 @@
   "@id": "https://standards.bundu.org/ecosystem#bundu-ecosystem",
   "@type": "Dataset",
   "name": "The Bundu Ecosystem",
-  "version": "1.0.0",
-  "dateModified": "2026-11-17",
+  "version": "1.1.0",
+  "dateModified": "2027-01-01",
   "description": "One ecosystem. One doctrine. One source of truth. Many interfaces.",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "url": "https://standards.bundu.org/ecosystem.jsonld",
@@ -17,9 +17,9 @@
       "@id": "https://standards.bundu.org/ecosystem#bundu-foundation",
       "identifier": "bundu-foundation",
       "name": "Bundu Foundation",
-      "description": "The umbrella of the ecosystem. It governs the four pillars, holds their intellectual property, and publishes the ecosystem's open standards. Bundu is Shona for wilderness.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "description": "The umbrella of the ecosystem. It governs the four pillars, governs and controls their intellectual property, and publishes the ecosystem's open standards. Its incorporation is pending. Bundu is Shona for wilderness.",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://www.bundu.org",
       "slogan": "umbrella",
       "subOrganization": [
@@ -128,10 +128,10 @@
       "identifier": "mzizi",
       "name": "Mzizi",
       "description": "The open design system every surface in the ecosystem is built with: components, tokens, a registry API and the Rust components (Mzizi Roots). Owned by the Bundu Foundation, built by Nyuchi, shared by all four pillars.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://mzizi.dev",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
       },
@@ -144,11 +144,11 @@
       "@id": "https://standards.bundu.org/ecosystem#cell",
       "identifier": "cell",
       "name": ".cell",
-      "description": "The data store for one entity (a person, a household or a business): one JSON-LD document with Markdown inside, stored as a .cell file or as a database row with the same bytes, structured so its data and text cannot diverge. A Foundation project like Mzizi; it maps directly to SiafuDB: on the device and at the edge a cell is a SiafuDB node, and SiafuDB sync carries it to the cloud and the honeycomb. Its reference implementation is being written in Rust. Proposed, not adopted (bundu-labs/bundu-standards#107).",
-      "version": "0.1.0",
-      "dateModified": "2026-11-17",
+      "description": "The data store for one entity (a person, a household or a business): one JSON-LD document with Markdown inside, stored as a .cell file or as a database row with the same bytes, structured so its data and text cannot diverge. A Foundation project like Mzizi; it maps directly to SiafuDB: on the device and at the edge a cell is a SiafuDB node, and SiafuDB sync carries it to the cloud and the honeycomb. Its reference implementation is being written in Rust. The specification and a demo are public, as a 0.1.0 draft: proposed, not adopted (bundu-labs/bundu-standards#107).",
+      "version": "0.2.0",
+      "dateModified": "2027-01-01",
       "url": "https://github.com/siafuDB/cell",
-      "creativeWorkStatus": "Proposed",
+      "creativeWorkStatus": "Research preview",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#bundu-labs"
       }
@@ -159,10 +159,10 @@
       "identifier": "nyuchi-api",
       "name": "Nyuchi API",
       "description": "The one API every Mukoko app and Nyuchi product reads and writes through: identity, organisations, workspaces, places, events, news, weather and more.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://api.nyuchi.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
       }
@@ -173,10 +173,10 @@
       "identifier": "bundu-standards",
       "name": "Bundu standards",
       "description": "The register of external standards the ecosystem adopts, the standards it publishes, and this record. If a standard exists it is adopted; if none exists, Bundu Labs writes one and publishes it here.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://standards.bundu.org",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#bundu-labs"
       }
@@ -187,10 +187,10 @@
       "identifier": "nyuchi-console",
       "name": "Nyuchi console",
       "description": "Where organisations sign in, manage their workspaces and issue API keys.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://platform.nyuchi.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
       },
@@ -207,11 +207,11 @@
       "@id": "https://standards.bundu.org/ecosystem#nyuchi-ai",
       "identifier": "nyuchi-ai",
       "name": "Nyuchi AI",
-      "description": "The AI layer inside the platform, on which Shamwari AI runs.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "description": "The AI layer inside the platform, on which Shamwari AI runs. In public it is called Shamwari.",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://shamwari.ai",
-      "creativeWorkStatus": "In development",
+      "creativeWorkStatus": "Research preview",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
       },
@@ -229,8 +229,8 @@
       "identifier": "workspace-tools",
       "name": "Workspace Tools",
       "description": "Google Workspace and Gmail add-ons that work inside a team's own workflows.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://tools.nyuchi.com",
       "creativeWorkStatus": "Beta",
       "maintainer": {
@@ -247,8 +247,8 @@
       "identifier": "mailsense",
       "name": "Mailsense",
       "description": "Gmail management that keeps the inbox under control.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -262,10 +262,11 @@
       "@type": "SoftwareApplication",
       "@id": "https://standards.bundu.org/ecosystem#campuspass",
       "identifier": "campuspass",
-      "name": "CampusPass",
-      "description": "A student ID in Apple Wallet, signed entirely on-device.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "name": "Nyuchi Pass",
+      "description": "An access card in Apple Wallet, signed entirely on-device. It was called CampusPass.",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
+      "url": "https://pass.nyuchi.com",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -279,11 +280,11 @@
       "@type": "SoftwareApplication",
       "@id": "https://standards.bundu.org/ecosystem#masasa",
       "identifier": "masasa",
-      "name": "Masasa",
+      "name": "Nyuchi Masasa",
       "description": "Mobile device management for Linux fleets.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
-      "creativeWorkStatus": "Beta",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
       },
@@ -298,8 +299,8 @@
       "identifier": "nyuchi-logistics",
       "name": "Nyuchi Logistics",
       "description": "Transport and logistics software, starting with car rentals.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -315,8 +316,8 @@
       "identifier": "social-proof",
       "name": "Social Proof",
       "description": "An embeddable widget that surfaces social proof on a business's own website.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -332,8 +333,8 @@
       "identifier": "seo-manager",
       "name": "SEO Manager for WordPress",
       "description": "AI-assisted SEO fields plus database and media upkeep, for WordPress.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -349,8 +350,8 @@
       "identifier": "trip-tools",
       "name": "Trip Tools for WP Travel",
       "description": "Itinerary tools for tour operators running WP Travel.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
@@ -365,10 +366,10 @@
       "@id": "https://standards.bundu.org/ecosystem#nyuchi-medical",
       "identifier": "nyuchi-medical",
       "name": "Nyuchi Medical",
-      "description": "Healthcare software, announced as coming soon.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
-      "creativeWorkStatus": "Planned",
+      "description": "Clinic software that keeps working through a power cut. Nyuchi is talking to clinics before building it.",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
       },
@@ -383,10 +384,10 @@
       "identifier": "mukoko-events",
       "name": "Mukoko Events",
       "description": "Events and gatherings, as a Mukoko app.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://events.mukoko.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
       },
@@ -407,10 +408,10 @@
       "identifier": "mukoko-weather",
       "name": "Mukoko Weather",
       "description": "Weather for the developing world, as a Mukoko app: real-time forecasts and local insight for farming, mining, travel and daily life.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://weather.mukoko.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
       },
@@ -431,10 +432,10 @@
       "identifier": "mukoko-news",
       "name": "Mukoko News",
       "description": "News, as a Mukoko app.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://news.mukoko.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
       },
@@ -455,10 +456,10 @@
       "identifier": "kweli",
       "name": "Kweli",
       "description": "Places, as a Mukoko app, with an MCP server for agents.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://kweli.mukoko.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Production",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
       },
@@ -479,10 +480,10 @@
       "identifier": "mukoko-lingo",
       "name": "Mukoko Lingo",
       "description": "Language learning, as a Mukoko app.",
-      "version": "1.0.0",
-      "dateModified": "2026-11-17",
+      "version": "1.1.0",
+      "dateModified": "2027-01-01",
       "url": "https://lingo.mukoko.com",
-      "creativeWorkStatus": "Live",
+      "creativeWorkStatus": "Beta",
       "maintainer": {
         "@id": "https://standards.bundu.org/ecosystem#mukoko"
       },
@@ -498,6 +499,477 @@
       ]
     },
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-web",
+      "identifier": "mukoko-web",
+      "name": "Mukoko on the web",
+      "description": "Mukoko in a browser: events, circles, news and weather today, with much of the platform still to come.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://app.mukoko.com",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals, families and communities"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-api"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-id",
+      "identifier": "mukoko-id",
+      "name": "Mukoko ID",
+      "description": "One account that signs a person in to every Mukoko app.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://id.mukoko.com",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Everyone with a Mukoko account"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-api"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-circles",
+      "identifier": "mukoko-circles",
+      "name": "Mukoko Circles",
+      "description": "Communities with a purpose, inside Mukoko on the web.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Communities and groups"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#mukoko-web"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#bushtrade",
+      "identifier": "bushtrade",
+      "name": "BushTrade",
+      "description": "A marketplace for rural trade and equipment, as a Mukoko app.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://www.bushtrade.co.zw",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Farmers, traders and equipment owners"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-api",
+        "https://standards.bundu.org/ecosystem#nyuchi-logistics"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-phone-apps",
+      "identifier": "mukoko-phone-apps",
+      "name": "Mukoko phone apps",
+      "description": "Mukoko as an app for a phone. In no store yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals, families and communities"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-api"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mukoko-wallet",
+      "identifier": "mukoko-wallet",
+      "name": "Mukoko Wallet",
+      "description": "Money and payments inside Mukoko. Nothing to use yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#mukoko"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Individuals, families and traders"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-pay"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-pay",
+      "identifier": "nyuchi-pay",
+      "name": "Nyuchi Pay",
+      "description": "A payment gateway for mobile money, bank transfers and cards. Internal only so far.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Nyuchi and Mukoko products that take a payment"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-learning",
+      "identifier": "nyuchi-learning",
+      "name": "Nyuchi Learning",
+      "description": "Open school technology, from consultation to handover.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://learning.nyuchi.com",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Schools and universities"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#toddle-enhancement-extension",
+      "identifier": "toddle-enhancement-extension",
+      "name": "Toddle Enhancement Extension",
+      "description": "A Chrome and Firefox extension that shows the whole gradebook at once and keeps student flags off the screen.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://learning.nyuchi.com/toddle-enhancement-extension",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Teachers on Toddle"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-web-services",
+      "identifier": "nyuchi-web-services",
+      "name": "Nyuchi Web Services",
+      "description": "The development division: client builds, custom development and platform maintenance.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://www.nyuchi.com",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Organisations that need software built or looked after"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-maps",
+      "identifier": "nyuchi-maps",
+      "name": "Nyuchi Maps",
+      "description": "Open maps and place search, as an API with its own documentation and keys.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://maps.nyuchi.com",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Developers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-weather-stations",
+      "identifier": "nyuchi-weather-stations",
+      "name": "Nyuchi Weather Stations",
+      "description": "The console for the StationKit network: register a station, watch its readings and manage its software.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://weatherstations.nyuchi.com",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People and organisations that host a weather station"
+      },
+      "softwareRequirements": [
+        "https://standards.bundu.org/ecosystem#nyuchi-api"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#stationkit",
+      "identifier": "stationkit",
+      "name": "StationKit",
+      "description": "A solar-powered weather and soil station with open hardware and software. Pilot hosts only.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://github.com/nyuchi/stationkit",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Farms, schools and communities that host a station"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#bundu-weather-commons",
+      "identifier": "bundu-weather-commons",
+      "name": "Bundu Weather Commons",
+      "description": "Open weather and agricultural data for Africa, with every record attributed. Mukoko Weather turns it into advice.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Farmers, researchers and developers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#zimbabwe-travel-information",
+      "identifier": "zimbabwe-travel-information",
+      "name": "Zimbabwe Travel Information",
+      "description": "A free travel guide to Zimbabwe, with its sources on every page.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://www.travel-info.co.zw",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Travellers and the businesses that serve them"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#zimbabwe-economy-dashboard",
+      "identifier": "zimbabwe-economy-dashboard",
+      "name": "Zimbabwe Economy dashboard",
+      "description": "Zimbabwe's economy in dated figures, with the source of each one.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://economy.travel-info.co.zw",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Journalists, teachers, researchers and businesses"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#zimbabwe-data-api",
+      "identifier": "zimbabwe-data-api",
+      "name": "Zimbabwe data API",
+      "description": "Open figures on Zimbabwe's economy and earthquakes, free to read without an account.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://api.travel-info.co.zw",
+      "creativeWorkStatus": "Production",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Journalists, teachers, researchers and developers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#living-laboratory",
+      "identifier": "living-laboratory",
+      "name": "Living Laboratory",
+      "description": "Experiments run in the open by Bundu Labs, some with no result yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://lab.bundu.org",
+      "creativeWorkStatus": "Research preview",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-labs"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Researchers and builders"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#siafudb",
+      "identifier": "siafudb",
+      "name": "SiafuDB",
+      "description": "An embedded graph database for the device, the edge and the browser, with sync between devices built in.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://siafudb.org",
+      "creativeWorkStatus": "Beta",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Developers of apps that must work offline"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#openntl",
+      "identifier": "openntl",
+      "name": "OpenNTL",
+      "description": "The Neural Transfer Layer: signal-based data transfer for decentralised networks.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://openntl.org",
+      "creativeWorkStatus": "Research preview",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Researchers and protocol developers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#mzizi-language",
+      "identifier": "mzizi-language",
+      "name": "Mzizi, the language",
+      "description": "A programming language meant to make Rust easier to write. In research, with no advantage shown yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://docs.mzizi.dev",
+      "creativeWorkStatus": "Research preview",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#nyuchi-africa"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Researchers and Rust developers"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#ndiri-pano",
+      "identifier": "ndiri-pano",
+      "name": "Ndiri pano",
+      "description": "A free Harare Metro app that gives directions by landmark. Nobody has walked its directions yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "Research preview",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People travelling in Harare"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#harare-metro-routing",
+      "identifier": "harare-metro-routing",
+      "name": "Harare Metro routing",
+      "description": "Open public transport routing for Harare. Nothing to use yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "url": "https://github.com/bundu-labs/harare-metro",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People travelling in Harare"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://standards.bundu.org/ecosystem#nyuchi-gov-tech",
+      "identifier": "nyuchi-gov-tech",
+      "name": "Nyuchi Gov Tech",
+      "description": "Digital services for governments, starting with Zimpass Arrival. Nothing public yet.",
+      "version": "1.0.0",
+      "dateModified": "2027-01-01",
+      "creativeWorkStatus": "In planning",
+      "maintainer": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-foundation"
+      },
+      "creator": {
+        "@id": "https://standards.bundu.org/ecosystem#bundu-labs"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Governments and public institutions"
+      }
+    },
+    {
       "@type": "DefinedTermSet",
       "@id": "https://standards.bundu.org/ecosystem#terms",
       "name": "Bundu ecosystem terms",
@@ -507,9 +979,9 @@
           "@id": "https://standards.bundu.org/ecosystem#platform-tokens",
           "identifier": "platform-tokens",
           "name": "Platform tokens (MIT, MXT, NST, NHC)",
-          "description": "A proposed Mukoko project and a future build-out, not on the current roadmap (owner, 2026-11-17). Four tokens are proposed: MIT (identity, soulbound) and MXT (exchange) for Mukoko, NST and NHC for the Nyuchi Honeycomb. Not in development, none issued, none on sale. Never described as live, scheduled or governed today.",
-          "version": "0.1.0",
-          "dateModified": "2026-11-17",
+          "description": "An idea only, not planned and not on the roadmap (owner, 2026-11-17 and 2027-01-01). Four tokens have been described: MIT (identity, soulbound) and MXT (exchange) for Mukoko, NST and NHC for the Nyuchi Honeycomb. Not in development, none issued, none on sale. Never described as live, in planning, scheduled or governed.",
+          "version": "0.2.0",
+          "dateModified": "2027-01-01",
           "termCode": "platform-tokens",
           "inDefinedTermSet": {
             "@id": "https://standards.bundu.org/ecosystem#terms"
@@ -520,9 +992,9 @@
           "@id": "https://standards.bundu.org/ecosystem#nyuchi-honeycomb",
           "identifier": "nyuchi-honeycomb",
           "name": "Nyuchi Honeycomb",
-          "description": "The distributed, decentralised platform Nyuchi is building. Like a honeycomb, it holds cells: each person's data lives in their own pod. In development; never described as live.",
-          "version": "1.0.0",
-          "dateModified": "2026-11-17",
+          "description": "The distributed, decentralised platform Nyuchi plans to build. Like a honeycomb, it holds cells: each person's data lives in their own pod. In planning: nothing is deployed, and it is never described as live.",
+          "version": "1.1.0",
+          "dateModified": "2027-01-01",
           "termCode": "nyuchi-honeycomb",
           "inDefinedTermSet": {
             "@id": "https://standards.bundu.org/ecosystem#terms"
@@ -534,8 +1006,8 @@
           "identifier": "pod",
           "name": "Pod",
           "description": "A person's own store of data in the Nyuchi Honeycomb, made of cells. Today personal data lives on the device and syncs with cloud storage already isolated per person, so the move to pods is a simple migration.",
-          "version": "1.0.0",
-          "dateModified": "2026-11-17",
+          "version": "1.1.0",
+          "dateModified": "2027-01-01",
           "termCode": "pod",
           "inDefinedTermSet": {
             "@id": "https://standards.bundu.org/ecosystem#terms"
@@ -546,9 +1018,9 @@
           "@id": "https://standards.bundu.org/ecosystem#mukoko-apps",
           "identifier": "mukoko-apps",
           "name": "Mukoko apps",
-          "description": "The apps inside the Mukoko platform, available in the super app and standalone in their own domains. Nhimbe, bushtrade, lingo and the other single-purpose brands are Mukoko apps.",
-          "version": "1.0.0",
-          "dateModified": "2026-11-17",
+          "description": "The apps inside the Mukoko platform, available in the super app and standalone in their own domains. Mukoko Events, BushTrade, Mukoko Lingo and the other single-purpose brands are Mukoko apps. They are an open set, founded with seventeen.",
+          "version": "1.1.0",
+          "dateModified": "2027-01-01",
           "termCode": "mukoko-apps",
           "inDefinedTermSet": {
             "@id": "https://standards.bundu.org/ecosystem#terms"

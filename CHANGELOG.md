@@ -13,6 +13,17 @@ Versions released before then are not renumbered.
 
 ## Unreleased
 
+### The ecosystem record: four status labels, and every product listed (#106)
+
+- Statuses are now **Production**, **Beta**, **Research preview** and **In planning**, and
+  `ecosystem.yaml` says what each one means. They replace live, in development, planned and proposed. The
+  platform tokens are "Not planned": an idea only.
+- CampusPass is now Nyuchi Pass (its id stays `campuspass`). "Nhimbe" as an app is Mukoko Events; the Shona
+  word keeps its own meaning. Masasa is in planning, not beta.
+- The Foundation governs and controls the ecosystem's intellectual property. It is not registered yet, so the
+  record no longer says it holds it.
+- Twenty-four products that had a public label but no record now have one.
+
 ### The custom-formats check knows Bundu's own names (#218)
 
 - A `bundu:` name that vocab.bundu.org doesn't publish is now reported, as a schema.org name that doesn't

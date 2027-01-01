@@ -25,6 +25,7 @@ deno test --allow-read tools/ecosystem_test.ts
   seven engineering constraints live in Mzizi (`get_doctrine`); this record names the
   constraints by id only, and the check fails unless all seven are listed in order.
 - **A product's status changes here first**, with `status_source` saying where it was read.
-  Nothing planned or in development is described as live.
+  The four labels are **Production**, **Beta**, **Research preview** and **In planning**; the top of
+  `ecosystem.yaml` says what each one means. Nothing in planning is described as live.
 - **Banned terms** (listed in `ecosystem.yaml`) fail the check if they appear in any name,
   role, audience or description.

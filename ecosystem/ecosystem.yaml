@@ -11,21 +11,21 @@
 #   name           the display name
 #   owner          the id of the organisation or pillar that owns it
 #   version        bumped on any change to its meaning (semver)
-#   status         canonical | production | beta | research-preview | in-planning | not-planned | retired
+#   status         canonical | production | beta | research-preview | in-planning | proposed | retired
 #                    production        anyone it's for can use it today, and we keep it working
 #                    beta              people outside the team can use it today, but it's unfinished,
 #                                      by invitation, or may change
 #                    research-preview  it works well enough to try and learn from; no promise that it
 #                                      is right, or that it becomes a product
 #                    in-planning       nobody outside can use it yet, whether still deciding or building
-#                    not-planned       an idea only (terms, never a product)
+#                    proposed          a proposed future project (terms, never a product)
 #   last_reviewed  YYYY-MM-DD
 #   description    one paragraph; what it is, not what it might become
 
 meta:
   id: bundu-ecosystem
   name: The Bundu Ecosystem
-  version: 1.1.0
+  version: 1.1.1
   last_reviewed: 2027-01-01
   approved_by: owner
   governing_principle: One ecosystem. One doctrine. One source of truth. Many interfaces.
@@ -205,14 +205,14 @@ terms:
   - id: platform-tokens
     name: Platform tokens (MIT, MXT, NST, NHC)
     owner: mukoko
-    version: 0.2.0
-    status: not-planned
+    version: 0.3.0
+    status: proposed
     last_reviewed: 2027-01-01
     description: >-
-      An idea only, not planned and not on the roadmap (owner, 2026-11-17 and 2027-01-01).
-      Four tokens have been described: MIT (identity, soulbound) and MXT (exchange) for
-      Mukoko, NST and NHC for the Nyuchi Honeycomb. Not in development, none issued, none on
-      sale. Never described as live, in planning, scheduled or governed.
+      A proposed future project (owner, 2027-01-01). Four tokens have been described: MIT
+      (identity, soulbound) and MXT (exchange) for Mukoko, NST and NHC for the Nyuchi
+      Honeycomb. None has been issued, none is on sale, and no chain or issuer has been
+      chosen. Never described as live, scheduled or governed.
 
   - id: nyuchi-honeycomb
     name: Nyuchi Honeycomb
